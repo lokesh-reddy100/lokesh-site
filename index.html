@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI</title>
+  <meta name="author" content="Lokesh Reddy KR" />
+  <meta name="description" content="Lokesh Reddy KR — Java Developer. A clean technical guide to Google Cloud Platform concepts, Gemini CLI, and Agentic AI in modern Java development." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI" />
+  <meta property="og:description" content="A clean, interactive guide to Google Cloud Platform concepts, Gemini CLI workflows, and Agentic AI frameworks in modern Java development." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI" />
+  <meta name="twitter:description" content="Google Cloud Platform concepts, Gemini CLI workflows, and Agentic AI in modern Java development." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='system-ui,-apple-system,sans-serif' font-size='26' font-weight='700'%3ELR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Anti-flash theme initializer -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lr-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <style>
+    /* =====================================================
+       Design Tokens — Dual Theme (Apple Light & Dark)
+       ===================================================== */
+    :root,
+    html[data-theme="light"] {
+      --bg: #ffffff;
+      --bg-alt: #f5f5f7;
+      --surface: #ffffff;
+      --surface-elevated: #fbfbfd;
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --text: #1d1d1f;
+      --text-secondary: #515154;
+      --text-tertiary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --accent: #0071e3;
+      --accent-hover: #0062c4;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --accent-text: #0066cc;
+      --success: #1b7f44;
+      --success-soft: rgba(27, 127, 68, 0.12);
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-active: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.22);
+      --backdrop: rgba(0, 0, 0, 0.42);
+      --grad-start: #1d1d1f;
+      --grad-end: #0066cc;
+      /* Xcode Light code surface */
+      --code-bg: #f8f9fb;
+      --code-bar: #eff1f5;
+      --code-text: #1d1d1f;
+      --code-ln: #8e8e93;
+      --tk-kw: #9b2393;
+      --tk-ann: #643820;
+      --tk-type: #0b4f79;
+      --tk-str: #c41a16;
+      --tk-num: #1c00cf;
+      --tk-cm: #5d6c79;
+      --tk-fn: #326d74;
+      /* Terminal (refined dark slate in both themes for console clarity) */
+      --term-bg: #141416;
+      --term-bar: #1f1f22;
+      --term-border: rgba(255, 255, 255, 0.12);
+      --term-text: #f5f5f7;
+      --term-muted: #98989d;
+      --term-accent: #64d2ff;
+      --term-ok: #30d158;
+      --term-warn: #ffd60a;
+      --scrollbar-thumb: rgba(0, 0, 0, 0.22);
+      --badge-bg: rgba(0, 0, 0, 0.05);
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #000000;
+      --bg-alt: #111113;
+      --surface: #1c1c1e;
+      --surface-elevated: #242426;
+      --nav-bg: rgba(16, 16, 18, 0.80);
+      --text: #f5f5f7;
+      --text-secondary: #c7c7cc;
+      --text-tertiary: #98989d;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --accent: #2997ff;
+      --accent-hover: #47a6ff;
+      --accent-soft: rgba(41, 151, 255, 0.16);
+      --accent-text: #5eb0ff;
+      --success: #30d158;
+      --success-soft: rgba(48, 209, 88, 0.16);
+      --seg-bg: rgba(255, 255, 255, 0.10);
+      --seg-active: #3a3a3c;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.40);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --shadow-dialog: 0 28px 80px rgba(0, 0, 0, 0.72);
+      --backdrop: rgba(0, 0, 0, 0.68);
+      --grad-start: #f5f5f7;
+      --grad-end: #5eb0ff;
+      /* Xcode Dark code surface */
+      --code-bg: #16181c;
+      --code-bar: #1f2228;
+      --code-text: #f0f2f5;
+      --code-ln: #767d87;
+      --tk-kw: #fc5fa3;
+      --tk-ann: #fd8f3f;
+      --tk-type: #5dd8ff;
+      --tk-str: #fc6a5d;
+      --tk-num: #d0bf69;
+      --tk-cm: #7f8c98;
+      --tk-fn: #67b7a4;
+      --term-bg: #0c0c0e;
+      --term-bar: #19191c;
+      --term-border: rgba(255, 255, 255, 0.13);
+      --scrollbar-thumb: rgba(255, 255, 255, 0.24);
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      color-scheme: dark;
+    }
+
+    /* =====================================================
+       Font Stacks (macOS, Windows & Mobile Calibrated)
+       ===================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", "Cascadia Code", "Cascadia Mono", Consolas, Menlo, Monaco, "Liberation Mono", monospace;
+      --container: 1120px;
+      --nav-h: 56px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: -0.022em;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.14em 0.42em;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+
+    /* Accessible clickable name trigger */
+    .name-trigger {
+      background: transparent;
+      border: 0;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      border-radius: 8px;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .name-trigger:hover {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .name-trigger .info-dot {
+      width: 14px;
+      height: 14px;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       Sticky Header (3-column optical centering)
+       ===================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--nav-h);
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 100%;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      justify-self: start;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .role-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      justify-self: center;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 4px;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: end;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-elevated);
+      border-color: var(--accent);
+    }
+
+    .theme-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: inline-flex; }
+    html[data-theme="dark"] .icon-sun { display: inline-flex; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left));
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a,
+    .mobile-drawer .mobile-contact-btn {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      text-align: left;
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer .mobile-contact-btn:hover {
+      background: var(--badge-bg);
+    }
+
+    /* =====================================================
+       Bands & Section Headings
+       ===================================================== */
+    .band {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .band-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: clamp(1rem, 1.4vw, 1.14rem);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    /* =====================================================
+       Hero Section
+       ===================================================== */
+    .hero {
+      padding: 72px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow-pill .sep {
+      color: var(--text-tertiary);
+      font-weight: 400;
+    }
+
+    .hero-eyebrow-pill .role-label {
+      color: var(--accent-text);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.4vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      max-width: 840px;
+      padding-bottom: 0.14em;
+      background: linear-gradient(135deg, var(--grad-start) 15%, var(--grad-end) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin: 6px 0 28px;
+      text-wrap: pretty;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Flat macOS Window Frame */
+    .mac-window {
+      width: 100%;
+      max-width: 820px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--code-bg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .mac-titlebar {
+      display: grid;
+      grid-template-columns: 70px 1fr 70px;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px;
+      background: var(--code-bar);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .mac-filename {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-mini-btn {
+      justify-self: end;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--badge-bg);
+      color: var(--text);
+    }
+
+    .copy-mini-btn.copied {
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Bulletproof static code table */
+    .code-scroll {
+      overflow-x: auto;
+      padding: 16px 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--code-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .code-table td {
+      padding: 0;
+      vertical-align: top;
+      white-space: pre;
+    }
+
+    .code-table td.ln {
+      width: 44px;
+      min-width: 44px;
+      padding: 0 12px 0 16px;
+      text-align: right;
+      color: var(--code-ln);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .code-table td.lc {
+      padding-right: 20px;
+    }
+
+    .tk-kw { color: var(--tk-kw); font-weight: 600; }
+    .tk-ann { color: var(--tk-ann); }
+    .tk-type { color: var(--tk-type); }
+    .tk-str { color: var(--tk-str); }
+    .tk-num { color: var(--tk-num); }
+    .tk-cm { color: var(--tk-cm); font-style: italic; }
+    .tk-fn { color: var(--tk-fn); }
+
+    /* Hero 3 pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .pillar {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      min-width: 0;
+    }
+
+    .pillar h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =====================================================
+       Filter Pills & GCP Bento Grid
+       ===================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill-btn {
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .pill-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .gcp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gcp-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .gcp-card:hover {
+      border-color: var(--accent);
+    }
+
+    .gcp-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .gcp-cat {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .gcp-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .gcp-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .gcp-card-foot {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    /* Inline Inspector Panel */
+    .inspector {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .inspector h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 8px 0 10px;
+    }
+
+    .inspector-lead {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .inspector-meta {
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-row {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .snippet-box {
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      overflow-x: auto;
+    }
+
+    .snippet-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--term-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .snippet-copy-btn {
+      color: #f5f5f7;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .snippet-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .snippet-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--term-text);
+      white-space: pre;
+    }
+
+    /* =====================================================
+       Gemini CLI Section & Interactive Terminal
+       ===================================================== */
+    .cli-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .cli-cards {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .cli-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .cli-card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cli-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cli-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .quota-note {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* Terminal Window */
+    .terminal-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      min-height: 440px;
+    }
+
+    .terminal-bar {
+      display: grid;
+      grid-template-columns: 70px 1fr 90px;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px;
+      background: var(--term-bar);
+      border-bottom: 1px solid var(--term-border);
+    }
+
+    .terminal-title {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--term-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .term-copy-btn {
+      justify-self: end;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      color: var(--term-text);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .term-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .term-copy-btn.copied {
+      color: var(--term-ok);
+      border-color: var(--term-ok);
+    }
+
+    .chip-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--term-border);
+    }
+
+    .cmd-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--term-text);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cmd-chip:hover {
+      background: rgba(100, 210, 255, 0.18);
+      border-color: var(--term-accent);
+    }
+
+    .terminal-output {
+      flex: 1;
+      padding: 14px 16px;
+      overflow-y: auto;
+      max-height: 360px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--term-text);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .term-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 2px;
+    }
+
+    .term-line.prompt { color: var(--term-accent); font-weight: 600; margin-top: 8px; }
+    .term-line.muted { color: var(--term-muted); }
+    .term-line.ok { color: var(--term-ok); }
+    .term-line.warn { color: var(--term-warn); }
+
+    .terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--term-border);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .prompt-glyph {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--term-ok);
+      flex-shrink: 0;
+    }
+
+    .terminal-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      color: var(--term-text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    .terminal-input::placeholder {
+      color: var(--term-muted);
+    }
+
+    .term-run-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       Agentic AI Loop, Frameworks & Pipeline
+       ===================================================== */
+    .loop-steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .step-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .step-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+
+    .step-detail h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-detail p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .subhead-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .subhead-row h3 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--seg-bg);
+    }
+
+    .seg-btn {
+      min-height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--seg-active);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fw-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 52px;
+    }
+
+    .fw-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fw-meta-text strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .fw-meta-text span {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .fw-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .fw-panel .mac-titlebar {
+      border-radius: 0;
+    }
+
+    /* Reference Pipeline */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pipe-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 16px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.15s ease;
+    }
+
+    .pipe-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pipe-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .pipe-stage {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-text);
+    }
+
+    .pipe-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .pipe-tech {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .pipe-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .pipe-detail-main {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .pipe-detail-main h4 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .pipe-detail-main p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .pipe-nav-hint {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =====================================================
+       Footer (clean & minimal)
+       ===================================================== */
+    .site-footer {
+      padding: 32px 0 calc(32px + env(safe-area-inset-bottom));
+      background: var(--bg);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .theme-indicator {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .back-top {
+      font-weight: 500;
+      color: var(--accent-text);
+    }
+
+    .back-top:hover {
+      text-decoration: underline;
+    }
+
+    /* =====================================================
+       Profile & Contact Modal Dialog
+       ===================================================== */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--backdrop);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .dialog-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-dialog);
+      color: var(--text);
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--badge-bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .dialog-close:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-right: 34px;
+    }
+
+    .monogram {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1d1d1f, #0071e3);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .profile-head h2 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .profile-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-top: 2px;
+    }
+
+    .profile-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .contact-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: var(--bg-alt);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+    }
+
+    .contact-row + .contact-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-info {
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .contact-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .contact-copy {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .contact-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .contact-copy.copied {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* =====================================================
+       Responsive Breakpoints
+       ===================================================== */
+    @media (max-width: 1040px) {
+      .role-pill { display: none; }
+      .gcp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cli-layout { grid-template-columns: 1fr; }
+      .inspector-grid { grid-template-columns: 1fr; }
+      .loop-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pipeline-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .nav-grid {
+        grid-template-columns: 1fr auto;
+      }
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .band { padding: 64px 0; }
+      .hero { padding: 52px 0 60px; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .gcp-grid { grid-template-columns: 1fr; }
+      .loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .theme-label { display: none; }
+      .theme-btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+      .terminal-input { font-size: 16px; }
+      .dialog-actions { grid-template-columns: 1fr; }
+      .mac-titlebar { grid-template-columns: 56px 1fr 56px; }
+      .terminal-bar { grid-template-columns: 56px 1fr 78px; }
+      .btn { width: 100%; }
+      .hero-ctas { width: 100%; flex-direction: column; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="top-bar">
+    <div class="container nav-grid">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">LR</span>
+        <button type="button" class="name-trigger brand-name" data-open-profile aria-haspopup="dialog" aria-controls="profile-dialog">
+          <span>Lokesh Reddy KR</span>
+          <svg class="info-dot" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5"></circle>
+            <path d="M8 7.2v4M8 4.8h.01" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <span class="role-pill">Java Developer</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#gcp">GCP Concepts</a>
+        <a href="#gemini-cli">Gemini CLI</a>
+        <a href="#agentic-ai">Agentic AI</a>
+        <a href="#pipeline">Architecture</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch color theme" aria-pressed="false">
+          <span class="icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+
+        <button type="button" class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" hidden>
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#gcp">GCP Concepts</a>
+      <a href="#gemini-cli">Gemini CLI</a>
+      <a href="#agentic-ai">Agentic AI</a>
+      <a href="#pipeline">Architecture</a>
+      <button type="button" class="mobile-contact-btn" data-open-profile aria-haspopup="dialog" aria-controls="profile-dialog">Contact &amp; Profile</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-eyebrow-pill">
+          <button type="button" class="name-trigger" data-open-profile aria-haspopup="dialog" aria-controls="profile-dialog">
+            <span>Lokesh Reddy KR</span>
+          </button>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="role-label">Java Developer</span>
+        </div>
+
+        <h1 class="hero-title">Java, cloud-native.<br />Built for Agentic AI.</h1>
+        <p class="hero-sub">
+          A practical architecture guide connecting Google Cloud Platform services,
+          terminal-first workflows with <code class="inline-code">@google/gemini-cli</code>,
+          and production Agentic AI frameworks for backend Java systems.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#gcp">Explore GCP Concepts</a>
+          <a class="btn btn-secondary" href="#gemini-cli">Try Gemini CLI Simulator</a>
+        </div>
+
+        <div class="mac-window">
+          <div class="mac-titlebar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <div class="mac-filename">AgentService.java</div>
+            <button type="button" class="copy-mini-btn" data-copy-target="hero-code-raw">Copy</button>
+          </div>
+          <div class="code-scroll" role="region" aria-label="AgentService.java source code" tabindex="0"><table class="code-table"><tbody>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-kw">package</span> dev.lokesh.agent;</td></tr>
+<tr><td class="ln" aria-hidden="true">2</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-kw">import</span> org.springframework.ai.chat.client.<span class="tk-type">ChatClient</span>;</td></tr>
+<tr><td class="ln" aria-hidden="true">4</td><td class="lc"><span class="tk-kw">import</span> org.springframework.web.bind.annotation.*;</td></tr>
+<tr><td class="ln" aria-hidden="true">5</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">6</td><td class="lc"><span class="tk-ann">@RestController</span></td></tr>
+<tr><td class="ln" aria-hidden="true">7</td><td class="lc"><span class="tk-ann">@RequestMapping</span>(<span class="tk-str">&quot;/api/v1/assistant&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">8</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">class</span> <span class="tk-type">AgentService</span> {</td></tr>
+<tr><td class="ln" aria-hidden="true">9</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">10</td><td class="lc">    <span class="tk-kw">private</span> <span class="tk-kw">final</span> <span class="tk-type">ChatClient</span> agent;</td></tr>
+<tr><td class="ln" aria-hidden="true">11</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">12</td><td class="lc">    <span class="tk-kw">public</span> <span class="tk-type">AgentService</span>(<span class="tk-type">ChatClient</span>.<span class="tk-type">Builder</span> builder, <span class="tk-type">OrderTools</span> tools) {</td></tr>
+<tr><td class="ln" aria-hidden="true">13</td><td class="lc">        <span class="tk-kw">this</span>.agent = builder</td></tr>
+<tr><td class="ln" aria-hidden="true">14</td><td class="lc">            .<span class="tk-fn">defaultSystem</span>(<span class="tk-str">&quot;Resolve order queries using verified tools.&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">15</td><td class="lc">            .<span class="tk-fn">defaultTools</span>(tools)</td></tr>
+<tr><td class="ln" aria-hidden="true">16</td><td class="lc">            .<span class="tk-fn">build</span>();</td></tr>
+<tr><td class="ln" aria-hidden="true">17</td><td class="lc">    }</td></tr>
+<tr><td class="ln" aria-hidden="true">18</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">19</td><td class="lc">    <span class="tk-ann">@PostMapping</span>(<span class="tk-str">&quot;/resolve&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">20</td><td class="lc">    <span class="tk-kw">public</span> <span class="tk-type">AgentReply</span> <span class="tk-fn">resolve</span>(<span class="tk-ann">@RequestBody</span> <span class="tk-type">TicketRequest</span> req) {</td></tr>
+<tr><td class="ln" aria-hidden="true">21</td><td class="lc">        <span class="tk-kw">return</span> agent.<span class="tk-fn">prompt</span>()</td></tr>
+<tr><td class="ln" aria-hidden="true">22</td><td class="lc">            .<span class="tk-fn">user</span>(req.<span class="tk-fn">summary</span>())</td></tr>
+<tr><td class="ln" aria-hidden="true">23</td><td class="lc">            .<span class="tk-fn">advisors</span>(a -&gt; a.<span class="tk-fn">param</span>(<span class="tk-str">&quot;session_id&quot;</span>, req.<span class="tk-fn">sessionId</span>()))</td></tr>
+<tr><td class="ln" aria-hidden="true">24</td><td class="lc">            .<span class="tk-fn">call</span>()</td></tr>
+<tr><td class="ln" aria-hidden="true">25</td><td class="lc">            .<span class="tk-fn">entity</span>(<span class="tk-type">AgentReply</span>.<span class="tk-kw">class</span>);</td></tr>
+<tr><td class="ln" aria-hidden="true">26</td><td class="lc">    }</td></tr>
+<tr><td class="ln" aria-hidden="true">27</td><td class="lc">}</td></tr>
+</tbody></table></div>
+          <pre id="hero-code-raw" hidden>package dev.lokesh.agent;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(&quot;/api/v1/assistant&quot;)
+public class AgentService {
+
+    private final ChatClient agent;
+
+    public AgentService(ChatClient.Builder builder, OrderTools tools) {
+        this.agent = builder
+            .defaultSystem(&quot;Resolve order queries using verified tools.&quot;)
+            .defaultTools(tools)
+            .build();
+    }
+
+    @PostMapping(&quot;/resolve&quot;)
+    public AgentReply resolve(@RequestBody TicketRequest req) {
+        return agent.prompt()
+            .user(req.summary())
+            .advisors(a -&gt; a.param(&quot;session_id&quot;, req.sessionId()))
+            .call()
+            .entity(AgentReply.class);
+    }
+}</pre>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Cloud-Native GCP</h3>
+            <p>Stateless Cloud Run services, GKE Autopilot fleets, Pub/Sub event streams, and keyless Workload Identity Federation.</p>
+          </div>
+          <div class="pillar">
+            <h3>Terminal-First CLI</h3>
+            <p>Repository-aware refactoring, <code class="inline-code">GEMINI.md</code> context, MCP servers, and sandboxed automation right beside Maven and Gradle.</p>
+          </div>
+          <div class="pillar">
+            <h3>Production Java Agents</h3>
+            <p>Bounded tool-calling loops, typed graph workflows, session memory compaction, and OpenTelemetry tracing across modern Java frameworks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: GCP Concepts -->
+    <section class="band band-alt" id="gcp">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Google Cloud Platform</div>
+          <h2 class="section-title">Core GCP architecture for Java services.</h2>
+          <p class="section-sub">
+            From serverless Spring Boot containers to the Gemini Enterprise Agent Platform introduced in April 2026
+            on top of Vertex AI. Filter by layer and select any card to inspect integration guidance and CLI commands.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter GCP concepts">
+          <button type="button" class="pill-btn active" data-filter="all" role="tab" aria-selected="true">All (9)</button>
+          <button type="button" class="pill-btn" data-filter="compute" role="tab" aria-selected="false">Compute</button>
+          <button type="button" class="pill-btn" data-filter="data" role="tab" aria-selected="false">Data &amp; Events</button>
+          <button type="button" class="pill-btn" data-filter="agent" role="tab" aria-selected="false">Agent Platform</button>
+          <button type="button" class="pill-btn" data-filter="security" role="tab" aria-selected="false">Security &amp; CI/CD</button>
+        </div>
+
+        <div class="gcp-grid" id="gcp-grid"></div>
+
+        <div class="inspector" id="gcp-inspector" aria-live="polite">
+          <div class="inspector-grid">
+            <div>
+              <span class="gcp-cat" id="insp-cat">Compute</span>
+              <h3 id="insp-title">Cloud Run</h3>
+              <p class="inspector-lead" id="insp-desc"></p>
+              <div class="inspector-meta">
+                <div class="meta-row">
+                  <div class="meta-label">When to use it</div>
+                  <div class="meta-value" id="insp-when"></div>
+                </div>
+                <div class="meta-row">
+                  <div class="meta-label">Java integration tip</div>
+                  <div class="meta-value" id="insp-tip"></div>
+                </div>
+              </div>
+            </div>
+            <div class="snippet-box">
+              <div class="snippet-title">
+                <span id="insp-cmd-label">gcloud example</span>
+                <button type="button" class="copy-mini-btn snippet-copy-btn" id="insp-copy-btn">Copy</button>
+              </div>
+              <pre class="snippet-pre" id="insp-cmd"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Gemini CLI -->
+    <section class="band" id="gemini-cli">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Developer Workflow · v0.74.0</div>
+          <h2 class="section-title">Gemini CLI inside your Java repo.</h2>
+          <p class="section-sub">
+            The open-source <code class="inline-code">@google/gemini-cli</code> terminal agent runs directly inside Maven
+            and Gradle projects—reading code context, calling MCP tools, and gating risky shell actions behind approval.
+            Install stable with <code class="inline-code">npm install -g @google/gemini-cli</code>.
+          </p>
+        </div>
+
+        <div class="cli-layout">
+          <div class="cli-cards">
+            <div class="cli-card">
+              <h3>Project Memory <span class="cli-tag">GEMINI.md</span></h3>
+              <p>Keep Java version, Spring Boot conventions, test commands, and package guardrails in a committed root <code class="inline-code">GEMINI.md</code> so every prompt stays grounded in team standards.</p>
+            </div>
+            <div class="cli-card">
+              <h3>MCP Servers <span class="cli-tag">settings.json</span></h3>
+              <p>Connect database schemas, issue trackers, or Google Cloud docs using <code class="inline-code">gemini mcp add</code>. Servers without <code class="inline-code">trust: true</code> prompt before each tool invocation.</p>
+            </div>
+            <div class="cli-card">
+              <h3>Extensions &amp; Skills <span class="cli-tag">gemini-extension.json</span></h3>
+              <p>Bundle reusable <code class="inline-code">.toml</code> slash commands, <code class="inline-code">SKILL.md</code> guides, hooks, policies, and MCP configs for one-command team install via <code class="inline-code">gemini extensions install</code>.</p>
+            </div>
+            <div class="cli-card">
+              <h3>Folder Trust &amp; Sandboxing <span class="cli-tag">Node 22 Docker</span></h3>
+              <p>Untrusted folders block project <code class="inline-code">.env</code> files, auto-accept mode, and MCP connections. Container sandboxes isolate file and shell actions using Artifact Registry lifecycle-tagged images.</p>
+            </div>
+            <p class="quota-note">
+              Typical daily quotas: 1,000 requests/day with personal Google login (Gemini Code Assist for individuals),
+              250/day on a free Flash API key, 1,500/day on Google AI Pro, and 2,000/day on Google AI Ultra.
+            </p>
+          </div>
+
+          <div class="terminal-card" aria-label="Interactive Gemini CLI simulator">
+            <div class="terminal-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="terminal-title">gemini — ~/order-service (Java)</div>
+              <button type="button" class="term-copy-btn" id="term-copy-btn">Copy log</button>
+            </div>
+
+            <div class="chip-strip" aria-label="Quick CLI commands">
+              <button type="button" class="cmd-chip" data-cmd="review @pom.xml">review @pom.xml</button>
+              <button type="button" class="cmd-chip" data-cmd="/mcp list">/mcp list</button>
+              <button type="button" class="cmd-chip" data-cmd="plan refactor">plan refactor</button>
+              <button type="button" class="cmd-chip" data-cmd="cat GEMINI.md">cat GEMINI.md</button>
+              <button type="button" class="cmd-chip" data-cmd="make deploy">make deploy</button>
+              <button type="button" class="cmd-chip" data-cmd="help">help</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+
+            <form class="terminal-form" id="terminal-form" autocomplete="off">
+              <span class="prompt-glyph" aria-hidden="true">&gt;</span>
+              <input
+                type="text"
+                class="terminal-input"
+                id="terminal-input"
+                placeholder="Type a command (try help or make deploy)..."
+                aria-label="Gemini CLI command input"
+                spellcheck="false"
+                autocapitalize="none"
+              />
+              <button type="submit" class="term-run-btn">Run</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Agentic AI in Java -->
+    <section class="band band-alt" id="agentic-ai">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Agentic AI in Java</div>
+          <h2 class="section-title">Structured loops. Typed frameworks.</h2>
+          <p class="section-sub">
+            Reliable Java agents pair model reasoning with strict schemas, bounded tool iterations,
+            human-in-the-loop approval gates, and OpenTelemetry visibility at every step.
+          </p>
+        </div>
+
+        <div class="loop-steps" id="loop-steps" role="tablist" aria-label="Agentic execution loop"></div>
+        <div class="step-detail" id="step-detail" aria-live="polite">
+          <h4 id="step-title"></h4>
+          <p id="step-desc"></p>
+        </div>
+
+        <div class="subhead-row">
+          <h3>Java Agent Framework Comparison</h3>
+          <div class="segmented" role="tablist" aria-label="Select Java AI framework">
+            <button type="button" class="seg-btn active" data-fw="spring" role="tab" aria-selected="true">Spring AI 2.1</button>
+            <button type="button" class="seg-btn" data-fw="adk" role="tab" aria-selected="false">Google ADK 2.0</button>
+            <button type="button" class="seg-btn" data-fw="lc4j" role="tab" aria-selected="false">LangChain4j 1.25</button>
+          </div>
+        </div>
+
+        <div class="fw-panel">
+          <div class="fw-meta">
+            <div class="fw-meta-text">
+              <strong id="fw-name">Spring AI 2.1.0 GA</strong>
+              <span id="fw-summary">Built on Spring Boot 4.2 · Session API, Decision Models, bounded tool calls &amp; MCP 2026-07-28 support.</span>
+            </div>
+            <span class="fw-badge" id="fw-date">GA · Nov 20, 2026</span>
+          </div>
+
+          <div class="mac-titlebar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <div class="mac-filename" id="fw-filename">SpringAiOrderAgent.java</div>
+            <button type="button" class="copy-mini-btn" id="fw-copy-btn">Copy</button>
+          </div>
+
+          <div data-fw-pane="spring">
+            <div class="code-scroll" role="region" aria-label="SpringAiOrderAgent.java source code" tabindex="0"><table class="code-table"><tbody>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Spring AI 2.1.0 GA (Spring Boot 4.2 · Nov 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Session memory + tool limits + MCP 2026-07-28 support</span></td></tr>
+<tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-ann">@Service</span></td></tr>
+<tr><td class="ln" aria-hidden="true">4</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">class</span> <span class="tk-type">SpringAiOrderAgent</span> {</td></tr>
+<tr><td class="ln" aria-hidden="true">5</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">6</td><td class="lc">    <span class="tk-kw">private</span> <span class="tk-kw">final</span> <span class="tk-type">ChatClient</span> chatClient;</td></tr>
+<tr><td class="ln" aria-hidden="true">7</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">8</td><td class="lc">    <span class="tk-kw">public</span> <span class="tk-type">SpringAiOrderAgent</span>(<span class="tk-type">ChatClient</span>.<span class="tk-type">Builder</span> builder,</td></tr>
+<tr><td class="ln" aria-hidden="true">9</td><td class="lc">                              <span class="tk-type">ToolCallingAdvisor</span> toolAdvisor,</td></tr>
+<tr><td class="ln" aria-hidden="true">10</td><td class="lc">                              <span class="tk-type">OrderLookupTools</span> tools) {</td></tr>
+<tr><td class="ln" aria-hidden="true">11</td><td class="lc">        <span class="tk-kw">this</span>.chatClient = builder</td></tr>
+<tr><td class="ln" aria-hidden="true">12</td><td class="lc">            .<span class="tk-fn">defaultSystem</span>(<span class="tk-str">&quot;Answer using tool results only. Never invent IDs.&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">13</td><td class="lc">            .<span class="tk-fn">defaultAdvisors</span>(toolAdvisor) <span class="tk-cm">// bounded tool-call loop</span></td></tr>
+<tr><td class="ln" aria-hidden="true">14</td><td class="lc">            .<span class="tk-fn">defaultTools</span>(tools)</td></tr>
+<tr><td class="ln" aria-hidden="true">15</td><td class="lc">            .<span class="tk-fn">build</span>();</td></tr>
+<tr><td class="ln" aria-hidden="true">16</td><td class="lc">    }</td></tr>
+<tr><td class="ln" aria-hidden="true">17</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">18</td><td class="lc">    <span class="tk-kw">public</span> <span class="tk-type">String</span> <span class="tk-fn">handle</span>(<span class="tk-type">String</span> sessionId, <span class="tk-type">String</span> question) {</td></tr>
+<tr><td class="ln" aria-hidden="true">19</td><td class="lc">        <span class="tk-kw">return</span> chatClient.<span class="tk-fn">prompt</span>()</td></tr>
+<tr><td class="ln" aria-hidden="true">20</td><td class="lc">            .<span class="tk-fn">user</span>(question)</td></tr>
+<tr><td class="ln" aria-hidden="true">21</td><td class="lc">            .<span class="tk-fn">advisors</span>(a -&gt; a.<span class="tk-fn">param</span>(<span class="tk-str">&quot;sessionId&quot;</span>, sessionId))</td></tr>
+<tr><td class="ln" aria-hidden="true">22</td><td class="lc">            .<span class="tk-fn">call</span>()</td></tr>
+<tr><td class="ln" aria-hidden="true">23</td><td class="lc">            .<span class="tk-fn">content</span>();</td></tr>
+<tr><td class="ln" aria-hidden="true">24</td><td class="lc">    }</td></tr>
+<tr><td class="ln" aria-hidden="true">25</td><td class="lc">}</td></tr>
+</tbody></table></div>
+            <pre id="raw-spring" hidden>// Spring AI 2.1.0 GA (Spring Boot 4.2 · Nov 2026)
+// Session memory + tool limits + MCP 2026-07-28 support
+@Service
+public class SpringAiOrderAgent {
+
+    private final ChatClient chatClient;
+
+    public SpringAiOrderAgent(ChatClient.Builder builder,
+                              ToolCallingAdvisor toolAdvisor,
+                              OrderLookupTools tools) {
+        this.chatClient = builder
+            .defaultSystem(&quot;Answer using tool results only. Never invent IDs.&quot;)
+            .defaultAdvisors(toolAdvisor) // bounded tool-call loop
+            .defaultTools(tools)
+            .build();
+    }
+
+    public String handle(String sessionId, String question) {
+        return chatClient.prompt()
+            .user(question)
+            .advisors(a -&gt; a.param(&quot;sessionId&quot;, sessionId))
+            .call()
+            .content();
+    }
+}</pre>
+          </div>
+          <div data-fw-pane="adk" hidden>
+            <div class="code-scroll" role="region" aria-label="OrderWorkflowApp.java source code" tabindex="0"><table class="code-table"><tbody>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Google ADK for Java 2.0.0 (Dec 11, 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Typed RxJava graph workflows + OpenTelemetry spans</span></td></tr>
+<tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-type">Workflow</span> orderFlow = <span class="tk-type">Workflow</span>.<span class="tk-fn">builder</span>()</td></tr>
+<tr><td class="ln" aria-hidden="true">4</td><td class="lc">    .<span class="tk-fn">name</span>(<span class="tk-str">&quot;order-triage-graph&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">5</td><td class="lc">    .<span class="tk-fn">edges</span>(g -&gt; g.<span class="tk-fn">fromStart</span>()</td></tr>
+<tr><td class="ln" aria-hidden="true">6</td><td class="lc">        .<span class="tk-fn">chain</span>(classifierNode)</td></tr>
+<tr><td class="ln" aria-hidden="true">7</td><td class="lc">        .<span class="tk-fn">route</span>(r -&gt; r</td></tr>
+<tr><td class="ln" aria-hidden="true">8</td><td class="lc">            .<span class="tk-fn">on</span>(<span class="tk-str">&quot;refund&quot;</span>, refundAgent)</td></tr>
+<tr><td class="ln" aria-hidden="true">9</td><td class="lc">            .<span class="tk-fn">on</span>(<span class="tk-str">&quot;tracking&quot;</span>, trackingNode))</td></tr>
+<tr><td class="ln" aria-hidden="true">10</td><td class="lc">        .<span class="tk-fn">chain</span>(summaryNode))</td></tr>
+<tr><td class="ln" aria-hidden="true">11</td><td class="lc">    .<span class="tk-fn">build</span>();</td></tr>
+<tr><td class="ln" aria-hidden="true">12</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">13</td><td class="lc"><span class="tk-type">InMemoryRunner</span> runner = <span class="tk-kw">new</span> <span class="tk-type">InMemoryRunner</span>(orderFlow);</td></tr>
+<tr><td class="ln" aria-hidden="true">14</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">15</td><td class="lc"><span class="tk-cm">// Each node emits invoke_node / generate_content spans</span></td></tr>
+<tr><td class="ln" aria-hidden="true">16</td><td class="lc"><span class="tk-type">Flowable</span>&lt;<span class="tk-type">Event</span>&gt; events = runner.<span class="tk-fn">runAsync</span>(</td></tr>
+<tr><td class="ln" aria-hidden="true">17</td><td class="lc">    <span class="tk-str">&quot;user-42&quot;</span>,</td></tr>
+<tr><td class="ln" aria-hidden="true">18</td><td class="lc">    <span class="tk-str">&quot;session-108&quot;</span>,</td></tr>
+<tr><td class="ln" aria-hidden="true">19</td><td class="lc">    <span class="tk-type">Content</span>.<span class="tk-fn">fromParts</span>(<span class="tk-type">Part</span>.<span class="tk-fn">fromText</span>(<span class="tk-str">&quot;Track order #ORD-904&quot;</span>))</td></tr>
+<tr><td class="ln" aria-hidden="true">20</td><td class="lc">);</td></tr>
+<tr><td class="ln" aria-hidden="true">21</td><td class="lc">events.<span class="tk-fn">blockingForEach</span>(evt -&gt; <span class="tk-type">System</span>.out.<span class="tk-fn">println</span>(evt.<span class="tk-fn">stringifyContent</span>()));</td></tr>
+</tbody></table></div>
+            <pre id="raw-adk" hidden>// Google ADK for Java 2.0.0 (Dec 11, 2026)
+// Typed RxJava graph workflows + OpenTelemetry spans
+Workflow orderFlow = Workflow.builder()
+    .name(&quot;order-triage-graph&quot;)
+    .edges(g -&gt; g.fromStart()
+        .chain(classifierNode)
+        .route(r -&gt; r
+            .on(&quot;refund&quot;, refundAgent)
+            .on(&quot;tracking&quot;, trackingNode))
+        .chain(summaryNode))
+    .build();
+
+InMemoryRunner runner = new InMemoryRunner(orderFlow);
+
+// Each node emits invoke_node / generate_content spans
+Flowable&lt;Event&gt; events = runner.runAsync(
+    &quot;user-42&quot;,
+    &quot;session-108&quot;,
+    Content.fromParts(Part.fromText(&quot;Track order #ORD-904&quot;))
+);
+events.blockingForEach(evt -&gt; System.out.println(evt.stringifyContent()));</pre>
+          </div>
+          <div data-fw-pane="lc4j" hidden>
+            <div class="code-scroll" role="region" aria-label="BillingAiService.java source code" tabindex="0"><table class="code-table"><tbody>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// LangChain4j 1.25.0 (Dec 11, 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Declarative AI Services usable across Spring, Quarkus &amp; CDI</span></td></tr>
+<tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">interface</span> <span class="tk-type">BillingAiService</span> {</td></tr>
+<tr><td class="ln" aria-hidden="true">4</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">5</td><td class="lc">    <span class="tk-ann">@SystemMessage</span>(<span class="tk-str">&quot;Verify invoice status with BillingTools before replying.&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">6</td><td class="lc">    <span class="tk-type">String</span> <span class="tk-fn">explainCharge</span>(<span class="tk-ann">@MemoryId</span> <span class="tk-type">String</span> userId, <span class="tk-ann">@UserMessage</span> <span class="tk-type">String</span> query);</td></tr>
+<tr><td class="ln" aria-hidden="true">7</td><td class="lc">}</td></tr>
+<tr><td class="ln" aria-hidden="true">8</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">9</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">class</span> <span class="tk-type">BillingTools</span> {</td></tr>
+<tr><td class="ln" aria-hidden="true">10</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">11</td><td class="lc">    <span class="tk-ann">@Tool</span>(<span class="tk-str">&quot;Look up invoice status and tax breakdown by invoice ID&quot;</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">12</td><td class="lc">    <span class="tk-kw">public</span> <span class="tk-type">InvoiceSummary</span> <span class="tk-fn">fetchInvoice</span>(<span class="tk-type">String</span> invoiceId) {</td></tr>
+<tr><td class="ln" aria-hidden="true">13</td><td class="lc">        <span class="tk-kw">return</span> invoiceRepo.<span class="tk-fn">findSummary</span>(invoiceId)</td></tr>
+<tr><td class="ln" aria-hidden="true">14</td><td class="lc">            .<span class="tk-fn">orElseThrow</span>(() -&gt; <span class="tk-kw">new</span> <span class="tk-type">IllegalArgumentException</span>(<span class="tk-str">&quot;Unknown invoice&quot;</span>));</td></tr>
+<tr><td class="ln" aria-hidden="true">15</td><td class="lc">    }</td></tr>
+<tr><td class="ln" aria-hidden="true">16</td><td class="lc">}</td></tr>
+<tr><td class="ln" aria-hidden="true">17</td><td class="lc">&nbsp;</td></tr>
+<tr><td class="ln" aria-hidden="true">18</td><td class="lc"><span class="tk-type">BillingAiService</span> billing = <span class="tk-type">AiServices</span>.<span class="tk-fn">builder</span>(<span class="tk-type">BillingAiService</span>.<span class="tk-kw">class</span>)</td></tr>
+<tr><td class="ln" aria-hidden="true">19</td><td class="lc">    .<span class="tk-fn">chatModel</span>(geminiModel)</td></tr>
+<tr><td class="ln" aria-hidden="true">20</td><td class="lc">    .<span class="tk-fn">tools</span>(<span class="tk-kw">new</span> <span class="tk-type">BillingTools</span>())</td></tr>
+<tr><td class="ln" aria-hidden="true">21</td><td class="lc">    .<span class="tk-fn">chatMemoryProvider</span>(memoryStore::get)</td></tr>
+<tr><td class="ln" aria-hidden="true">22</td><td class="lc">    .<span class="tk-fn">build</span>();</td></tr>
+</tbody></table></div>
+            <pre id="raw-lc4j" hidden>// LangChain4j 1.25.0 (Dec 11, 2026)
+// Declarative AI Services usable across Spring, Quarkus &amp; CDI
+public interface BillingAiService {
+
+    @SystemMessage(&quot;Verify invoice status with BillingTools before replying.&quot;)
+    String explainCharge(@MemoryId String userId, @UserMessage String query);
+}
+
+public class BillingTools {
+
+    @Tool(&quot;Look up invoice status and tax breakdown by invoice ID&quot;)
+    public InvoiceSummary fetchInvoice(String invoiceId) {
+        return invoiceRepo.findSummary(invoiceId)
+            .orElseThrow(() -&gt; new IllegalArgumentException(&quot;Unknown invoice&quot;));
+    }
+}
+
+BillingAiService billing = AiServices.builder(BillingAiService.class)
+    .chatModel(geminiModel)
+    .tools(new BillingTools())
+    .chatMemoryProvider(memoryStore::get)
+    .build();</pre>
+          </div>
+        </div>
+
+        <!-- Reference Architecture Pipeline -->
+        <div id="pipeline">
+          <div class="subhead-row" style="margin-bottom:16px;">
+            <h3>End-to-End Reference Pipeline</h3>
+            <span style="font-size:13px;color:var(--text-tertiary);">Use ← / → arrow keys when a stage is focused</span>
+          </div>
+          <div class="pipeline-grid" id="pipeline-grid" role="tablist" aria-label="Architecture pipeline stages"></div>
+          <div class="pipe-detail" aria-live="polite">
+            <div class="pipe-detail-main">
+              <h4 id="pipe-detail-title"></h4>
+              <p id="pipe-detail-desc"></p>
+            </div>
+            <div class="pipe-nav-hint">
+              <code class="inline-code" id="pipe-detail-stack"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-author">
+        <button type="button" class="name-trigger" data-open-profile aria-haspopup="dialog" aria-controls="profile-dialog">
+          <strong>Lokesh Reddy KR</strong>
+        </button>
+        <span aria-hidden="true">·</span>
+        <span>Java Developer</span>
+      </div>
+      <div class="footer-right">
+        <span class="theme-indicator" id="footer-theme-badge">Light Mode</span>
+        <a href="#top" class="back-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact & Profile Details Dialog -->
+  <div class="dialog-backdrop" id="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-dialog-title" hidden>
+    <div class="dialog-card">
+      <button type="button" class="dialog-close" id="profile-close" aria-label="Close contact dialog">&times;</button>
+
+      <div class="profile-head">
+        <div class="monogram" aria-hidden="true">LR</div>
+        <div>
+          <h2 id="profile-dialog-title">Lokesh Reddy KR</h2>
+          <div class="profile-role">Java Developer</div>
+        </div>
+      </div>
+
+      <p class="profile-summary">
+        Backend Software Engineer · 6 Years Experience · Java, Spring Framework, GCP &amp; Agentic AI.
+      </p>
+
+      <div class="contact-group">
+        <div class="contact-row">
+          <div class="contact-info">
+            <div class="contact-label">Email</div>
+            <div class="contact-val">lokeshjava1818@gmail.com</div>
+          </div>
+          <button type="button" class="contact-copy" data-copy-text="lokeshjava1818@gmail.com">Copy</button>
+        </div>
+        <div class="contact-row">
+          <div class="contact-info">
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-val">https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/</div>
+          </div>
+          <button type="button" class="contact-copy" data-copy-text="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/">Copy</button>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <a class="btn btn-primary" href="mailto:lokeshjava1818@gmail.com">Send Email</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* -----------------------------------------
+         1. Theme Switcher (Light / Dark)
+         ----------------------------------------- */
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeLabel = document.getElementById('theme-label');
+      var footerBadge = document.getElementById('footer-theme-badge');
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', next);
+        if (persist) {
+          try { localStorage.setItem('lr-theme', next); } catch (e) {}
+        }
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+          themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        if (themeLabel) {
+          themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+        }
+        if (footerBadge) {
+          footerBadge.textContent = next === 'dark' ? 'Dark Mode' : 'Light Mode';
+        }
+      }
+
+      applyTheme(htmlEl.getAttribute('data-theme') || 'light', false);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+
+      /* -----------------------------------------
+         2. Mobile Drawer Navigation
+         ----------------------------------------- */
+      var menuBtn = document.getElementById('menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+
+      function setDrawer(open) {
+        if (!drawer || !menuBtn) return;
+        drawer.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (iconOpen) iconOpen.hidden = open;
+        if (iconClose) iconClose.hidden = !open;
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          setDrawer(!drawer.classList.contains('open'));
+        });
+      }
+
+      if (drawer) {
+        drawer.querySelectorAll('a, button').forEach(function (el) {
+          el.addEventListener('click', function () { setDrawer(false); });
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 860) setDrawer(false);
+      });
+
+      /* -----------------------------------------
+         3. Safe Clipboard Helper
+         ----------------------------------------- */
+      function copyText(text, btn, defaultText) {
+        var done = function () {
+          if (!btn) return;
+          var orig = defaultText || btn.textContent;
+          btn.textContent = 'Copied';
+          btn.classList.add('copied');
+          window.setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text, done);
+          });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          cb();
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (el) copyText(el.textContent, btn, 'Copy');
+        });
+      });
+
+      document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyText(btn.getAttribute('data-copy-text'), btn, 'Copy');
+        });
+      });
+
+      /* -----------------------------------------
+         4. GCP Concepts Grid & Inline Inspector
+         ----------------------------------------- */
+      var gcpItems = [
+        {
+          id: 'cloud-run',
+          cat: 'compute',
+          catLabel: 'Compute',
+          title: 'Cloud Run',
+          summary: 'Serverless containers for Spring Boot APIs and lightweight AI microservices with automatic scale-to-zero.',
+          when: 'Ideal for HTTP REST services, webhooks, async Pub/Sub push handlers, and bursty agent endpoints.',
+          tip: 'Enable startup CPU boost and pair Java virtual threads or GraalVM native images to keep cold starts low.',
+          cmdLabel: 'gcloud run deploy',
+          cmd: [
+            'gcloud run deploy order-agent \\',
+            '  --source . \\',
+            '  --region asia-south1 \\',
+            '  --cpu-boost --min-instances 1 \\',
+            '  --no-allow-unauthenticated'
+          ].join('\n')
+        },
+        {
+          id: 'gke',
+          cat: 'compute',
+          catLabel: 'Compute',
+          title: 'GKE Autopilot',
+          summary: 'Managed Kubernetes clusters with built-in Workload Identity Federation for multi-service Java platforms.',
+          when: 'Choose GKE for steady high-throughput fleets, sidecar proxies, custom networking, or long-running stateful workers.',
+          tip: 'Pin JVM container memory limits with -XX:MaxRAMPercentage=75.0 and configure Startup/Readiness probes.',
+          cmdLabel: 'gcloud container clusters',
+          cmd: [
+            'gcloud container clusters describe java-prod \\',
+            '  --location asia-south1 \\',
+            '  --format="value(workloadIdentityConfig.workloadPool)"'
+          ].join('\n')
+        },
+        {
+          id: 'pubsub',
+          cat: 'data',
+          catLabel: 'Data & Events',
+          title: 'Pub/Sub',
+          summary: 'Global, decoupled asynchronous messaging backbone connecting Java microservices and agent pipelines.',
+          when: 'Use for event-driven order workflows, outbox publishing, retry buffering, and decoupling slow LLM calls from APIs.',
+          tip: 'Always attach a Dead Letter Topic with max delivery attempts and keep consumer handlers idempotent.',
+          cmdLabel: 'gcloud pubsub setup',
+          cmd: [
+            'gcloud pubsub subscriptions create order-agent-sub \\',
+            '  --topic order-events \\',
+            '  --dead-letter-topic order-events-dlq \\',
+            '  --max-delivery-attempts 5'
+          ].join('\n')
+        },
+        {
+          id: 'alloydb',
+          cat: 'data',
+          catLabel: 'Data & Events',
+          title: 'Cloud SQL, AlloyDB & Spanner',
+          summary: 'Managed transactional databases supporting pgvector embeddings for hybrid RAG and global consistency.',
+          when: 'Pick Cloud SQL for standard Postgres, AlloyDB for analytical + vector search load, and Spanner for global ACID scale.',
+          tip: 'Use IAM database authentication with HikariCP socket factories instead of rotating static DB passwords.',
+          cmdLabel: 'pgvector similarity query',
+          cmd: [
+            'SELECT doc_id, title, 1 - (embedding <=> :queryVec) AS score',
+            'FROM kb_chunks',
+            'WHERE tenant_id = :tenant',
+            'ORDER BY embedding <=> :queryVec',
+            'LIMIT 5;'
+          ].join('\n')
+        },
+        {
+          id: 'agent-platform',
+          cat: 'agent',
+          catLabel: 'Agent Platform',
+          title: 'Gemini Enterprise Agent Platform',
+          summary: 'April 2026 evolution building on Vertex AI with Agent Studio, upgraded ADK, and persistent Agent Runtime.',
+          when: 'Use when shipping multi-step production agents needing Memory Bank long-term context and multi-day execution state.',
+          tip: 'Orchestrate deterministic compliance branches in Java ADK graphs while letting Gemini handle unstructured triage.',
+          cmdLabel: 'ADK workflow pattern',
+          cmd: [
+            'Workflow flow = Workflow.builder()',
+            '  .edges(g -> g.fromStart()',
+            '    .chain(intakeAgent)',
+            '    .chain(policyCheckNode))',
+            '  .build();'
+          ].join('\n')
+        },
+        {
+          id: 'agent-governance',
+          cat: 'agent',
+          catLabel: 'Agent Platform',
+          title: 'Agent Identity & Gateway',
+          summary: 'Cryptographic per-agent IDs, a centralized Agent Registry, and Model Armor checks at Agent Gateway.',
+          when: 'Essential in enterprise deployments to audit every tool call and prevent prompt injection or data leakage.',
+          tip: 'Register only approved MCP tools in Agent Registry and enforce least-privilege IAM bindings per agent ID.',
+          cmdLabel: 'Governance layers',
+          cmd: [
+            'Agent Identity  -> Unique cryptographic audit ID',
+            'Agent Registry  -> Governed tool & skill catalog',
+            'Agent Gateway   -> Unified policy + Model Armor'
+          ].join('\n')
+        },
+        {
+          id: 'agent-ops',
+          cat: 'agent',
+          catLabel: 'Agent Platform',
+          title: 'Agent Observability & Optimizer',
+          summary: 'Synthetic conversation simulation, visual reasoning traces, and automated instruction tuning.',
+          when: 'Use during pre-release gating and post-incident debugging to catch tool-selection drift or hallucinated fields.',
+          tip: 'Export Java OpenTelemetry spans (invoke_workflow, invoke_node, generate_content) directly to Cloud Trace.',
+          cmdLabel: 'application.yml snippet',
+          cmd: [
+            'management:',
+            '  tracing:',
+            '    sampling:',
+            '      probability: 1.0',
+            '  otlp:',
+            '    tracing:',
+            '      endpoint: ${OTEL_EXPORTER_ENDPOINT}'
+          ].join('\n')
+        },
+        {
+          id: 'wif',
+          cat: 'security',
+          catLabel: 'Security & CI/CD',
+          title: 'Workload Identity Federation',
+          summary: 'Keyless IAM authentication for GKE Pods, Cloud Run, and GitHub Actions without long-lived JSON key files.',
+          when: 'Mandatory baseline for production Java apps calling Gemini, Pub/Sub, Cloud Storage, or Secret Manager.',
+          tip: 'Ensure Application Default Credentials (ADC) resolve cleanly and verify no service-account key JSON is bundled.',
+          cmdLabel: 'IAM policy binding',
+          cmd: [
+            'gcloud iam service-accounts add-iam-policy-binding \\',
+            '  order-agent@PROJECT.iam.gserviceaccount.com \\',
+            '  --role roles/iam.workloadIdentityUser \\',
+            '  --member "serviceAccount:PROJECT.svc.id.goog[prod/order-ksa]"'
+          ].join('\n')
+        },
+        {
+          id: 'cloud-build',
+          cat: 'security',
+          catLabel: 'Security & CI/CD',
+          title: 'Cloud Build & Artifact Registry',
+          summary: 'Reproducible Maven/Gradle builds, container vulnerability scanning, and automated image lifecycle cleanup.',
+          when: 'Use for CI packaging, SBOM attestation, and deploying signed images straight to Cloud Run or GKE.',
+          tip: 'Use multi-stage distroless or minimal JRE 21+ base images and cache ~/.m2 across Cloud Build steps.',
+          cmdLabel: 'cloudbuild.yaml',
+          cmd: [
+            'steps:',
+            '  - name: maven:3.9-eclipse-temurin-21',
+            '    args: ["mvn", "-B", "verify", "-DskipITs=false"]',
+            '  - name: gcr.io/cloud-builders/docker',
+            '    args: ["build", "-t", "$REGION-docker.pkg.dev/$PROJECT_ID/app/agent:$SHORT_SHA", "."]'
+          ].join('\n')
+        }
+      ];
+
+      var gcpGrid = document.getElementById('gcp-grid');
+      var inspCat = document.getElementById('insp-cat');
+      var inspTitle = document.getElementById('insp-title');
+      var inspDesc = document.getElementById('insp-desc');
+      var inspWhen = document.getElementById('insp-when');
+      var inspTip = document.getElementById('insp-tip');
+      var inspCmdLabel = document.getElementById('insp-cmd-label');
+      var inspCmd = document.getElementById('insp-cmd');
+      var inspCopyBtn = document.getElementById('insp-copy-btn');
+      var activeGcpId = gcpItems[0].id;
+      var activeFilter = 'all';
+
+      function selectGcp(id) {
+        var item = gcpItems.find(function (x) { return x.id === id; }) || gcpItems[0];
+        activeGcpId = item.id;
+        inspCat.textContent = item.catLabel;
+        inspTitle.textContent = item.title;
+        inspDesc.textContent = item.summary;
+        inspWhen.textContent = item.when;
+        inspTip.textContent = item.tip;
+        inspCmdLabel.textContent = item.cmdLabel;
+        inspCmd.textContent = item.cmd;
+        if (gcpGrid) {
+          gcpGrid.querySelectorAll('.gcp-card').forEach(function (card) {
+            var isSel = card.getAttribute('data-id') === item.id;
+            card.classList.toggle('selected', isSel);
+            card.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          });
+        }
+      }
+
+      function renderGcpGrid() {
+        if (!gcpGrid) return;
+        gcpGrid.innerHTML = '';
+        var visible = gcpItems.filter(function (x) {
+          return activeFilter === 'all' || x.cat === activeFilter;
+        });
+        visible.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gcp-card' + (item.id === activeGcpId ? ' selected' : '');
+          btn.setAttribute('data-id', item.id);
+          btn.setAttribute('aria-pressed', item.id === activeGcpId ? 'true' : 'false');
+
+          var badge = document.createElement('span');
+          badge.className = 'gcp-cat';
+          badge.textContent = item.catLabel;
+
+          var h3 = document.createElement('h3');
+          h3.textContent = item.title;
+
+          var p = document.createElement('p');
+          p.textContent = item.summary;
+
+          var foot = document.createElement('span');
+          foot.className = 'gcp-card-foot';
+          foot.textContent = 'Inspect details ->';
+
+          btn.appendChild(badge);
+          btn.appendChild(h3);
+          btn.appendChild(p);
+          btn.appendChild(foot);
+          btn.addEventListener('click', function () { selectGcp(item.id); });
+          gcpGrid.appendChild(btn);
+        });
+
+        if (!visible.some(function (x) { return x.id === activeGcpId; }) && visible.length) {
+          selectGcp(visible[0].id);
+        }
+      }
+
+      document.querySelectorAll('[data-filter]').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.getAttribute('data-filter');
+          document.querySelectorAll('[data-filter]').forEach(function (p) {
+            var on = p === pill;
+            p.classList.toggle('active', on);
+            p.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          renderGcpGrid();
+        });
+      });
+
+      if (inspCopyBtn) {
+        inspCopyBtn.addEventListener('click', function () {
+          copyText(inspCmd.textContent, inspCopyBtn, 'Copy');
+        });
+      }
+
+      renderGcpGrid();
+      selectGcp(activeGcpId);
+
+      /* -----------------------------------------
+         5. Interactive Gemini CLI Simulator
+         ----------------------------------------- */
+      var termOut = document.getElementById('terminal-output');
+      var termForm = document.getElementById('terminal-form');
+      var termInput = document.getElementById('terminal-input');
+      var termCopyBtn = document.getElementById('term-copy-btn');
+      var cmdHistory = [];
+      var histIdx = -1;
+      var pendingDeploy = false;
+      var streamTimers = [];
+
+      function cancelStream() {
+        streamTimers.forEach(function (t) { window.clearTimeout(t); });
+        streamTimers = [];
+      }
+
+      function appendLine(text, cls) {
+        if (!termOut) return;
+        var div = document.createElement('div');
+        div.className = 'term-line' + (cls ? ' ' + cls : '');
+        div.textContent = text;
+        termOut.appendChild(div);
+        termOut.scrollTop = termOut.scrollHeight;
+      }
+
+      function streamLines(lines) {
+        cancelStream();
+        lines.forEach(function (entry, i) {
+          var timer = window.setTimeout(function () {
+            appendLine(entry.text, entry.cls || '');
+          }, i * 95);
+          streamTimers.push(timer);
+        });
+      }
+
+      var cliResponses = {
+        'review @pom.xml': [
+          { text: 'Reading pom.xml (Spring Boot 4.2, Java 21)...', cls: 'muted' },
+          { text: '[OK] spring-ai-starter-model-vertex-ai-gemini aligned with Spring AI 2.1.0 GA.', cls: 'ok' },
+          { text: '[WARN] Legacy spring-ai-chat-memory starter detected; migrate to Session API.', cls: 'warn' },
+          { text: '[TIP] Pin maven-enforcer-plugin for Java 21 bytecode consistency in Cloud Build.' }
+        ],
+        '/mcp list': [
+          { text: 'Configured MCP servers (.gemini/settings.json):', cls: 'muted' },
+          { text: '  • cloud-docs      [connected]  trust: true   (12 tools)', cls: 'ok' },
+          { text: '  • postgres-local  [connected]  trust: false  (6 tools — ask on call)', cls: 'warn' },
+          { text: '  • jira-readonly   [connected]  trust: false  (4 tools — ask on call)', cls: 'warn' }
+        ],
+        'plan refactor': [
+          { text: 'Plan: migrate OrderMemoryService to Spring AI 2.1 Session API', cls: 'muted' },
+          { text: '  1. Replace ChatMemory bean with SessionService + turn compaction.' },
+          { text: '  2. Add ToolCallingAdvisor max-iteration guard (limit: 5).' },
+          { text: '  3. Update MockMvc slice tests to assert session_id propagation.' },
+          { text: '  4. Run ./mvnw test -Dtest=OrderAgent* before generating PR diff.', cls: 'ok' }
+        ],
+        'cat gemini.md': [
+          { text: '# order-service — GEMINI.md', cls: 'muted' },
+          { text: '- Java 21, Spring Boot 4.2, Maven wrapper (./mvnw).' },
+          { text: '- Never log PII or raw payment card numbers.' },
+          { text: '- Always use Workload Identity Federation; zero JSON key files.' },
+          { text: '- Run unit tests before proposing deployment changes.' }
+        ],
+        'help': [
+          { text: 'Available simulator commands:', cls: 'muted' },
+          { text: '  review @pom.xml   Inspect Maven dependencies & upgrades' },
+          { text: '  /mcp list         List configured MCP servers & trust mode' },
+          { text: '  plan refactor     Draft a multi-step Spring AI migration plan' },
+          { text: '  cat GEMINI.md     Print repository memory rules' },
+          { text: '  make deploy       Preview interactive [y/N] confirmation gate' },
+          { text: '  clear             Clear terminal output' }
+        ]
+      };
+
+      function runCommand(raw) {
+        var cmd = (raw || '').trim();
+        if (!cmd) return;
+        cmdHistory.unshift(cmd);
+        histIdx = -1;
+
+        var lower = cmd.toLowerCase();
+
+        if (pendingDeploy) {
+          appendLine('> ' + cmd, 'prompt');
+          if (lower === 'y' || lower === 'yes') {
+            pendingDeploy = false;
+            streamLines([
+              { text: 'Approved. Running Cloud Build verification...', cls: 'muted' },
+              { text: 'Step 1/2: ./mvnw -B test -> 48 passed, 0 failed', cls: 'ok' },
+              { text: 'Step 2/2: Simulated Cloud Run rollout complete (revision order-agent-00014).', cls: 'ok' }
+            ]);
+          } else if (lower === 'n' || lower === 'no') {
+            pendingDeploy = false;
+            appendLine('Cancelled. No deployment command was executed.', 'warn');
+          } else {
+            pendingDeploy = false;
+            appendLine('Deploy prompt dismissed. Processing new command...', 'muted');
+            handleStandardCmd(cmd, lower);
+          }
+          return;
+        }
+
+        appendLine('> ' + cmd, 'prompt');
+        handleStandardCmd(cmd, lower);
+      }
+
+      function handleStandardCmd(cmd, lower) {
+        if (lower === 'clear') {
+          cancelStream();
+          termOut.innerHTML = '';
+          appendLine('Gemini CLI v0.74.0 simulator ready. Type "help" to list commands.', 'muted');
+          return;
+        }
+        if (lower === 'make deploy') {
+          pendingDeploy = true;
+          streamLines([
+            { text: 'Proposed shell action (sandbox check passed):', cls: 'muted' },
+            { text: '  gcloud run deploy order-agent --source . --region asia-south1', cls: 'warn' },
+            { text: 'Proceed with deployment? [y/N]:', cls: 'warn' }
+          ]);
+          return;
+        }
+        if (cliResponses[lower]) {
+          streamLines(cliResponses[lower]);
+          return;
+        }
+        appendLine('Simulated mode: "' + cmd + '" is not a preset. Try "help" or click a chip above.', 'muted');
+      }
+
+      appendLine('Gemini CLI v0.74.0 · ~/order-service (simulated)', 'muted');
+      appendLine('Loaded GEMINI.md · Folder trust: trusted · Click a chip or type "help".', 'muted');
+
+      if (termForm) {
+        termForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = termInput.value;
+          termInput.value = '';
+          runCommand(val);
+        });
+      }
+
+      if (termInput) {
+        termInput.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (histIdx < cmdHistory.length - 1) {
+              histIdx += 1;
+              termInput.value = cmdHistory[histIdx];
+            }
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (histIdx > 0) {
+              histIdx -= 1;
+              termInput.value = cmdHistory[histIdx];
+            } else {
+              histIdx = -1;
+              termInput.value = '';
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('.cmd-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          runCommand(chip.getAttribute('data-cmd'));
+        });
+      });
+
+      if (termCopyBtn) {
+        termCopyBtn.addEventListener('click', function () {
+          copyText(termOut.innerText || termOut.textContent || '', termCopyBtn, 'Copy log');
+        });
+      }
+
+      /* -----------------------------------------
+         6. Agentic Loop Stepper
+         ----------------------------------------- */
+      var loopData = [
+        { num: '01', name: 'Plan', title: '1. Interpret intent & pick strategy', desc: 'Classify the user request into a direct lookup, a multi-step tool loop, or a deterministic Java workflow graph branch.' },
+        { num: '02', name: 'Retrieve', title: '2. Ground with RAG & session memory', desc: 'Pull compacted conversation history from the Session API plus tenant-scoped chunks from Postgres/AlloyDB pgvector.' },
+        { num: '03', name: 'Select Tool', title: '3. Emit typed tool-call request', desc: 'Gemini returns structured JSON matching the Java @Tool method signature—never executable raw SQL or arbitrary shell text.' },
+        { num: '04', name: 'Execute', title: '4. Run Java code or MCP call', desc: 'Invoke internal Spring services or approved MCP tools with timeouts, retries, and least-privilege Workload Identity credentials.' },
+        { num: '05', name: 'Observe', title: '5. Guardrails, limits & approval', desc: 'Enforce bounded tool-call limits, verify schema constraints, and pause for human approval on refunds or state-changing writes.' },
+        { num: '06', name: 'Respond', title: '6. Return typed output & trace', desc: 'Map the grounded reply into a Java record, save the event turn to persistent storage, and flush OpenTelemetry spans.' }
+      ];
+
+      var loopContainer = document.getElementById('loop-steps');
+      var stepTitle = document.getElementById('step-title');
+      var stepDesc = document.getElementById('step-desc');
+
+      function selectLoop(idx) {
+        var item = loopData[idx];
+        stepTitle.textContent = item.title;
+        stepDesc.textContent = item.desc;
+        loopContainer.querySelectorAll('.step-btn').forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+          b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+      }
+
+      if (loopContainer) {
+        loopData.forEach(function (step, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-btn';
+          btn.setAttribute('role', 'tab');
+          btn.innerHTML = '<span class="step-num">' + step.num + '</span><span class="step-name">' + step.name + '</span>';
+          btn.addEventListener('click', function () { selectLoop(idx); });
+          loopContainer.appendChild(btn);
+        });
+        selectLoop(0);
+      }
+
+      /* -----------------------------------------
+         7. Framework Segmented Switcher
+         ----------------------------------------- */
+      var fwMeta = {
+        spring: {
+          name: 'Spring AI 2.1.0 GA',
+          summary: 'Built on Spring Boot 4.2 · Session API, Decision Models, bounded tool calls & MCP 2026-07-28 support.',
+          date: 'GA · Nov 20, 2026',
+          file: 'SpringAiOrderAgent.java',
+          rawId: 'raw-spring'
+        },
+        adk: {
+          name: 'Google ADK for Java 2.0.0',
+          summary: 'RxJava Flowable graph workflows with ClassifierNode, JoinNode, RetryConfig & OpenTelemetry spans.',
+          date: 'Release · Dec 11, 2026',
+          file: 'OrderWorkflowApp.java',
+          rawId: 'raw-adk'
+        },
+        lc4j: {
+          name: 'LangChain4j 1.25.0',
+          summary: 'Declarative @SystemMessage and @Tool AI Services designed for Spring, Quarkus, Helidon, and CDI.',
+          date: 'Release · Dec 11, 2026',
+          file: 'BillingAiService.java',
+          rawId: 'raw-lc4j'
+        }
+      };
+
+      var activeFw = 'spring';
+      var fwName = document.getElementById('fw-name');
+      var fwSummary = document.getElementById('fw-summary');
+      var fwDate = document.getElementById('fw-date');
+      var fwFilename = document.getElementById('fw-filename');
+      var fwCopyBtn = document.getElementById('fw-copy-btn');
+
+      document.querySelectorAll('[data-fw]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFw = btn.getAttribute('data-fw');
+          var info = fwMeta[activeFw];
+          fwName.textContent = info.name;
+          fwSummary.textContent = info.summary;
+          fwDate.textContent = info.date;
+          fwFilename.textContent = info.file;
+
+          document.querySelectorAll('[data-fw]').forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-fw-pane]').forEach(function (pane) {
+            pane.hidden = pane.getAttribute('data-fw-pane') !== activeFw;
+          });
+        });
+      });
+
+      if (fwCopyBtn) {
+        fwCopyBtn.addEventListener('click', function () {
+          var rawEl = document.getElementById(fwMeta[activeFw].rawId);
+          if (rawEl) copyText(rawEl.textContent, fwCopyBtn, 'Copy');
+        });
+      }
+
+      /* -----------------------------------------
+         8. Reference Pipeline (Arrow-key nav)
+         ----------------------------------------- */
+      var pipeData = [
+        { stage: 'Stage 1', title: 'Edge & API', tech: 'API Gateway + IAM', desc: 'Terminates TLS, authenticates users with OIDC/JWT, rate-limits requests, and routes traffic to Cloud Run or GKE.' },
+        { stage: 'Stage 2', title: 'Java Orchestrator', tech: 'Spring AI / ADK', desc: 'Runs stateless Java request handlers with bounded loops, typed output validation, and idempotent retry logic.' },
+        { stage: 'Stage 3', title: 'Memory & RAG', tech: 'AlloyDB pgvector', desc: 'Persists compacted session logs and executes tenant-filtered hybrid vector + keyword retrieval.' },
+        { stage: 'Stage 4', title: 'Model Gateway', tech: 'Agent Gateway', desc: 'Applies Model Armor prompt-injection filtering, model routing, token accounting, and centralized fallback rules.' },
+        { stage: 'Stage 5', title: 'Tools & MCP', tech: 'Agent Registry', desc: 'Connects approved internal Java APIs, Pub/Sub publishers, and external MCP servers with cryptographic Agent Identity.' },
+        { stage: 'Stage 6', title: 'Eval & Trace', tech: 'OTel + Cloud Trace', desc: 'Records end-to-end spans, latency budgets, and automated Agent Simulation regression scores before every release.' }
+      ];
+
+      var pipeGrid = document.getElementById('pipeline-grid');
+      var pipeTitle = document.getElementById('pipe-detail-title');
+      var pipeDesc = document.getElementById('pipe-detail-desc');
+      var pipeStack = document.getElementById('pipe-detail-stack');
+
+      function selectPipe(idx, focusBtn) {
+        var p = pipeData[idx];
+        pipeTitle.textContent = p.stage + ' — ' + p.title;
+        pipeDesc.textContent = p.desc;
+        pipeStack.textContent = p.tech;
+        var btns = pipeGrid.querySelectorAll('.pipe-btn');
+        btns.forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+          b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        if (focusBtn && btns[idx]) btns[idx].focus();
+      }
+
+      if (pipeGrid) {
+        pipeData.forEach(function (item, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pipe-btn';
+          btn.setAttribute('role', 'tab');
+          btn.innerHTML =
+            '<span class="pipe-stage">' + item.stage + '</span>' +
+            '<span class="pipe-title">' + item.title + '</span>' +
+            '<span class="pipe-tech">' + item.tech + '</span>';
+          btn.addEventListener('click', function () { selectPipe(idx, false); });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              selectPipe((idx + 1) % pipeData.length, true);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              selectPipe((idx - 1 + pipeData.length) % pipeData.length, true);
+            }
+          });
+          pipeGrid.appendChild(btn);
+        });
+        selectPipe(0, false);
+      }
+
+      /* -----------------------------------------
+         9. Profile & Contact Modal Dialog
+         ----------------------------------------- */
+      var dialog = document.getElementById('profile-dialog');
+      var closeBtn = document.getElementById('profile-close');
+      var lastTrigger = null;
+
+      function getFocusable(root) {
+        return Array.prototype.slice.call(
+          root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+          return !el.hidden && el.offsetParent !== null;
+        });
+      }
+
+      function openProfile(trigger) {
+        if (!dialog) return;
+        lastTrigger = trigger || document.activeElement;
+        dialog.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeProfile() {
+        if (!dialog || dialog.hidden) return;
+        dialog.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-profile]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openProfile(btn); });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeProfile);
+      }
+
+      if (dialog) {
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) closeProfile();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (!dialog || dialog.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeProfile();
+        } else if (e.key === 'Tab') {
+          var list = getFocusable(dialog);
+          if (!list.length) return;
+          var first = list[0];
+          var last = list[list.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
