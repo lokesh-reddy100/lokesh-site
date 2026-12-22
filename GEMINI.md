@@ -12,11 +12,11 @@ Project context and engineering conventions for AI coding assistants working in 
 - Respect both `html[data-theme="light"]` and `html[data-theme="dark"]` CSS custom properties.
 - Place responsive `@media` overrides **after** base component styles so cascade order works properly on mobile (`<= 860px` and `<= 600px`).
 - Keep interactive widgets accessible: semantic roles (`tablist`, `tab`, `dialog`, `log`), `aria-selected` / `aria-pressed`, keyboard navigation, focus restoration, and `@media (prefers-reduced-motion: reduce)` support.
-- All user-visible simulations (Gemini CLI terminal, Agent Trace waterfall, Starter Config Generator) run purely client-side with zero network calls.
+- All user-visible simulations (Gemini CLI terminal, Starter Config Generator) run purely client-side with zero network calls.
 - Never hardcode secrets, tokens, or service-account JSON credentials.
 
 ## Verification Checklist
 Before opening or merging a PR:
 - Confirm all HTML IDs are unique and every `getElementById` target exists.
 - Test light and dark themes at desktop (`1280px`), tablet (`860px`), and mobile (`390px`) widths.
-- Verify Command Palette (`⌘K` / `Ctrl+K`), Profile modal (`Escape` + focus trap), CLI simulator, Trace Simulator (`Flash` / `Pro` + Approval Gate), Readiness Checklist (`localStorage` + Markdown copy), and Starter Config Generator (`Copy`, `Download`, `Copy Stack Link`).
+- Verify Command Palette (`⌘K` / `Ctrl+K`), Profile modal (`Escape` + focus trap), CLI simulator, SVG Architecture Pipeline (`←`/`→`), Readiness Checklist (`localStorage` + Markdown copy), Starter Config Generator (`Copy`, `Download`, `Copy Stack Link`, including `values.yaml`), and Kubernetes & Helm Runbook.

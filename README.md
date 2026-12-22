@@ -12,12 +12,12 @@ An interactive, single-file static engineering guide and developer showcase buil
 - **Gemini CLI Simulator (`@google/gemini-cli`)**: Simulated terminal supporting quick chips, `Tab` autocomplete, command history (`↑`/`↓`), `/diff` highlighting, `/stats`, `/skills`, `/init`, `mvn test`, and an interactive `make deploy` `[y/N]` approval gate.
 - **Agentic AI in Java**:
   - 6-step execution loop stepper
-  - **Live Agent Trace Simulator** with OpenTelemetry waterfall, **Flash / Pro model tier toggle**, latency & estimated cost per 1K requests, human-in-the-loop refund approval gate, and Model Armor prompt-injection blocking
   - Framework switcher & trade-off matrix (**Spring AI 2.1**, **Google ADK 2.0**, **LangChain4j 1.25**)
   - Interactive 6-stage SVG reference architecture pipeline with keyboard arrow navigation
 - **Production Readiness Checklist**: 12 launch checks persisted in `localStorage` with one-click Markdown export for pull requests.
-- **Starter Config Generator**: Live-linked to your GCP Service Chooser, Framework Switcher, and Model Tier selections—generates copy-ready and downloadable `pom.xml`, `application.yml`, `Dockerfile`, `GEMINI.md`, and `cloudbuild.yaml`, plus shareable `#stack=` URLs.
-- **Command Palette (`⌘K` / `Ctrl+K`)**: Instant fuzzy search across sections, GCP cards, CLI presets, frameworks, trace scenarios, starter files, and actions.
+- **Starter Config Generator**: Live-linked to your GCP Service Chooser and Framework Switcher selections—generates copy-ready and downloadable `pom.xml`, `application.yml`, `Dockerfile`, `GEMINI.md`, `cloudbuild.yaml`, and Helm `values.yaml`, plus shareable `#stack=` URLs.
+- **Kubernetes & Helm Deploy Runbook**: 5-step interactive workflow covering namespace creation, container image build/push to Artifact Registry, `values.yaml` configuration, `helm upgrade --install` rollout/rollback, and `kubectl` pod diagnostics with a status cheat sheet.
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Instant fuzzy search across sections, GCP cards, CLI presets, frameworks, starter files, K8s steps, and actions.
 
 ## Local Preview
 
