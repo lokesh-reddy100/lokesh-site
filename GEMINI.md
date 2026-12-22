@@ -18,5 +18,5 @@ Project context and engineering conventions for AI coding assistants working in 
 ## Verification Checklist
 Before opening or merging a PR:
 - Confirm all HTML IDs are unique and every `getElementById` target exists.
-- Test light and dark themes at desktop (`1280px`), tablet (`860px`), and mobile (`390px`) widths.
-- Verify Command Palette (`⌘K` / `Ctrl+K`), Profile modal (`Escape` + focus trap), CLI simulator, SVG Architecture Pipeline (`←`/`→`), Readiness Checklist (`localStorage` + Markdown copy), Starter Config Generator (`Copy`, `Download`, `Copy Stack Link`, including `values.yaml`), and Kubernetes & Helm Runbook.
+- Test light and dark themes at desktop (`1280px`), header-collapse breakpoint (`960px`), tablet (`860px`), and mobile (`390px`) widths.
+- Verify Command Palette (`⌘K` / `Ctrl+K`), `Skip to content` link, Profile modal (`Escape` + focus trap), CLI simulator, SVG Architecture Pipeline (`←`/`→`), Readiness Checklist (`localStorage` + Markdown copy), Starter Config Generator (`Copy`, `Download`, `Copy Stack Link`, including `values.yaml`), Live Deploy Config (`Copy`/`Download deploy.sh`), Kubernetes & Helm Runbook (`values.yaml` synced with Starter Kit), and Interactive Pod Debugger (`←`/`→`).

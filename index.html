@@ -26,11 +26,9 @@
       "@type": "Person",
       "name": "Lokesh Reddy KR",
       "jobTitle": "Java Developer",
-      "email": "mailto:lokeshjava1818@gmail.com",
       "url": "https://lokesh-reddy100.github.io/lokesh-site/",
       "sameAs": [
-        "https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/",
-        "https://github.com/lokesh-reddy100"
+        "https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/"
       ],
       "knowsAbout": ["Java", "Spring Boot", "Spring AI", "Google Cloud Platform", "Gemini CLI", "Agentic AI", "Google ADK", "LangChain4j"]
     }
@@ -2340,14 +2338,28 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 20px;
+      margin-top: 0;
     }
 
     .pod-status-card {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pod-status-card:hover {
+      border-color: var(--accent);
+    }
+
+    .pod-status-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      background: var(--surface-elevated);
     }
 
     .pod-badge {
@@ -2519,27 +2531,6 @@
       color: var(--text-tertiary);
     }
 
-    .pod-status-card {
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-
-    .pod-status-card:hover {
-      border-color: var(--accent);
-    }
-
-    .pod-status-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-soft);
-      background: var(--surface-elevated);
-    }
-
-    .pod-status-grid {
-      margin-top: 0;
-    }
-
     .pod-fix-panel {
       margin-top: 12px;
       background: var(--term-bg);
@@ -2580,6 +2571,27 @@
       white-space: pre;
     }
 
+    /* Accessible Skip Link */
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-160%);
+      transition: transform 0.15s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
     /* Post-enhancement responsive overrides (win CSS cascade) */
     @media (max-width: 960px) {
       .k8s-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2615,6 +2627,7 @@
   </style>
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to content</a>
   <!-- Reading Progress Bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -2933,8 +2946,9 @@ public class AgentService {
               <p>Untrusted folders block project <code class="inline-code">.env</code> files, auto-accept mode, and MCP connections. Container sandboxes isolate file and shell actions using Artifact Registry lifecycle-tagged images.</p>
             </div>
             <p class="quota-note">
-              Typical daily quotas: 1,000 requests/day with personal Google login (Gemini Code Assist for individuals),
-              250/day on a free Flash API key, 1,500/day on Google AI Pro, and 2,000/day on Google AI Ultra.
+              Model note: this CLI uses <code class="inline-code">gemini-2.5-pro</code> for multi-file reasoning, while generated
+              <code class="inline-code">application.yml</code> files default to <code class="inline-code">gemini-2.5-flash</code> for low-latency runtime serving.
+              Typical CLI quotas: 1,000/day personal Google login, 250/day free Flash API key, 1,500/day AI Pro, 2,000/day AI Ultra.
             </p>
           </div>
 
@@ -3414,6 +3428,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             </div>
             <div class="cfg-actions">
               <button type="button" class="btn btn-primary" id="k8s-full-script-btn">Copy deploy.sh</button>
+              <button type="button" class="btn btn-secondary" id="k8s-download-script-btn">Download</button>
               <button type="button" class="btn btn-secondary" id="cfg-reset-btn">Reset</button>
             </div>
           </div>
@@ -4723,6 +4738,95 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         values: { name: 'values.yaml', mime: 'text/yaml', note: 'Helm chart values for Kubernetes / GKE' }
       };
 
+      function buildValuesYaml() {
+        var c = getDeployCtx();
+        var isFleet = chooserState.workload === 'fleet';
+        var isEvent = chooserState.workload === 'event';
+        var isGlobal = chooserState.data === 'global';
+        var isAsync = chooserState.data === 'async';
+        var isMulti = chooserState.ai === 'multi';
+        var replicas = c.env === 'dev' ? 1 : (isFleet ? 3 : 2);
+        var minReplicas = c.env === 'dev' ? 1 : (isFleet ? 3 : 1);
+        var maxReplicas = c.env === 'dev' ? 2 : (isFleet ? 10 : 5);
+        var envLines = isGlobal
+          ? [
+              '  - name: SPANNER_INSTANCE',
+              '    value: "' + c.app + '-global"'
+            ]
+          : isAsync || isEvent
+          ? [
+              '  - name: GOOGLE_CLOUD_PROJECT',
+              '    value: "' + c.project + '"'
+            ]
+          : [
+              '  - name: DB_INSTANCE_CONNECTION_NAME',
+              '    value: "' + c.project + ':' + c.region + ':' + c.app + '-pg"'
+            ];
+
+        return [
+          '# Helm values.yaml for ' + c.app + ' (' + c.env + ')',
+          '# Deploy: helm upgrade --install ' + c.app + ' ./charts/' + c.app + ' \\',
+          '#   -n ' + c.ns + ' --create-namespace -f values.yaml --atomic',
+          'replicaCount: ' + replicas,
+          '',
+          'image:',
+          '  repository: ' + c.repo,
+          '  tag: "' + c.tag + '"',
+          '  pullPolicy: IfNotPresent',
+          '',
+          'serviceAccount:',
+          '  create: true',
+          '  name: ' + c.app + '-ksa',
+          '  annotations:',
+          '    iam.gke.io/gcp-service-account: ' + c.gsa,
+          '',
+          'service:',
+          '  type: ClusterIP',
+          '  port: 80',
+          '  targetPort: 8080',
+          '',
+          'env:',
+          '  - name: JAVA_OPTS',
+          '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
+          '  - name: AGENT_MODE',
+          '    value: "' + (isMulti ? 'multi-agent-graph' : 'single-tool-loop') + '"',
+          envLines.join('\n'),
+          '  - name: OTEL_EXPORTER_ENDPOINT',
+          '    value: "http://otel-collector.observability:4317"',
+          '',
+          'resources:',
+          '  requests:',
+          '    cpu: "500m"',
+          '    memory: "768Mi"',
+          '  limits:',
+          '    cpu: "1000m"',
+          '    memory: "1536Mi"',
+          '',
+          'startupProbe:',
+          '  httpGet:',
+          '    path: /actuator/health/readiness',
+          '    port: 8080',
+          '  failureThreshold: 12',
+          '  periodSeconds: 5',
+          'readinessProbe:',
+          '  httpGet:',
+          '    path: /actuator/health/readiness',
+          '    port: 8080',
+          '  periodSeconds: 10',
+          'livenessProbe:',
+          '  httpGet:',
+          '    path: /actuator/health/liveness',
+          '    port: 8080',
+          '  periodSeconds: 15',
+          '',
+          'autoscaling:',
+          '  enabled: true',
+          '  minReplicas: ' + minReplicas,
+          '  maxReplicas: ' + maxReplicas,
+          '  targetCPUUtilizationPercentage: 70'
+        ].join('\n');
+      }
+
       function buildStarterContent(tab) {
         var isFleet = chooserState.workload === 'fleet';
         var isEvent = chooserState.workload === 'event';
@@ -4913,87 +5017,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
 
         if (tab === 'values') {
-          var ctxVal = getDeployCtx();
-          var replicas = ctxVal.env === 'dev' ? 1 : (isFleet ? 3 : 2);
-          var minReplicas = ctxVal.env === 'dev' ? 1 : (isFleet ? 3 : 1);
-          var maxReplicas = ctxVal.env === 'dev' ? 2 : (isFleet ? 10 : 5);
-          var envLines = isGlobal
-            ? [
-                '  - name: SPANNER_INSTANCE',
-                '    value: "' + ctxVal.app + '-global"'
-              ]
-            : isAsync || isEvent
-            ? [
-                '  - name: GOOGLE_CLOUD_PROJECT',
-                '    value: "' + ctxVal.project + '"'
-              ]
-            : [
-                '  - name: DB_INSTANCE_CONNECTION_NAME',
-                '    value: "' + ctxVal.project + ':' + ctxVal.region + ':' + ctxVal.app + '-pg"'
-              ];
-
-          return [
-            '# Helm values.yaml for ' + ctxVal.app + ' (' + ctxVal.env + ')',
-            '# Deploy: helm upgrade --install ' + ctxVal.app + ' ./charts/' + ctxVal.app + ' \\',
-            '#   -n ' + ctxVal.ns + ' --create-namespace -f values.yaml --atomic',
-            'replicaCount: ' + replicas,
-            '',
-            'image:',
-            '  repository: ' + ctxVal.repo,
-            '  tag: "' + ctxVal.tag + '"',
-            '  pullPolicy: IfNotPresent',
-            '',
-            'serviceAccount:',
-            '  create: true',
-            '  name: ' + ctxVal.app + '-ksa',
-            '  annotations:',
-            '    iam.gke.io/gcp-service-account: ' + ctxVal.gsa,
-            '',
-            'service:',
-            '  type: ClusterIP',
-            '  port: 80',
-            '  targetPort: 8080',
-            '',
-            'env:',
-            '  - name: JAVA_OPTS',
-            '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
-            '  - name: AGENT_MODE',
-            '    value: "' + (isMulti ? 'multi-agent-graph' : 'single-tool-loop') + '"',
-            envLines.join('\n'),
-            '  - name: OTEL_EXPORTER_ENDPOINT',
-            '    value: "http://otel-collector.observability:4317"',
-            '',
-            'resources:',
-            '  requests:',
-            '    cpu: "500m"',
-            '    memory: "768Mi"',
-            '  limits:',
-            '    cpu: "1000m"',
-            '    memory: "1536Mi"',
-            '',
-            'startupProbe:',
-            '  httpGet:',
-            '    path: /actuator/health/readiness',
-            '    port: 8080',
-            '  failureThreshold: 12',
-            '  periodSeconds: 5',
-            'readinessProbe:',
-            '  httpGet:',
-            '    path: /actuator/health/readiness',
-            '    port: 8080',
-            '  periodSeconds: 10',
-            'livenessProbe:',
-            '  httpGet:',
-            '    path: /actuator/health/liveness',
-            '    port: 8080',
-            '  periodSeconds: 15',
-            '',
-            'autoscaling:',
-            '  enabled: true',
-            '  minReplicas: ' + minReplicas,
-            '  maxReplicas: ' + maxReplicas,
-            '  targetCPUUtilizationPercentage: 70'
-          ].join('\n');
+          return buildValuesYaml();
         }
 
         var ctxCb = getDeployCtx();
@@ -5067,10 +5091,13 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
       }
 
-      // Hook starter re-render into chooser & framework changes
+      // Hook starter & K8s step re-render into chooser & framework changes
       document.querySelectorAll('[data-chooser-group] .opt-pill, [data-fw]').forEach(function (el) {
         el.addEventListener('click', function () {
-          window.setTimeout(renderStarter, 0);
+          window.setTimeout(function () {
+            renderStarter();
+            if (typeof selectK8sStep === 'function') selectK8sStep(activeK8sIdx, false);
+          }, 0);
         });
       });
 
@@ -5191,7 +5218,6 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
          ----------------------------------------- */
       function buildK8sSteps() {
         var c = getDeployCtx();
-        var rep = c.env === 'dev' ? 1 : (chooserState.workload === 'fleet' ? 3 : 2);
         return [
           {
             num: '01',
@@ -5244,32 +5270,12 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             num: '03',
             name: 'values.yaml',
             tag: 'Step 03 · Helm Configuration',
-            title: 'Review values.yaml for ' + c.env,
+            title: 'Create values.yaml for ' + c.env,
             desc: 'Externalize replicas, image tag, WIF service account, JVM heap ratio, health probes, and autoscaling into values.yaml instead of editing chart templates.',
-            why: 'Keeping values-dev.yaml and values-prod.yaml separate lets you reuse one Helm chart safely across every environment.',
+            why: 'Using one values.yaml layout (synced with the Starter Kit generator above) lets you deploy across dev, staging, and prod safely.',
             tip: 'Never store passwords or API keys in values.yaml—inject them from Secret Manager or Kubernetes Secrets via secretKeyRef.',
-            cmdLabel: 'values-' + c.env + '.yaml',
-            cmd: [
-              'replicaCount: ' + rep,
-              'image:',
-              '  repository: ' + c.repo,
-              '  tag: "' + c.tag + '"',
-              '  pullPolicy: IfNotPresent',
-              'serviceAccount:',
-              '  create: true',
-              '  name: ' + c.app + '-ksa',
-              '  annotations:',
-              '    iam.gke.io/gcp-service-account: ' + c.gsa,
-              'env:',
-              '  - name: JAVA_OPTS',
-              '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
-              'resources:',
-              '  requests: { cpu: "500m", memory: "768Mi" }',
-              '  limits:   { cpu: "1000m", memory: "1536Mi" }',
-              'readinessProbe:',
-              '  httpGet: { path: /actuator/health/readiness, port: 8080 }',
-              '  periodSeconds: 10'
-            ].join('\n')
+            cmdLabel: 'values.yaml',
+            cmd: buildValuesYaml()
           },
           {
             num: '04',
@@ -5331,6 +5337,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var k8sCmd = document.getElementById('k8s-cmd');
       var k8sCopyBtn = document.getElementById('k8s-copy-btn');
       var k8sFullScriptBtn = document.getElementById('k8s-full-script-btn');
+      var k8sDownloadScriptBtn = document.getElementById('k8s-download-script-btn');
 
       var cfgAppEl = document.getElementById('cfg-app');
       var cfgProjectEl = document.getElementById('cfg-project');
@@ -5467,10 +5474,22 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
-      document.querySelectorAll('[data-pod-status]').forEach(function (card) {
+      var podCards = Array.prototype.slice.call(document.querySelectorAll('[data-pod-status]'));
+      podCards.forEach(function (card, idx) {
         card.addEventListener('click', function () {
           activePodStatus = card.getAttribute('data-pod-status');
           renderPodDebugger();
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % podCards.length
+              : (idx - 1 + podCards.length) % podCards.length;
+            activePodStatus = podCards[nextIdx].getAttribute('data-pod-status');
+            renderPodDebugger();
+            podCards[nextIdx].focus();
+          }
         });
       });
 
@@ -5489,37 +5508,60 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
+      function buildDeployScript() {
+        var c = getDeployCtx();
+        return [
+          '#!/usr/bin/env bash',
+          'set -euo pipefail',
+          '',
+          'APP="' + c.app + '"',
+          'NS="' + c.ns + '"',
+          'IMG="' + c.image + '"',
+          '',
+          '# 1. Create / update namespace',
+          'kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -',
+          'kubectl label namespace "$NS" env=' + c.env + ' app="$APP" --overwrite',
+          '',
+          '# 2. Build & push container image',
+          'gcloud auth configure-docker ' + c.region + '-docker.pkg.dev --quiet',
+          'docker build -t "$IMG" .',
+          'docker push "$IMG"',
+          '',
+          '# 3. Lint & deploy with Helm (atomic rollback on failure)',
+          'helm lint "./charts/$APP" -f values.yaml',
+          'helm upgrade --install "$APP" "./charts/$APP" \\',
+          '  --namespace "$NS" --create-namespace \\',
+          '  -f values.yaml --set image.tag="' + c.tag + '" --atomic --timeout 5m',
+          '',
+          '# 4. Verify rollout & pods',
+          'kubectl rollout status "deploy/$APP" -n "$NS"',
+          'kubectl get pods,svc,hpa -n "$NS" -o wide'
+        ].join('\n');
+      }
+
       if (k8sFullScriptBtn) {
         k8sFullScriptBtn.addEventListener('click', function () {
-          var c = getDeployCtx();
-          var script = [
-            '#!/usr/bin/env bash',
-            'set -euo pipefail',
-            '',
-            'APP="' + c.app + '"',
-            'NS="' + c.ns + '"',
-            'IMG="' + c.image + '"',
-            '',
-            '# 1. Create / update namespace',
-            'kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -',
-            'kubectl label namespace "$NS" env=' + c.env + ' app="$APP" --overwrite',
-            '',
-            '# 2. Build & push container image',
-            'gcloud auth configure-docker ' + c.region + '-docker.pkg.dev --quiet',
-            'docker build -t "$IMG" .',
-            'docker push "$IMG"',
-            '',
-            '# 3. Lint & deploy with Helm (atomic rollback on failure)',
-            'helm lint "./charts/$APP" -f values.yaml',
-            'helm upgrade --install "$APP" "./charts/$APP" \\',
-            '  --namespace "$NS" --create-namespace \\',
-            '  -f values.yaml --set image.tag="' + c.tag + '" --atomic --timeout 5m',
-            '',
-            '# 4. Verify rollout & pods',
-            'kubectl rollout status "deploy/$APP" -n "$NS"',
-            'kubectl get pods,svc,hpa -n "$NS" -o wide'
-          ].join('\n');
-          copyText(script, k8sFullScriptBtn, 'Copy deploy.sh');
+          copyText(buildDeployScript(), k8sFullScriptBtn, 'Copy deploy.sh');
+        });
+      }
+
+      if (k8sDownloadScriptBtn) {
+        k8sDownloadScriptBtn.addEventListener('click', function () {
+          var script = buildDeployScript();
+          try {
+            var blob = new Blob([script], { type: 'text/x-shellscript' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'deploy.sh';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded deploy.sh');
+          } catch (e) {
+            copyText(script, k8sDownloadScriptBtn, 'Download');
+          }
         });
       }
 
