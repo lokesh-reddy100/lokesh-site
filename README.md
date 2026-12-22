@@ -2,6 +2,9 @@
 
 An interactive, single-file static engineering guide and developer showcase built by **Lokesh Reddy KR** (Java Developer). No build step or external runtime dependencies required—open `index.html` directly or host it on GitHub Pages.
 
+- **Live Demo:** [lokesh-reddy100.github.io/lokesh-site](https://lokesh-reddy100.github.io/lokesh-site/) *(after enabling GitHub Pages)*
+- **Source Code:** [github.com/lokesh-reddy100/lokesh-site](https://github.com/lokesh-reddy100/lokesh-site)
+
 ## What's Inside
 
 - **Hero & Code Preview**: Dual light/dark Apple-inspired design system with anti-flash theme initialization, `AgentService.java` macOS-style code window, and one-click copy.
@@ -32,9 +35,11 @@ Then visit `http://localhost:8080`.
 1. Push updates to `main`.
 2. In your repository settings, go to **Settings → Pages**.
 3. Under **Build and deployment**, select **Deploy from a branch**, pick `main` / `/ (root)`, and click **Save**.
+4. Set the repository's **About → Website** URL to `https://lokesh-reddy100.github.io/lokesh-site/`.
 
 ## Author
 
 - **Lokesh Reddy KR** — Java Developer
 - **Email:** lokeshjava1818@gmail.com
 - **LinkedIn:** [linkedin.com/in/lokesh-reddy-kr-b3851518b](https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/)
+- **GitHub:** [github.com/lokesh-reddy100](https://github.com/lokesh-reddy100)
