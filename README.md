@@ -1,0 +1,40 @@
+# Lokesh Reddy KR — Java, GCP, Gemini CLI & Agentic AI Guide
+
+An interactive, single-file static engineering guide and developer showcase built by **Lokesh Reddy KR** (Java Developer). No build step or external runtime dependencies required—open `index.html` directly or host it on GitHub Pages.
+
+## What's Inside
+
+- **Hero & Code Preview**: Dual light/dark Apple-inspired design system with anti-flash theme initialization, `AgentService.java` macOS-style code window, and one-click copy.
+- **Google Cloud Platform (GCP) Concepts**: 9 filterable architecture cards (Compute, Data & Events, Agent Platform, Security & CI/CD) with an inline inspector and CLI snippets.
+- **Interactive GCP Service Chooser**: Select workload type, state/data needs, and agent maturity to generate a recommended GCP stack and jump straight into inspection or starter file generation.
+- **Gemini CLI Simulator (`@google/gemini-cli`)**: Simulated terminal supporting quick chips, `Tab` autocomplete, command history (`↑`/`↓`), `/diff` highlighting, `/stats`, `/skills`, `/init`, `mvn test`, and an interactive `make deploy` `[y/N]` approval gate.
+- **Agentic AI in Java**:
+  - 6-step execution loop stepper
+  - **Live Agent Trace Simulator** with OpenTelemetry waterfall, **Flash / Pro model tier toggle**, latency & estimated cost per 1K requests, human-in-the-loop refund approval gate, and Model Armor prompt-injection blocking
+  - Framework switcher & trade-off matrix (**Spring AI 2.1**, **Google ADK 2.0**, **LangChain4j 1.25**)
+  - Interactive 6-stage SVG reference architecture pipeline with keyboard arrow navigation
+- **Production Readiness Checklist**: 12 launch checks persisted in `localStorage` with one-click Markdown export for pull requests.
+- **Starter Config Generator**: Live-linked to your GCP Service Chooser, Framework Switcher, and Model Tier selections—generates copy-ready and downloadable `pom.xml`, `application.yml`, `Dockerfile`, `GEMINI.md`, and `cloudbuild.yaml`, plus shareable `#stack=` URLs.
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Instant fuzzy search across sections, GCP cards, CLI presets, frameworks, trace scenarios, starter files, and actions.
+
+## Local Preview
+
+Open `index.html` directly in any modern browser, or serve it locally:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then visit `http://localhost:8080`.
+
+## Hosting on GitHub Pages
+
+1. Push updates to `main`.
+2. In your repository settings, go to **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**, pick `main` / `/ (root)`, and click **Save**.
+
+## Author
+
+- **Lokesh Reddy KR** — Java Developer
+- **Email:** lokeshjava1818@gmail.com
+- **LinkedIn:** [linkedin.com/in/lokesh-reddy-kr-b3851518b](https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/)
