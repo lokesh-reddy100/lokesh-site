@@ -2391,52 +2391,6 @@
       color: var(--text-secondary);
     }
 
-    /* Hero Quick-Start Journey Bar */
-    .journey-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin: -22px 0 34px;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .journey-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 32px;
-      padding: 0 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .journey-step:hover {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    .journey-num {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--accent-text);
-    }
-
-    .journey-arrow {
-      color: var(--text-tertiary);
-      font-size: 12px;
-      user-select: none;
-    }
-
     /* Live Workspace Config Bar (syncs Starter Kit + K8s + Debugger) */
     .cfg-card {
       background: var(--surface);
@@ -2639,8 +2593,6 @@
     }
 
     @media (max-width: 600px) {
-      .journey-bar { border-radius: var(--radius-md); padding: 8px; }
-      .journey-arrow { display: none; }
       .cfg-grid { grid-template-columns: 1fr; }
       .cfg-actions { width: 100%; }
       .cfg-actions .btn { flex: 1; }
@@ -2767,16 +2719,6 @@
           <a class="btn btn-primary" href="#k8s">Open Deploy Workbench</a>
           <a class="btn btn-secondary" href="#gcp">Explore GCP Concepts</a>
         </div>
-
-        <nav class="journey-bar" aria-label="Interactive workflow steps">
-          <a class="journey-step" href="#gcp-chooser"><span class="journey-num">01</span>Pick Stack</a>
-          <span class="journey-arrow" aria-hidden="true">&rarr;</span>
-          <a class="journey-step" href="#starter"><span class="journey-num">02</span>Generate Files</a>
-          <span class="journey-arrow" aria-hidden="true">&rarr;</span>
-          <a class="journey-step" href="#k8s"><span class="journey-num">03</span>Deploy K8s</a>
-          <span class="journey-arrow" aria-hidden="true">&rarr;</span>
-          <a class="journey-step" href="#pod-debugger"><span class="journey-num">04</span>Debug Pods</a>
-        </nav>
 
         <div class="mac-window">
           <div class="mac-titlebar">
