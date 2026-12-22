@@ -39,5 +39,4 @@ Then visit `http://localhost:8080`.
 ## Author
 
 - **Lokesh Reddy KR** — Java Developer
-- **Email:** lokeshjava1818@gmail.com
 - **LinkedIn:** [linkedin.com/in/lokesh-reddy-kr-b3851518b](https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/)
