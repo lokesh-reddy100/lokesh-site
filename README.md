@@ -3,7 +3,6 @@
 An interactive, single-file static engineering guide and developer showcase built by **Lokesh Reddy KR** (Java Developer). No build step or external runtime dependencies required—open `index.html` directly or host it on GitHub Pages.
 
 - **Live Demo:** [lokesh-reddy100.github.io/lokesh-site](https://lokesh-reddy100.github.io/lokesh-site/) *(after enabling GitHub Pages)*
-- **Source Code:** [github.com/lokesh-reddy100/lokesh-site](https://github.com/lokesh-reddy100/lokesh-site)
 
 ## What's Inside
 
@@ -42,4 +41,3 @@ Then visit `http://localhost:8080`.
 - **Lokesh Reddy KR** — Java Developer
 - **Email:** lokeshjava1818@gmail.com
 - **LinkedIn:** [linkedin.com/in/lokesh-reddy-kr-b3851518b](https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/)
-- **GitHub:** [github.com/lokesh-reddy100](https://github.com/lokesh-reddy100)

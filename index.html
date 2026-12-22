@@ -1600,10 +1600,6 @@
       gap: 10px;
     }
 
-    .dialog-actions .btn-primary {
-      grid-column: 1 / -1;
-    }
-
     /* =====================================================
        Responsive Breakpoints
        ===================================================== */
@@ -3609,19 +3605,11 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           </div>
           <button type="button" class="contact-copy" data-copy-text="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/">Copy</button>
         </div>
-        <div class="contact-row">
-          <div class="contact-info">
-            <div class="contact-label">GitHub</div>
-            <div class="contact-val">https://github.com/lokesh-reddy100</div>
-          </div>
-          <button type="button" class="contact-copy" data-copy-text="https://github.com/lokesh-reddy100">Copy</button>
-        </div>
       </div>
 
       <div class="dialog-actions">
         <a class="btn btn-primary" href="mailto:lokeshjava1818@gmail.com">Send Email</a>
         <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
-        <a class="btn btn-secondary" href="https://github.com/lokesh-reddy100" target="_blank" rel="noopener noreferrer">View GitHub</a>
       </div>
     </div>
   </div>
@@ -5491,7 +5479,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         { title: 'Trace Tier: Switch to Flash', sub: 'Compare gemini-2.5-flash latency & cost', cat: 'Trace', run: function () { jumpTo('trace-panel'); var b = document.querySelector('[data-tier="flash"]'); if (b) b.click(); } },
         { title: 'Trace Tier: Switch to Pro', sub: 'Compare gemini-2.5-pro latency & cost', cat: 'Trace', run: function () { jumpTo('trace-panel'); var b = document.querySelector('[data-tier="pro"]'); if (b) b.click(); } },
         { title: 'Toggle Light / Dark Theme', sub: 'Switch appearance preference', cat: 'Action', run: function () { if (themeBtn) themeBtn.click(); } },
-        { title: 'Open Contact & Profile', sub: 'Lokesh Reddy KR · Email, LinkedIn & GitHub', cat: 'Action', run: function () { openProfile(cmdkOpenBtn); } },
+        { title: 'Open Contact & Profile', sub: 'Lokesh Reddy KR · Email & LinkedIn', cat: 'Action', run: function () { openProfile(cmdkOpenBtn); } },
         { title: 'Run Refund Approval Trace', sub: 'Simulate human-in-the-loop gate', cat: 'Trace', run: function () { jumpTo('trace-panel'); var b = document.querySelector('[data-trace="refund"]'); if (b) b.click(); } },
         { title: 'Run Blocked Injection Trace', sub: 'Simulate Model Armor 403 block', cat: 'Trace', run: function () { jumpTo('trace-panel'); var b = document.querySelector('[data-trace="blocked"]'); if (b) b.click(); } }
       ];
