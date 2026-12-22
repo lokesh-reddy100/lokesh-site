@@ -454,7 +454,7 @@
        Bands & Section Headings
        ===================================================== */
     .band {
-      padding: 88px 0;
+      padding: 72px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -2391,10 +2391,246 @@
       color: var(--text-secondary);
     }
 
+    /* Hero Quick-Start Journey Bar */
+    .journey-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: -22px 0 34px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .journey-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .journey-step:hover {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .journey-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .journey-arrow {
+      color: var(--text-tertiary);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Live Workspace Config Bar (syncs Starter Kit + K8s + Debugger) */
+    .cfg-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cfg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cfg-head-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cfg-head-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .cfg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cfg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cfg-field label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+    }
+
+    .cfg-input,
+    .cfg-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-alt);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cfg-input:focus,
+    .cfg-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .cfg-preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .cfg-preview-bar code {
+      color: var(--text);
+      background: var(--badge-bg);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      word-break: break-all;
+    }
+
+    /* Interactive Pod Debugger */
+    .pod-debugger-wrap {
+      margin-top: 24px;
+    }
+
+    .pod-debugger-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pod-debugger-head h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .pod-debugger-head span {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+    }
+
+    .pod-status-card {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pod-status-card:hover {
+      border-color: var(--accent);
+    }
+
+    .pod-status-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      background: var(--surface-elevated);
+    }
+
+    .pod-status-grid {
+      margin-top: 0;
+    }
+
+    .pod-fix-panel {
+      margin-top: 12px;
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      overflow-x: auto;
+    }
+
+    .pod-fix-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .pod-fix-head strong {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--term-text);
+    }
+
+    .pod-fix-cause {
+      font-size: 13px;
+      color: var(--term-muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .pod-fix-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--term-text);
+      white-space: pre;
+    }
+
     /* Post-enhancement responsive overrides (win CSS cascade) */
     @media (max-width: 960px) {
       .k8s-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .pod-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cfg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 860px) {
@@ -2403,6 +2639,12 @@
     }
 
     @media (max-width: 600px) {
+      .journey-bar { border-radius: var(--radius-md); padding: 8px; }
+      .journey-arrow { display: none; }
+      .cfg-grid { grid-template-columns: 1fr; }
+      .cfg-actions { width: 100%; }
+      .cfg-actions .btn { flex: 1; }
+      .cfg-input, .cfg-select { font-size: 16px; }
       .chooser-controls { grid-template-columns: 1fr; }
       .chooser-btns { width: 100%; flex-direction: column; }
       .checklist-grid { grid-template-columns: 1fr; }
@@ -2522,9 +2764,19 @@
         </p>
 
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#gcp">Explore GCP Concepts</a>
-          <a class="btn btn-secondary" href="#gemini-cli">Try Gemini CLI Simulator</a>
+          <a class="btn btn-primary" href="#k8s">Open Deploy Workbench</a>
+          <a class="btn btn-secondary" href="#gcp">Explore GCP Concepts</a>
         </div>
+
+        <nav class="journey-bar" aria-label="Interactive workflow steps">
+          <a class="journey-step" href="#gcp-chooser"><span class="journey-num">01</span>Pick Stack</a>
+          <span class="journey-arrow" aria-hidden="true">&rarr;</span>
+          <a class="journey-step" href="#starter"><span class="journey-num">02</span>Generate Files</a>
+          <span class="journey-arrow" aria-hidden="true">&rarr;</span>
+          <a class="journey-step" href="#k8s"><span class="journey-num">03</span>Deploy K8s</a>
+          <span class="journey-arrow" aria-hidden="true">&rarr;</span>
+          <a class="journey-step" href="#pod-debugger"><span class="journey-num">04</span>Debug Pods</a>
+        </nav>
 
         <div class="mac-window">
           <div class="mac-titlebar">
@@ -3172,6 +3424,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         <div class="starter-controls reveal">
           <div class="starter-stack-badges" id="starter-badges" aria-live="polite"></div>
           <div class="starter-actions">
+            <a class="btn btn-secondary" href="#k8s">Edit App &amp; Project</a>
             <button type="button" class="btn btn-secondary" id="starter-share-btn">Copy Stack Link</button>
           </div>
         </div>
@@ -3206,10 +3459,57 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           <div class="eyebrow">Kubernetes &amp; Helm</div>
           <h2 class="section-title">Deploy Java services on Kubernetes.</h2>
           <p class="section-sub">
-            Step-by-step rollout workflow: isolate a namespace, build and push the container image,
-            configure <code class="inline-code">values.yaml</code>, deploy with Helm, and verify pod health.
-            Use arrow keys (<code class="inline-code">&larr;</code> / <code class="inline-code">&rarr;</code>) to step through each stage.
+            Customize your service once below — every command, <code class="inline-code">values.yaml</code>,
+            CI pipeline, and pod check updates live and is ready to copy straight into your terminal.
           </p>
+        </div>
+
+        <div class="cfg-card reveal" aria-label="Live Kubernetes and Starter Kit configuration">
+          <div class="cfg-head">
+            <div class="cfg-head-text">
+              <strong>Live Deploy Config</strong>
+              <span>Synced with the Starter Kit generator and all 5 rollout steps below.</span>
+            </div>
+            <div class="cfg-actions">
+              <button type="button" class="btn btn-primary" id="k8s-full-script-btn">Copy deploy.sh</button>
+              <button type="button" class="btn btn-secondary" id="cfg-reset-btn">Reset</button>
+            </div>
+          </div>
+          <div class="cfg-grid">
+            <div class="cfg-field">
+              <label for="cfg-app">App Name</label>
+              <input id="cfg-app" class="cfg-input" type="text" value="order-agent" placeholder="order-agent" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="cfg-field">
+              <label for="cfg-project">GCP Project ID</label>
+              <input id="cfg-project" class="cfg-input" type="text" value="my-gcp-project" placeholder="my-gcp-project" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="cfg-field">
+              <label for="cfg-region">Region</label>
+              <select id="cfg-region" class="cfg-select">
+                <option value="asia-south1" selected>asia-south1 (Mumbai)</option>
+                <option value="us-central1">us-central1 (Iowa)</option>
+                <option value="europe-west1">europe-west1 (Belgium)</option>
+                <option value="asia-southeast1">asia-southeast1 (Singapore)</option>
+              </select>
+            </div>
+            <div class="cfg-field">
+              <label for="cfg-env">Environment</label>
+              <select id="cfg-env" class="cfg-select">
+                <option value="dev">dev</option>
+                <option value="staging">staging</option>
+                <option value="prod" selected>prod</option>
+              </select>
+            </div>
+            <div class="cfg-field">
+              <label for="cfg-tag">Image Tag</label>
+              <input id="cfg-tag" class="cfg-input" type="text" value="1.0.0" placeholder="1.0.0" spellcheck="false" autocomplete="off" />
+            </div>
+          </div>
+          <div class="cfg-preview-bar" aria-live="polite">
+            <span>namespace: <code id="cfg-ns-preview">order-agent-prod</code></span>
+            <span>image: <code id="cfg-img-preview">asia-south1-docker.pkg.dev/my-gcp-project/app/order-agent:1.0.0</code></span>
+          </div>
         </div>
 
         <div class="k8s-steps reveal" id="k8s-steps" role="tablist" aria-label="Kubernetes deployment steps"></div>
@@ -3241,22 +3541,36 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           </div>
         </div>
 
-        <div class="pod-status-grid reveal" aria-label="Common pod status reference">
-          <div class="pod-status-card">
-            <span class="pod-badge ok">Running (1/1)</span>
-            <p>Container started and passed readiness probe. Verify logs and traffic via <code class="inline-code">kubectl get svc</code>.</p>
+        <div class="pod-debugger-wrap reveal" id="pod-debugger">
+          <div class="pod-debugger-head">
+            <h3>Interactive Pod Debugger</h3>
+            <span>Click any pod status for root cause and pre-filled fix commands</span>
           </div>
-          <div class="pod-status-card">
-            <span class="pod-badge warn">Pending</span>
-            <p>Scheduler couldn&apos;t place the pod (insufficient CPU/RAM or node taint). Inspect <code class="inline-code">describe pod</code> Events.</p>
+          <div class="pod-status-grid" role="tablist" aria-label="Pod status diagnostics">
+            <button type="button" class="pod-status-card active" data-pod-status="running" role="tab" aria-selected="true">
+              <span class="pod-badge ok">Running (1/1)</span>
+              <p>Healthy &amp; serving traffic. Check endpoints and latency.</p>
+            </button>
+            <button type="button" class="pod-status-card" data-pod-status="pending" role="tab" aria-selected="false">
+              <span class="pod-badge warn">Pending</span>
+              <p>Pod isn&apos;t scheduled yet (CPU/RAM, quota, or taint).</p>
+            </button>
+            <button type="button" class="pod-status-card" data-pod-status="imagepull" role="tab" aria-selected="false">
+              <span class="pod-badge err">ImagePullBackOff</span>
+              <p>Wrong tag/repo or missing Artifact Registry pull IAM.</p>
+            </button>
+            <button type="button" class="pod-status-card" data-pod-status="crashloop" role="tab" aria-selected="false">
+              <span class="pod-badge err">CrashLoopBackOff</span>
+              <p>Container starts then exits (env, DB, probe, or OOM).</p>
+            </button>
           </div>
-          <div class="pod-status-card">
-            <span class="pod-badge err">ImagePullBackOff</span>
-            <p>Wrong image tag/repo or missing Artifact Registry IAM pull permission for the cluster service account.</p>
-          </div>
-          <div class="pod-status-card">
-            <span class="pod-badge err">CrashLoopBackOff</span>
-            <p>App exits after start (bad env var, DB unreachable, or OOMKilled). Run <code class="inline-code">logs --previous</code>.</p>
+          <div class="pod-fix-panel" aria-live="polite">
+            <div class="pod-fix-head">
+              <strong id="pod-fix-title">Running (1/1) — Verify traffic &amp; health</strong>
+              <button type="button" class="copy-mini-btn snippet-copy-btn" id="pod-fix-copy-btn">Copy</button>
+            </div>
+            <p class="pod-fix-cause" id="pod-fix-cause"></p>
+            <pre class="pod-fix-pre" id="pod-fix-cmd"></pre>
           </div>
         </div>
       </div>
@@ -4424,6 +4738,40 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var starterDownloadBtn = document.getElementById('starter-download-btn');
       var starterShareBtn = document.getElementById('starter-share-btn');
 
+      /* Live Deploy Config (shared across Starter Kit, K8s Runbook & Pod Debugger) */
+      var projectCfg = {
+        app: 'order-agent',
+        project: 'my-gcp-project',
+        region: 'asia-south1',
+        env: 'prod',
+        tag: '1.0.0'
+      };
+      var activeK8sIdx = 0;
+      var activePodStatus = 'running';
+
+      function sanitizeDns(val, fallback) {
+        var clean = String(val || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+        return clean || fallback;
+      }
+
+      function sanitizeTag(val, fallback) {
+        var clean = String(val || '').trim().replace(/[^a-zA-Z0-9._-]+/g, '');
+        return clean || fallback;
+      }
+
+      function getDeployCtx() {
+        var app = sanitizeDns(projectCfg.app, 'order-agent');
+        var project = sanitizeDns(projectCfg.project, 'my-gcp-project');
+        var region = sanitizeDns(projectCfg.region, 'asia-south1');
+        var env = ['dev', 'staging', 'prod'].indexOf(projectCfg.env) !== -1 ? projectCfg.env : 'prod';
+        var tag = sanitizeTag(projectCfg.tag, '1.0.0');
+        var ns = app + '-' + env;
+        var repo = region + '-docker.pkg.dev/' + project + '/app/' + app;
+        var image = repo + ':' + tag;
+        var gsa = app + '@' + project + '.iam.gserviceaccount.com';
+        return { app: app, project: project, region: region, env: env, tag: tag, ns: ns, repo: repo, image: image, gsa: gsa };
+      }
+
       var starterFileMeta = {
         pom: { name: 'pom.xml', mime: 'application/xml', note: 'Maven dependencies synced to your stack' },
         yml: { name: 'application.yml', mime: 'text/yaml', note: 'Runtime config with WIF & OTel tracing' },
@@ -4500,12 +4848,13 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
 
         if (tab === 'pom') {
+          var ctxPom = getDeployCtx();
           return [
             '<project xmlns="http://maven.apache.org/POM/4.0.0">',
             '  <modelVersion>4.0.0</modelVersion>',
             '  <groupId>dev.lokesh</groupId>',
-            '  <artifactId>order-agent-service</artifactId>',
-            '  <version>1.0.0</version>',
+            '  <artifactId>' + ctxPom.app + '</artifactId>',
+            '  <version>' + ctxPom.tag + '</version>',
             '',
             '  <properties>',
             '    <java.version>21</java.version>',
@@ -4525,26 +4874,27 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
 
         if (tab === 'yml') {
+          var ctxYml = getDeployCtx();
           var dbBlock = isGlobal
             ? [
                 '  cloud:',
                 '    gcp:',
                 '      spanner:',
                 '        instance-id: ${SPANNER_INSTANCE}',
-                '        database: orders-global'
+                '        database: ' + ctxYml.app + '-global'
               ].join('\n')
             : isAsync || isEvent
             ? [
                 '  cloud:',
                 '    gcp:',
                 '      pubsub:',
-                '        project-id: ${GOOGLE_CLOUD_PROJECT}',
+                '        project-id: ' + ctxYml.project,
                 '        subscriber:',
                 '          parallel-pull-count: 2'
               ].join('\n')
             : [
                 '  datasource:',
-                '    url: jdbc:postgresql:///orders?socketFactory=com.google.cloud.sql.postgres.SocketFactory',
+                '    url: jdbc:postgresql:///' + ctxYml.app + '?socketFactory=com.google.cloud.sql.postgres.SocketFactory',
                 '    hikari:',
                 '      maximum-pool-size: 12'
               ].join('\n');
@@ -4552,7 +4902,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           return [
             'spring:',
             '  application:',
-            '    name: order-agent-service',
+            '    name: ' + ctxYml.app,
             dbBlock,
             '  threads:',
             '    virtual:',
@@ -4597,15 +4947,17 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
 
         if (tab === 'gemini') {
+          var ctxGem = getDeployCtx();
           var runtime = isFleet ? 'GKE Autopilot' : isEvent ? 'Cloud Run Worker + Pub/Sub' : 'Cloud Run';
           var storage = isGlobal ? 'Cloud Spanner' : isAsync ? 'Pub/Sub Outbox' : 'AlloyDB pgvector';
           return [
-            '# order-agent-service — GEMINI.md',
+            '# ' + ctxGem.app + ' — GEMINI.md',
             '',
             '## Stack',
             '- Language: Java 21 (virtual threads enabled)',
             '- AI Framework: ' + fwMeta[fw].name,
-            '- Compute: ' + runtime,
+            '- Compute: ' + runtime + ' (' + ctxGem.region + ')',
+            '- Namespace: ' + ctxGem.ns,
             '- Data: ' + storage,
             '- Auth: Keyless Workload Identity Federation (ADC only)',
             '',
@@ -4619,40 +4971,41 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
 
         if (tab === 'values') {
-          var replicas = isFleet ? 3 : 2;
-          var minReplicas = isFleet ? 3 : 1;
-          var maxReplicas = isFleet ? 10 : 5;
+          var ctxVal = getDeployCtx();
+          var replicas = ctxVal.env === 'dev' ? 1 : (isFleet ? 3 : 2);
+          var minReplicas = ctxVal.env === 'dev' ? 1 : (isFleet ? 3 : 1);
+          var maxReplicas = ctxVal.env === 'dev' ? 2 : (isFleet ? 10 : 5);
           var envLines = isGlobal
             ? [
                 '  - name: SPANNER_INSTANCE',
-                '    value: "orders-global"'
+                '    value: "' + ctxVal.app + '-global"'
               ]
             : isAsync || isEvent
             ? [
                 '  - name: GOOGLE_CLOUD_PROJECT',
-                '    value: "my-gcp-project"'
+                '    value: "' + ctxVal.project + '"'
               ]
             : [
                 '  - name: DB_INSTANCE_CONNECTION_NAME',
-                '    value: "my-gcp-project:asia-south1:orders-pg"'
+                '    value: "' + ctxVal.project + ':' + ctxVal.region + ':' + ctxVal.app + '-pg"'
               ];
 
           return [
-            '# Helm values.yaml for order-agent-service',
-            '# Deploy: helm upgrade --install order-agent ./charts/order-agent \\',
-            '#   -n order-agent-prod --create-namespace -f values.yaml --atomic',
+            '# Helm values.yaml for ' + ctxVal.app + ' (' + ctxVal.env + ')',
+            '# Deploy: helm upgrade --install ' + ctxVal.app + ' ./charts/' + ctxVal.app + ' \\',
+            '#   -n ' + ctxVal.ns + ' --create-namespace -f values.yaml --atomic',
             'replicaCount: ' + replicas,
             '',
             'image:',
-            '  repository: asia-south1-docker.pkg.dev/my-gcp-project/app/order-agent',
-            '  tag: "1.0.0"',
+            '  repository: ' + ctxVal.repo,
+            '  tag: "' + ctxVal.tag + '"',
             '  pullPolicy: IfNotPresent',
             '',
             'serviceAccount:',
             '  create: true',
-            '  name: order-agent-ksa',
+            '  name: ' + ctxVal.app + '-ksa',
             '  annotations:',
-            '    iam.gke.io/gcp-service-account: order-agent@my-gcp-project.iam.gserviceaccount.com',
+            '    iam.gke.io/gcp-service-account: ' + ctxVal.gsa,
             '',
             'service:',
             '  type: ClusterIP',
@@ -4701,15 +5054,17 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           ].join('\n');
         }
 
+        var ctxCb = getDeployCtx();
         var deployStep = isFleet
           ? [
               '  - name: gcr.io/cloud-builders/gke-deploy',
               '    args:',
               '      - run',
               '      - --filename=k8s/',
-              '      - --image=$_REGION-docker.pkg.dev/$PROJECT_ID/app/order-agent:$SHORT_SHA',
+              '      - --image=$_REGION-docker.pkg.dev/$PROJECT_ID/app/' + ctxCb.app + ':$SHORT_SHA',
               '      - --location=$_REGION',
-              '      - --cluster=java-prod'
+              '      - --namespace=' + ctxCb.ns,
+              '      - --cluster=java-' + ctxCb.env
             ].join('\n')
           : [
               '  - name: gcr.io/google.com/cloudsdktool/cloud-sdk',
@@ -4717,8 +5072,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
               '    args:',
               '      - run',
               '      - deploy',
-              '      - order-agent-service',
-              '      - --image=$_REGION-docker.pkg.dev/$PROJECT_ID/app/order-agent:$SHORT_SHA',
+              '      - ' + ctxCb.app,
+              '      - --image=$_REGION-docker.pkg.dev/$PROJECT_ID/app/' + ctxCb.app + ':$SHORT_SHA',
               '      - --region=$_REGION',
               '      - --cpu-boost',
               '      - --no-allow-unauthenticated'
@@ -4726,7 +5081,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
         return [
           'substitutions:',
-          '  _REGION: asia-south1',
+          '  _REGION: ' + ctxCb.region,
           '',
           'steps:',
           '  - name: maven:3.9-eclipse-temurin-21',
@@ -4735,12 +5090,12 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           '    args:',
           '      - build',
           '      - -t',
-          '      - $_REGION-docker.pkg.dev/$PROJECT_ID/app/order-agent:$SHORT_SHA',
+          '      - $_REGION-docker.pkg.dev/$PROJECT_ID/app/' + ctxCb.app + ':$SHORT_SHA',
           '      - .',
           '  - name: gcr.io/cloud-builders/docker',
           '    args:',
           '      - push',
-          '      - $_REGION-docker.pkg.dev/$PROJECT_ID/app/order-agent:$SHORT_SHA',
+          '      - $_REGION-docker.pkg.dev/$PROJECT_ID/app/' + ctxCb.app + ':$SHORT_SHA',
           deployStep
         ].join('\n');
       }
@@ -4754,11 +5109,12 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
         if (starterBadges) {
           starterBadges.innerHTML = '';
+          var ctxBadge = getDeployCtx();
           var labels = [
             fwMeta[activeFw].name,
             chooserState.workload === 'fleet' ? 'GKE Autopilot' : chooserState.workload === 'event' ? 'Pub/Sub Worker' : 'Cloud Run',
             chooserState.data === 'global' ? 'Spanner' : chooserState.data === 'async' ? 'Outbox Events' : 'AlloyDB pgvector',
-            chooserState.ai === 'multi' ? 'Multi-Agent' : 'Single Loop'
+            'ns: ' + ctxBadge.ns
           ];
           labels.forEach(function (txt) {
             var sp = document.createElement('span');
@@ -4817,12 +5173,18 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       if (starterShareBtn) {
         starterShareBtn.addEventListener('click', function () {
+          var ctxShare = getDeployCtx();
           var params = new URLSearchParams({
             w: chooserState.workload,
             d: chooserState.data,
             a: chooserState.ai,
             fw: activeFw,
-            file: activeStarterTab
+            file: activeStarterTab,
+            app: ctxShare.app,
+            prj: ctxShare.project,
+            reg: ctxShare.region,
+            env: ctxShare.env,
+            tag: ctxShare.tag
           });
           var shareUrl = window.location.href.split('#')[0] + '#stack=' + params.toString();
           try { window.history.replaceState(null, '', '#stack=' + params.toString()); } catch (e) {}
@@ -4841,6 +5203,11 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           var a = p.get('a');
           var fw = p.get('fw');
           var file = p.get('file');
+          if (p.get('app')) projectCfg.app = sanitizeDns(p.get('app'), 'order-agent');
+          if (p.get('prj')) projectCfg.project = sanitizeDns(p.get('prj'), 'my-gcp-project');
+          if (p.get('reg')) projectCfg.region = sanitizeDns(p.get('reg'), 'asia-south1');
+          if (p.get('env') && ['dev', 'staging', 'prod'].indexOf(p.get('env')) !== -1) projectCfg.env = p.get('env');
+          if (p.get('tag')) projectCfg.tag = sanitizeTag(p.get('tag'), '1.0.0');
           if (w && ['api', 'event', 'fleet'].indexOf(w) !== -1) {
             chooserState.workload = w;
             document.querySelectorAll('[data-chooser-group="workload"] .opt-pill').forEach(function (el) {
@@ -4878,139 +5245,139 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       renderStarter();
 
       /* -----------------------------------------
-         10c. Kubernetes & Helm Deploy Runbook
+         10c. Kubernetes & Helm Deploy Workbench
          ----------------------------------------- */
-      var k8sStepsData = [
-        {
-          num: '01',
-          name: 'Namespace',
-          tag: 'Step 01 · Isolate Environment',
-          title: 'Create & select a Kubernetes namespace',
-          desc: 'Separate dev, staging, and prod workloads with dedicated namespaces so RBAC roles, ResourceQuotas, secrets, and pod names never collide.',
-          why: 'Using --dry-run=client | kubectl apply -f - makes namespace creation idempotent and safe to re-run inside CI/CD pipelines.',
-          tip: 'Set your current context namespace to avoid accidentally deploying to default, and label namespaces for network policies.',
-          cmdLabel: 'namespace.yaml + kubectl',
-          cmd: [
-            '# 1. Create declaratively (safe to re-run)',
-            'kubectl create namespace order-agent-prod \\',
-            '  --dry-run=client -o yaml | kubectl apply -f -',
-            '',
-            '# 2. Add environment label for NetworkPolicy / RBAC',
-            'kubectl label namespace order-agent-prod \\',
-            '  env=prod app=order-agent --overwrite',
-            '',
-            '# 3. Switch default context & verify',
-            'kubectl config set-context --current \\',
-            '  --namespace=order-agent-prod',
-            'kubectl get namespaces'
-          ].join('\n')
-        },
-        {
-          num: '02',
-          name: 'Build Image',
-          tag: 'Step 02 · Container Image',
-          title: 'Build, tag & push to Artifact Registry',
-          desc: 'Package your Spring Boot / Java 21 JAR using the multi-stage non-root Dockerfile from the Starter Kit, tag it with the Git SHA, and push to Artifact Registry.',
-          why: 'Immutable tags (like commit SHA) guarantee every Kubernetes pod pulls the exact tested build and let Helm roll back cleanly.',
-          tip: 'Never tag production images as :latest—Kubernetes may skip pulling a newer digest when imagePullPolicy is IfNotPresent.',
-          cmdLabel: 'docker / Cloud Build',
-          cmd: [
-            '# Authenticate Docker with GCP Artifact Registry',
-            'gcloud auth configure-docker asia-south1-docker.pkg.dev',
-            '',
-            '# Set image coordinate with immutable tag',
-            'export IMG=asia-south1-docker.pkg.dev/PROJECT_ID/app/order-agent:1.0.0',
-            '',
-            '# Build locally & push',
-            'docker build -t "$IMG" .',
-            'docker push "$IMG"',
-            '',
-            '# Or build remotely with zero local Docker daemon',
-            'gcloud builds submit --tag "$IMG" .'
-          ].join('\n')
-        },
-        {
-          num: '03',
-          name: 'values.yaml',
-          tag: 'Step 03 · Helm Configuration',
-          title: 'Create values.yaml for your release',
-          desc: 'Externalize environment-specific settings (replicas, image tag, WIF service account, JVM heap ratio, health probes, and autoscaling) into values.yaml instead of editing chart templates.',
-          why: 'Keeping values-dev.yaml and values-prod.yaml separate lets you reuse one Helm chart safely across every environment.',
-          tip: 'Never store passwords or API keys in values.yaml—inject them from Secret Manager or Kubernetes Secrets via secretKeyRef.',
-          cmdLabel: 'values.yaml (prod example)',
-          cmd: [
-            'replicaCount: 2',
-            'image:',
-            '  repository: asia-south1-docker.pkg.dev/PROJECT_ID/app/order-agent',
-            '  tag: "1.0.0"',
-            '  pullPolicy: IfNotPresent',
-            'serviceAccount:',
-            '  create: true',
-            '  name: order-agent-ksa',
-            '  annotations:',
-            '    iam.gke.io/gcp-service-account: order-agent@PROJECT_ID.iam.gserviceaccount.com',
-            'env:',
-            '  - name: JAVA_OPTS',
-            '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
-            'resources:',
-            '  requests: { cpu: "500m", memory: "768Mi" }',
-            '  limits:   { cpu: "1000m", memory: "1536Mi" }',
-            'readinessProbe:',
-            '  httpGet: { path: /actuator/health/readiness, port: 8080 }',
-            '  periodSeconds: 10'
-          ].join('\n')
-        },
-        {
-          num: '04',
-          name: 'Deploy',
-          tag: 'Step 04 · Rollout to Kubernetes',
-          title: 'Validate and deploy with Helm',
-          desc: 'Lint the chart, preview the rendered manifests, then run helm upgrade --install with --atomic so failed rollouts revert automatically.',
-          why: 'helm upgrade --install is idempotent—it installs the release the first time and upgrades it in place on subsequent releases.',
-          tip: 'Add --set image.tag=$SHORT_SHA in CI/CD so you deploy the exact image built in Step 02 without mutating values.yaml.',
-          cmdLabel: 'helm deploy & rollback',
-          cmd: [
-            '# 1. Lint & dry-run render before touching the cluster',
-            'helm lint ./charts/order-agent -f values.yaml',
-            'helm template order-agent ./charts/order-agent \\',
-            '  -n order-agent-prod -f values.yaml',
-            '',
-            '# 2. Deploy (creates namespace if missing, rolls back on failure)',
-            'helm upgrade --install order-agent ./charts/order-agent \\',
-            '  --namespace order-agent-prod --create-namespace \\',
-            '  -f values.yaml --atomic --timeout 5m',
-            '',
-            '# 3. Inspect release history or roll back',
-            'helm list -n order-agent-prod',
-            'helm history order-agent -n order-agent-prod',
-            'helm rollback order-agent 1 -n order-agent-prod'
-          ].join('\n')
-        },
-        {
-          num: '05',
-          name: 'Check Pods',
-          tag: 'Step 05 · Verify & Troubleshoot',
-          title: 'Check pods, rollout status & logs',
-          desc: 'Confirm all replicas reach Running (1/1 Ready), inspect events for scheduling or image-pull errors, and tail application logs.',
-          why: 'Checking both rollout status and pod events catches probe timeouts, missing env vars, and OOMKills within seconds of deploy.',
-          tip: 'Use kubectl logs --previous <pod> when a pod is stuck in CrashLoopBackOff to see the stack trace from the crashed run.',
-          cmdLabel: 'kubectl pod diagnostics',
-          cmd: [
-            '# 1. Watch rollout completion',
-            'kubectl rollout status deploy/order-agent -n order-agent-prod',
-            '',
-            '# 2. List pods, node placement, services & HPA',
-            'kubectl get pods -n order-agent-prod -o wide',
-            'kubectl get svc,ing,hpa -n order-agent-prod',
-            '',
-            '# 3. Tail logs & inspect failing pod events',
-            'kubectl logs -f -l app.kubernetes.io/name=order-agent \\',
-            '  -n order-agent-prod --tail=100',
-            'kubectl describe pod <POD_NAME> -n order-agent-prod',
-            'kubectl get events -n order-agent-prod --sort-by=.lastTimestamp'
-          ].join('\n')
-        }
-      ];
+      function buildK8sSteps() {
+        var c = getDeployCtx();
+        var rep = c.env === 'dev' ? 1 : (chooserState.workload === 'fleet' ? 3 : 2);
+        return [
+          {
+            num: '01',
+            name: 'Namespace',
+            tag: 'Step 01 · Isolate Environment',
+            title: 'Create & select ' + c.ns,
+            desc: 'Separate dev, staging, and prod workloads with dedicated namespaces so RBAC roles, ResourceQuotas, secrets, and pod names never collide.',
+            why: 'Using --dry-run=client | kubectl apply -f - makes namespace creation idempotent and safe to re-run inside CI/CD pipelines.',
+            tip: 'Set your current context namespace to avoid accidentally deploying to default, and label namespaces for network policies.',
+            cmdLabel: 'kubectl namespace',
+            cmd: [
+              '# 1. Create declaratively (safe to re-run)',
+              'kubectl create namespace ' + c.ns + ' \\',
+              '  --dry-run=client -o yaml | kubectl apply -f -',
+              '',
+              '# 2. Add environment label for NetworkPolicy / RBAC',
+              'kubectl label namespace ' + c.ns + ' \\',
+              '  env=' + c.env + ' app=' + c.app + ' --overwrite',
+              '',
+              '# 3. Switch default context & verify',
+              'kubectl config set-context --current --namespace=' + c.ns,
+              'kubectl get namespaces'
+            ].join('\n')
+          },
+          {
+            num: '02',
+            name: 'Build Image',
+            tag: 'Step 02 · Container Image',
+            title: 'Build, tag & push to Artifact Registry',
+            desc: 'Package your Java 21 JAR using the multi-stage non-root Dockerfile from the Starter Kit, tag it with an immutable version, and push to Artifact Registry.',
+            why: 'Immutable tags guarantee every Kubernetes pod pulls the exact tested build and let Helm roll back cleanly.',
+            tip: 'Never tag production images as :latest—Kubernetes may skip pulling a newer digest when imagePullPolicy is IfNotPresent.',
+            cmdLabel: 'docker / Cloud Build',
+            cmd: [
+              '# Authenticate Docker with GCP Artifact Registry',
+              'gcloud auth configure-docker ' + c.region + '-docker.pkg.dev',
+              '',
+              '# Set image coordinate',
+              'export IMG="' + c.image + '"',
+              '',
+              '# Build locally & push',
+              'docker build -t "$IMG" .',
+              'docker push "$IMG"',
+              '',
+              '# Or build remotely with zero local Docker daemon',
+              'gcloud builds submit --tag "$IMG" .'
+            ].join('\n')
+          },
+          {
+            num: '03',
+            name: 'values.yaml',
+            tag: 'Step 03 · Helm Configuration',
+            title: 'Review values.yaml for ' + c.env,
+            desc: 'Externalize replicas, image tag, WIF service account, JVM heap ratio, health probes, and autoscaling into values.yaml instead of editing chart templates.',
+            why: 'Keeping values-dev.yaml and values-prod.yaml separate lets you reuse one Helm chart safely across every environment.',
+            tip: 'Never store passwords or API keys in values.yaml—inject them from Secret Manager or Kubernetes Secrets via secretKeyRef.',
+            cmdLabel: 'values-' + c.env + '.yaml',
+            cmd: [
+              'replicaCount: ' + rep,
+              'image:',
+              '  repository: ' + c.repo,
+              '  tag: "' + c.tag + '"',
+              '  pullPolicy: IfNotPresent',
+              'serviceAccount:',
+              '  create: true',
+              '  name: ' + c.app + '-ksa',
+              '  annotations:',
+              '    iam.gke.io/gcp-service-account: ' + c.gsa,
+              'env:',
+              '  - name: JAVA_OPTS',
+              '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
+              'resources:',
+              '  requests: { cpu: "500m", memory: "768Mi" }',
+              '  limits:   { cpu: "1000m", memory: "1536Mi" }',
+              'readinessProbe:',
+              '  httpGet: { path: /actuator/health/readiness, port: 8080 }',
+              '  periodSeconds: 10'
+            ].join('\n')
+          },
+          {
+            num: '04',
+            name: 'Deploy',
+            tag: 'Step 04 · Rollout to Kubernetes',
+            title: 'Validate and deploy with Helm',
+            desc: 'Lint the chart, preview rendered manifests, then run helm upgrade --install with --atomic so failed rollouts revert automatically.',
+            why: 'helm upgrade --install is idempotent—it installs the release the first time and upgrades it in place on subsequent releases.',
+            tip: 'Pass --set image.tag=$SHORT_SHA in CI/CD so you deploy the exact image built in Step 02 without mutating values.yaml.',
+            cmdLabel: 'helm deploy & rollback',
+            cmd: [
+              '# 1. Lint & dry-run render before touching the cluster',
+              'helm lint ./charts/' + c.app + ' -f values.yaml',
+              'helm template ' + c.app + ' ./charts/' + c.app + ' -n ' + c.ns + ' -f values.yaml',
+              '',
+              '# 2. Deploy (creates namespace if missing, rolls back on failure)',
+              'helm upgrade --install ' + c.app + ' ./charts/' + c.app + ' \\',
+              '  --namespace ' + c.ns + ' --create-namespace \\',
+              '  -f values.yaml --set image.tag=' + c.tag + ' --atomic --timeout 5m',
+              '',
+              '# 3. Inspect release history or roll back',
+              'helm list -n ' + c.ns,
+              'helm history ' + c.app + ' -n ' + c.ns,
+              'helm rollback ' + c.app + ' 1 -n ' + c.ns
+            ].join('\n')
+          },
+          {
+            num: '05',
+            name: 'Check Pods',
+            tag: 'Step 05 · Verify & Troubleshoot',
+            title: 'Check pods, rollout status & logs',
+            desc: 'Confirm all replicas reach Running (1/1 Ready), inspect events for scheduling or image-pull errors, and tail application logs.',
+            why: 'Checking both rollout status and pod events catches probe timeouts, missing env vars, and OOMKills within seconds of deploy.',
+            tip: 'Click any status card in the Pod Debugger right below for instant root-cause checks and pre-filled fix commands.',
+            cmdLabel: 'kubectl pod diagnostics',
+            cmd: [
+              '# 1. Watch rollout completion',
+              'kubectl rollout status deploy/' + c.app + ' -n ' + c.ns,
+              '',
+              '# 2. List pods, node placement, services & HPA',
+              'kubectl get pods -n ' + c.ns + ' -o wide',
+              'kubectl get svc,ing,hpa -n ' + c.ns,
+              '',
+              '# 3. Tail logs & inspect events',
+              'kubectl logs -f -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' --tail=100',
+              'kubectl get events -n ' + c.ns + ' --sort-by=.lastTimestamp'
+            ].join('\n')
+          }
+        ];
+      }
 
       var k8sStepsContainer = document.getElementById('k8s-steps');
       var k8sStepTag = document.getElementById('k8s-step-tag');
@@ -5021,9 +5388,26 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var k8sCmdLabel = document.getElementById('k8s-cmd-label');
       var k8sCmd = document.getElementById('k8s-cmd');
       var k8sCopyBtn = document.getElementById('k8s-copy-btn');
+      var k8sFullScriptBtn = document.getElementById('k8s-full-script-btn');
+
+      var cfgAppEl = document.getElementById('cfg-app');
+      var cfgProjectEl = document.getElementById('cfg-project');
+      var cfgRegionEl = document.getElementById('cfg-region');
+      var cfgEnvEl = document.getElementById('cfg-env');
+      var cfgTagEl = document.getElementById('cfg-tag');
+      var cfgResetBtn = document.getElementById('cfg-reset-btn');
+      var cfgNsPreview = document.getElementById('cfg-ns-preview');
+      var cfgImgPreview = document.getElementById('cfg-img-preview');
+
+      var podFixTitle = document.getElementById('pod-fix-title');
+      var podFixCause = document.getElementById('pod-fix-cause');
+      var podFixCmd = document.getElementById('pod-fix-cmd');
+      var podFixCopyBtn = document.getElementById('pod-fix-copy-btn');
 
       function selectK8sStep(idx, focusBtn) {
-        var s = k8sStepsData[idx] || k8sStepsData[0];
+        var steps = buildK8sSteps();
+        activeK8sIdx = Math.max(0, Math.min(steps.length - 1, idx));
+        var s = steps[activeK8sIdx];
         if (k8sStepTag) k8sStepTag.textContent = s.tag;
         if (k8sStepTitle) k8sStepTitle.textContent = s.title;
         if (k8sStepDesc) k8sStepDesc.textContent = s.desc;
@@ -5034,14 +5418,94 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         if (!k8sStepsContainer) return;
         var btns = k8sStepsContainer.querySelectorAll('.step-btn');
         btns.forEach(function (b, i) {
-          b.classList.toggle('active', i === idx);
-          b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+          b.classList.toggle('active', i === activeK8sIdx);
+          b.setAttribute('aria-selected', i === activeK8sIdx ? 'true' : 'false');
         });
-        if (focusBtn && btns[idx]) btns[idx].focus();
+        if (focusBtn && btns[activeK8sIdx]) btns[activeK8sIdx].focus();
+      }
+
+      function renderPodDebugger() {
+        var c = getDeployCtx();
+        var map = {
+          running: {
+            title: 'Running (1/1) — Verify traffic, logs & probes',
+            cause: 'Pod is healthy and passed readiness. Confirm Service endpoints are wired, tail recent logs, and optionally port-forward to smoke-test locally.',
+            cmd: [
+              'kubectl get endpoints ' + c.app + ' -n ' + c.ns,
+              'kubectl logs -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' --tail=50',
+              'kubectl port-forward svc/' + c.app + ' 8080:80 -n ' + c.ns,
+              '# Smoke test: curl http://localhost:8080/actuator/health'
+            ].join('\n')
+          },
+          pending: {
+            title: 'Pending — Scheduler could not place the pod',
+            cause: 'Most often caused by insufficient CPU/memory requests, a tight ResourceQuota in the namespace, or unmatched nodeSelector/taints.',
+            cmd: [
+              'kubectl describe pod -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' | tail -n 30',
+              'kubectl get resourcequota -n ' + c.ns,
+              'kubectl get events -n ' + c.ns + ' --field-selector reason=FailedScheduling',
+              '# Check node headroom: kubectl top nodes'
+            ].join('\n')
+          },
+          imagepull: {
+            title: 'ImagePullBackOff — Failed to pull container image',
+            cause: 'Verify the tag exists in Artifact Registry and that the GKE node/workload identity service account has roles/artifactregistry.reader.',
+            cmd: [
+              '# 1. Confirm image exists in Artifact Registry',
+              'gcloud artifacts docker images list ' + c.repo,
+              '',
+              '# 2. Inspect exact pull error on the pod',
+              'kubectl describe pod -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' | grep -A 8 Events',
+              '',
+              '# 3. Check image tag configured on Deployment',
+              'kubectl get deploy ' + c.app + ' -n ' + c.ns + ' -o jsonpath="{.spec.template.spec.containers[*].image}"'
+            ].join('\n')
+          },
+          crashloop: {
+            title: 'CrashLoopBackOff — Container exits or fails liveness probe',
+            cause: 'Common Java causes: missing env var/Secret, DB socket unreachable, bad Spring profile, or OOMKilled (tune -XX:MaxRAMPercentage=75.0 & limits).',
+            cmd: [
+              '# 1. Read stack trace from the previous crashed container',
+              'kubectl logs -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' --previous --tail=120',
+              '',
+              '# 2. Check termination reason (e.g. OOMKilled / exit code 137)',
+              'kubectl get pods -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' -o jsonpath="{.items[0].status.containerStatuses[0].lastState}"',
+              '',
+              '# 3. Fast rollback if last release was healthy',
+              'helm rollback ' + c.app + ' -n ' + c.ns
+            ].join('\n')
+          }
+        };
+        var item = map[activePodStatus] || map.running;
+        if (podFixTitle) podFixTitle.textContent = item.title;
+        if (podFixCause) podFixCause.textContent = item.cause;
+        if (podFixCmd) podFixCmd.textContent = item.cmd;
+        document.querySelectorAll('[data-pod-status]').forEach(function (card) {
+          var on = card.getAttribute('data-pod-status') === activePodStatus;
+          card.classList.toggle('active', on);
+          card.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      function syncCfgPreviewsAndViews() {
+        var c = getDeployCtx();
+        if (cfgNsPreview) cfgNsPreview.textContent = c.ns;
+        if (cfgImgPreview) cfgImgPreview.textContent = c.image;
+        renderStarter();
+        selectK8sStep(activeK8sIdx, false);
+        renderPodDebugger();
+      }
+
+      function syncCfgInputsFromState() {
+        if (cfgAppEl) cfgAppEl.value = projectCfg.app;
+        if (cfgProjectEl) cfgProjectEl.value = projectCfg.project;
+        if (cfgRegionEl) cfgRegionEl.value = projectCfg.region;
+        if (cfgEnvEl) cfgEnvEl.value = projectCfg.env;
+        if (cfgTagEl) cfgTagEl.value = projectCfg.tag;
       }
 
       if (k8sStepsContainer) {
-        k8sStepsData.forEach(function (step, idx) {
+        buildK8sSteps().forEach(function (step, idx) {
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'step-btn';
@@ -5051,15 +5515,70 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           btn.addEventListener('keydown', function (e) {
             if (e.key === 'ArrowRight') {
               e.preventDefault();
-              selectK8sStep((idx + 1) % k8sStepsData.length, true);
+              selectK8sStep((idx + 1) % 5, true);
             } else if (e.key === 'ArrowLeft') {
               e.preventDefault();
-              selectK8sStep((idx - 1 + k8sStepsData.length) % k8sStepsData.length, true);
+              selectK8sStep((idx + 4) % 5, true);
             }
           });
           k8sStepsContainer.appendChild(btn);
         });
-        selectK8sStep(0, false);
+      }
+
+      document.querySelectorAll('[data-pod-status]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          activePodStatus = card.getAttribute('data-pod-status');
+          renderPodDebugger();
+        });
+      });
+
+      if (cfgAppEl) cfgAppEl.addEventListener('input', function () { projectCfg.app = cfgAppEl.value; syncCfgPreviewsAndViews(); });
+      if (cfgProjectEl) cfgProjectEl.addEventListener('input', function () { projectCfg.project = cfgProjectEl.value; syncCfgPreviewsAndViews(); });
+      if (cfgRegionEl) cfgRegionEl.addEventListener('change', function () { projectCfg.region = cfgRegionEl.value; syncCfgPreviewsAndViews(); });
+      if (cfgEnvEl) cfgEnvEl.addEventListener('change', function () { projectCfg.env = cfgEnvEl.value; syncCfgPreviewsAndViews(); });
+      if (cfgTagEl) cfgTagEl.addEventListener('input', function () { projectCfg.tag = cfgTagEl.value; syncCfgPreviewsAndViews(); });
+
+      if (cfgResetBtn) {
+        cfgResetBtn.addEventListener('click', function () {
+          projectCfg = { app: 'order-agent', project: 'my-gcp-project', region: 'asia-south1', env: 'prod', tag: '1.0.0' };
+          syncCfgInputsFromState();
+          syncCfgPreviewsAndViews();
+          showToast('Deploy config reset to defaults');
+        });
+      }
+
+      if (k8sFullScriptBtn) {
+        k8sFullScriptBtn.addEventListener('click', function () {
+          var c = getDeployCtx();
+          var script = [
+            '#!/usr/bin/env bash',
+            'set -euo pipefail',
+            '',
+            'APP="' + c.app + '"',
+            'NS="' + c.ns + '"',
+            'IMG="' + c.image + '"',
+            '',
+            '# 1. Create / update namespace',
+            'kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -',
+            'kubectl label namespace "$NS" env=' + c.env + ' app="$APP" --overwrite',
+            '',
+            '# 2. Build & push container image',
+            'gcloud auth configure-docker ' + c.region + '-docker.pkg.dev --quiet',
+            'docker build -t "$IMG" .',
+            'docker push "$IMG"',
+            '',
+            '# 3. Lint & deploy with Helm (atomic rollback on failure)',
+            'helm lint "./charts/$APP" -f values.yaml',
+            'helm upgrade --install "$APP" "./charts/$APP" \\',
+            '  --namespace "$NS" --create-namespace \\',
+            '  -f values.yaml --set image.tag="' + c.tag + '" --atomic --timeout 5m',
+            '',
+            '# 4. Verify rollout & pods',
+            'kubectl rollout status "deploy/$APP" -n "$NS"',
+            'kubectl get pods,svc,hpa -n "$NS" -o wide'
+          ].join('\n');
+          copyText(script, k8sFullScriptBtn, 'Copy deploy.sh');
+        });
       }
 
       if (k8sCopyBtn) {
@@ -5067,6 +5586,15 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           copyText(k8sCmd ? k8sCmd.textContent : '', k8sCopyBtn, 'Copy');
         });
       }
+
+      if (podFixCopyBtn) {
+        podFixCopyBtn.addEventListener('click', function () {
+          copyText(podFixCmd ? podFixCmd.textContent : '', podFixCopyBtn, 'Copy');
+        });
+      }
+
+      syncCfgInputsFromState();
+      syncCfgPreviewsAndViews();
 
       /* -----------------------------------------
          11. Scroll Progress, Scroll Spy & Reveals
@@ -5148,6 +5676,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         { title: 'K8s Step 3: values.yaml', sub: 'Helm config for replicas, WIF & probes', cat: 'K8s', run: function () { selectK8sStep(2, false); jumpTo('k8s'); } },
         { title: 'K8s Step 4: Helm Deploy', sub: 'Lint, upgrade --install --atomic & rollback', cat: 'K8s', run: function () { selectK8sStep(3, false); jumpTo('k8s'); } },
         { title: 'K8s Step 5: Check Pods', sub: 'Rollout status, logs, describe & events', cat: 'K8s', run: function () { selectK8sStep(4, false); jumpTo('k8s'); } },
+        { title: 'Open Interactive Pod Debugger', sub: 'Diagnose Running, Pending, ImagePullBackOff & CrashLoopBackOff', cat: 'K8s', run: function () { jumpTo('pod-debugger'); } },
         { title: 'Toggle Light / Dark Theme', sub: 'Switch appearance preference', cat: 'Action', run: function () { if (themeBtn) themeBtn.click(); } },
         { title: 'Open Contact & Profile', sub: 'Lokesh Reddy KR · Email & LinkedIn', cat: 'Action', run: function () { openProfile(cmdkOpenBtn); } }
       ];

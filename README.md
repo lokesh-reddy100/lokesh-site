@@ -15,8 +15,8 @@ An interactive, single-file static engineering guide and developer showcase buil
   - Framework switcher & trade-off matrix (**Spring AI 2.1**, **Google ADK 2.0**, **LangChain4j 1.25**)
   - Interactive 6-stage SVG reference architecture pipeline with keyboard arrow navigation
 - **Production Readiness Checklist**: 12 launch checks persisted in `localStorage` with one-click Markdown export for pull requests.
-- **Starter Config Generator**: Live-linked to your GCP Service Chooser and Framework Switcher selections—generates copy-ready and downloadable `pom.xml`, `application.yml`, `Dockerfile`, `GEMINI.md`, `cloudbuild.yaml`, and Helm `values.yaml`, plus shareable `#stack=` URLs.
-- **Kubernetes & Helm Deploy Runbook**: 5-step interactive workflow covering namespace creation, container image build/push to Artifact Registry, `values.yaml` configuration, `helm upgrade --install` rollout/rollback, and `kubectl` pod diagnostics with a status cheat sheet.
+- **Starter Config Generator**: Live-linked to your GCP Service Chooser, Framework Switcher, and Live Deploy Config—generates copy-ready and downloadable `pom.xml`, `application.yml`, `Dockerfile`, `GEMINI.md`, `cloudbuild.yaml`, and Helm `values.yaml`, plus shareable `#stack=` URLs.
+- **Kubernetes & Helm Deploy Workbench**: Live config inputs (app name, GCP project, region, environment, image tag) powering all 5 rollout steps (namespace creation, container image build/push, `values.yaml`, `helm upgrade --install` deploy/rollback, `kubectl` pod checks), a one-click `deploy.sh` copy button, and an interactive **Pod Debugger** with pre-filled fix commands.
 - **Command Palette (`⌘K` / `Ctrl+K`)**: Instant fuzzy search across sections, GCP cards, CLI presets, frameworks, starter files, K8s steps, and actions.
 
 ## Local Preview
