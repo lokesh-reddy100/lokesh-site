@@ -284,20 +284,23 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .site-header .container {
+      max-width: 1240px;
+    }
+
     .nav-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       height: 100%;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
-      justify-self: start;
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -338,8 +341,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      justify-self: center;
+      gap: 18px;
     }
 
     .nav-links a {
@@ -360,7 +362,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      justify-self: end;
+      flex-shrink: 0;
     }
 
     .theme-btn {
@@ -1488,22 +1490,25 @@
     /* =====================================================
        Responsive Breakpoints
        ===================================================== */
-    @media (max-width: 1040px) {
+    @media (max-width: 1180px) {
       .role-pill { display: none; }
-      .nav-links { gap: 16px; }
+      .nav-links { gap: 14px; }
       .cmdk-btn .cmdk-label { display: none; }
+    }
+
+    @media (max-width: 1040px) {
       .gcp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cli-layout { grid-template-columns: 1fr; }
       .inspector-grid { grid-template-columns: 1fr; }
       .loop-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 860px) {
-      .nav-grid {
-        grid-template-columns: 1fr auto;
-      }
+    @media (max-width: 960px) {
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 860px) {
       .band { padding: 64px 0; }
       .hero { padding: 52px 0 60px; }
       .pillars { grid-template-columns: 1fr; }
@@ -2429,7 +2434,7 @@
       </div>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#gcp">GCP Concepts</a>
+        <a href="#gcp">GCP</a>
         <a href="#gemini-cli">Gemini CLI</a>
         <a href="#agentic-ai">Agentic AI</a>
         <a href="#pipeline">Architecture</a>
@@ -3379,7 +3384,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       }
 
       window.addEventListener('resize', function () {
-        if (window.innerWidth > 860) setDrawer(false);
+        if (window.innerWidth > 960) setDrawer(false);
       });
 
       /* -----------------------------------------
