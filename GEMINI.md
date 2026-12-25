@@ -5,7 +5,7 @@ Project context and engineering conventions for AI coding assistants working in 
 ## Project Overview
 - **Type:** Zero-dependency, single-file static website (`index.html`).
 - **Owner:** Lokesh Reddy KR — Java Developer.
-- **Topics:** Google Cloud Platform (GCP), `@google/gemini-cli`, and Agentic AI frameworks in Java (Spring AI 2.1, Google ADK 2.0, LangChain4j 1.25).
+- **Topics:** Google Cloud Platform (GCP), `@google/gemini-cli`, and Agentic AI frameworks in Java (Spring AI 2.1.1, Google ADK 2.0, LangChain4j 1.25).
 
 ## Architecture & Conventions
 - Keep the site self-contained inside `index.html` (no bundler, npm build, or external CDN fonts/scripts required).
@@ -17,6 +17,7 @@ Project context and engineering conventions for AI coding assistants working in 
 
 ## Verification Checklist
 Before opening or merging a PR:
+- Run `python3 scripts/validate_site.py`.
 - Confirm all HTML IDs are unique and every `getElementById` target exists.
 - Test light and dark themes at desktop (`1280px`), header-collapse breakpoint (`960px`), tablet (`860px`), and mobile (`390px`) widths.
 - Verify Command Palette (`⌘K` / `Ctrl+K`), `Skip to content` link, Profile modal (`Escape` + focus trap), CLI simulator, SVG Architecture Pipeline (`←`/`→`), Readiness Checklist (`localStorage` + Markdown copy), Starter Config Generator (`Copy`, `Download`, `Copy Stack Link`, including `values.yaml`), Live Deploy Config (`Copy`/`Download deploy.sh`), Kubernetes & Helm Runbook (`values.yaml` synced with Starter Kit), and Interactive Pod Debugger (`←`/`→`).

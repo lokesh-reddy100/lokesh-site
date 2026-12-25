@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lokesh-reddy100.github.io/lokesh-site/sitemap.xml
