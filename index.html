@@ -13,7 +13,11 @@
   <meta property="og:title" content="Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI" />
   <meta property="og:description" content="A clean, interactive guide to Google Cloud Platform concepts, Gemini CLI workflows, and Agentic AI frameworks in modern Java development." />
   <link rel="canonical" href="https://lokesh-reddy100.github.io/lokesh-site/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://lokesh-reddy100.github.io/lokesh-site/social-preview.svg" />
+  <meta property="og:image:alt" content="Lokesh Reddy KR — Java Developer, GCP, Gemini CLI and Agentic AI" />
+  <meta name="twitter:image" content="https://lokesh-reddy100.github.io/lokesh-site/social-preview.svg" />
+  <meta name="twitter:image:alt" content="Lokesh Reddy KR — Java Developer, GCP, Gemini CLI and Agentic AI" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI" />
   <meta name="twitter:description" content="Google Cloud Platform concepts, Gemini CLI workflows, and Agentic AI in modern Java development." />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -28,7 +32,8 @@
       "jobTitle": "Java Developer",
       "url": "https://lokesh-reddy100.github.io/lokesh-site/",
       "sameAs": [
-        "https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/"
+        "https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/",
+        "https://github.com/lokesh-reddy100"
       ],
       "knowsAbout": ["Java", "Spring Boot", "Spring AI", "Google Cloud Platform", "Gemini CLI", "Agentic AI", "Google ADK", "LangChain4j"]
     }
@@ -492,6 +497,21 @@
       color: var(--text-secondary);
       text-wrap: pretty;
     }
+
+
+    /* About & Projects */
+    .profile-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; align-items:stretch; }
+    .profile-card,.project-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-sm); padding:28px; }
+    .profile-card h3,.project-card h3 { font-size:1.35rem; line-height:1.25; margin-bottom:12px; }
+    .profile-card p,.project-card p { color:var(--text-secondary); line-height:1.65; }
+    .skill-list { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 24px; padding:0; list-style:none; }
+    .skill-list li { padding:6px 11px; border:1px solid var(--border); border-radius:999px; background:var(--badge-bg); font-size:13px; font-weight:600; }
+    .profile-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .project-meta { display:grid; gap:14px; margin:20px 0; }
+    .project-meta div { border-top:1px solid var(--border); padding-top:12px; }
+    .project-meta dt { font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-text); margin-bottom:4px; }
+    .project-meta dd { color:var(--text-secondary); line-height:1.55; }
+    @media (max-width:860px){ .profile-grid{grid-template-columns:1fr;} .profile-card,.project-card{padding:22px;} }
 
     /* =====================================================
        Hero Section
@@ -2652,6 +2672,7 @@
       </div>
 
       <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
         <a href="#gcp">GCP</a>
         <a href="#gemini-cli">Gemini CLI</a>
         <a href="#agentic-ai">Agentic AI</a>
@@ -2697,6 +2718,7 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#about">About &amp; Projects</a>
       <a href="#gcp">GCP Concepts</a>
       <a href="#gemini-cli">Gemini CLI</a>
       <a href="#agentic-ai">Agentic AI</a>
@@ -2818,6 +2840,45 @@ public class AgentService {
       </div>
     </section>
 
+    <!-- About & Projects -->
+    <section class="band" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">About</div>
+          <h2 class="section-title">Backend engineering, shown through working tools.</h2>
+          <p class="section-sub">I am Lokesh Reddy KR, a backend software engineer with 6 years of experience building Java systems and exploring production-ready cloud and Agentic AI architecture.</p>
+        </div>
+        <div class="profile-grid">
+          <article class="profile-card">
+            <h3>What I build</h3>
+            <p>Java and Spring backend services, Google Cloud architectures, Kubernetes delivery workflows, and practical AI-agent systems with typed tools, bounded execution loops, and observability.</p>
+            <ul class="skill-list" aria-label="Core skills">
+              <li>Java</li><li>Spring Boot</li><li>Spring AI</li><li>Google Cloud</li><li>Kubernetes</li><li>Gemini CLI</li><li>Google ADK</li><li>LangChain4j</li>
+            </ul>
+            <div class="profile-actions">
+              <a class="btn btn-primary" href="mailto:lokeshjava1818@gmail.com">Send Email</a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-secondary" href="https://github.com/lokesh-reddy100" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" id="projects">
+            <div class="eyebrow">Selected Project</div>
+            <h3>Interactive Java, GCP &amp; Agentic AI Guide</h3>
+            <p>A single-file engineering showcase that turns architecture guidance into tools developers can operate directly in the browser.</p>
+            <dl class="project-meta">
+              <div><dt>Problem</dt><dd>Cloud and agent-framework guidance is usually scattered across documentation and static examples.</dd></div>
+              <div><dt>Architecture</dt><dd>Zero-dependency HTML, CSS, and JavaScript with client-side simulators, generators, checklists, and deployment workbenches.</dd></div>
+              <div><dt>Outcome</dt><dd>A live GitHub Pages experience covering GCP selection, Gemini CLI workflows, framework trade-offs, starter configuration, and Kubernetes deployment.</dd></div>
+            </dl>
+            <div class="profile-actions">
+              <a class="btn btn-primary" href="#gcp">Explore the Guide</a>
+              <a class="btn btn-secondary" href="https://github.com/lokesh-reddy100/lokesh-site" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 1: GCP Concepts -->
     <section class="band band-alt" id="gcp">
       <div class="container">
@@ -2918,7 +2979,7 @@ public class AgentService {
     <section class="band" id="gemini-cli">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Developer Workflow · v0.74.0</div>
+          <div class="eyebrow">Developer Workflow · v0.74.1</div>
           <h2 class="section-title">Gemini CLI inside your Java repo.</h2>
           <p class="section-sub">
             The open-source <code class="inline-code">@google/gemini-cli</code> terminal agent runs directly inside Maven
@@ -3032,7 +3093,7 @@ public class AgentService {
         <div class="fw-panel">
           <div class="fw-meta">
             <div class="fw-meta-text">
-              <strong id="fw-name">Spring AI 2.1.0 GA</strong>
+              <strong id="fw-name">Spring AI 2.1.1</strong>
               <span id="fw-summary">Built on Spring Boot 4.2 · Session API, Decision Models, bounded tool calls &amp; MCP 2026-07-28 support.</span>
             </div>
             <span class="fw-badge" id="fw-date">GA · Nov 20, 2026</span>
@@ -3050,7 +3111,7 @@ public class AgentService {
 
           <div data-fw-pane="spring">
             <div class="code-scroll" role="region" aria-label="SpringAiOrderAgent.java source code" tabindex="0"><table class="code-table"><tbody>
-<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Spring AI 2.1.0 GA (Spring Boot 4.2 · Nov 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Spring AI 2.1.1 (Spring Boot 4.2 · Nov 2026)</span></td></tr>
 <tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Session memory + tool limits + MCP 2026-07-28 support</span></td></tr>
 <tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-ann">@Service</span></td></tr>
 <tr><td class="ln" aria-hidden="true">4</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">class</span> <span class="tk-type">SpringAiOrderAgent</span> {</td></tr>
@@ -3076,7 +3137,7 @@ public class AgentService {
 <tr><td class="ln" aria-hidden="true">24</td><td class="lc">    }</td></tr>
 <tr><td class="ln" aria-hidden="true">25</td><td class="lc">}</td></tr>
 </tbody></table></div>
-            <pre id="raw-spring" hidden>// Spring AI 2.1.0 GA (Spring Boot 4.2 · Nov 2026)
+            <pre id="raw-spring" hidden>// Spring AI 2.1.1 (Spring Boot 4.2 · Nov 2026)
 // Session memory + tool limits + MCP 2026-07-28 support
 @Service
 public class SpringAiOrderAgent {
@@ -3575,7 +3636,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       <div class="dialog-actions">
         <a class="btn btn-primary" href="mailto:lokeshjava1818@gmail.com">Send Email</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/",
+        "https://github.com/lokesh-reddy100" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
       </div>
     </div>
   </div>
@@ -4126,7 +4188,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var cliResponses = {
         'review @pom.xml': [
           { text: 'Reading pom.xml (Spring Boot 4.2, Java 21)...', cls: 'muted' },
-          { text: '[OK] spring-ai-starter-model-vertex-ai-gemini aligned with Spring AI 2.1.0 GA.', cls: 'ok' },
+          { text: '[OK] spring-ai-starter-model-vertex-ai-gemini aligned with Spring AI 2.1.1.', cls: 'ok' },
           { text: '[WARN] Legacy spring-ai-chat-memory starter detected; migrate to Session API.', cls: 'warn' },
           { text: '[TIP] Pin maven-enforcer-plugin for Java 21 bytecode consistency in Cloud Build.' }
         ],
@@ -4244,7 +4306,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         if (lower === 'clear') {
           cancelStream();
           termOut.innerHTML = '';
-          appendLine('Gemini CLI v0.74.0 simulator ready. Type "help" or press Tab to autocomplete.', 'muted');
+          appendLine('Gemini CLI v0.74.1 simulator ready. Type "help" or press Tab to autocomplete.', 'muted');
           return;
         }
         if (lower === 'make deploy') {
@@ -4265,7 +4327,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         appendLine('Simulated mode: "' + cmd + '" is not a preset. Try "help" or press Tab.', 'muted');
       }
 
-      appendLine('Gemini CLI v0.74.0 · ~/order-service (simulated)', 'muted');
+      appendLine('Gemini CLI v0.74.1 · ~/order-service (simulated)', 'muted');
       appendLine('Loaded GEMINI.md · Folder trust: trusted · Click a chip, press Tab, or type "help".', 'muted');
 
       if (termForm) {
@@ -4364,7 +4426,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
          ----------------------------------------- */
       var fwMeta = {
         spring: {
-          name: 'Spring AI 2.1.0 GA',
+          name: 'Spring AI 2.1.1',
           summary: 'Built on Spring Boot 4.2 · Session API, Decision Models, bounded tool calls & MCP 2026-07-28 support.',
           date: 'GA · Nov 20, 2026',
           file: 'SpringAiOrderAgent.java',
@@ -4838,11 +4900,11 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         var fwDep = '';
         if (fw === 'spring') {
           fwDep = [
-            '    <!-- Spring AI 2.1.0 GA (Vertex AI Gemini) -->',
+            '    <!-- Spring AI 2.1.1 (Vertex AI Gemini) -->',
             '    <dependency>',
             '      <groupId>org.springframework.ai</groupId>',
             '      <artifactId>spring-ai-starter-model-vertex-ai-gemini</artifactId>',
-            '      <version>2.1.0</version>',
+            '      <version>2.1.1</version>',
             '    </dependency>'
           ].join('\n');
         } else if (fw === 'adk') {
@@ -5642,6 +5704,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       }
 
       var cmdkActions = [
+        { title: 'Jump to About & Projects', sub: 'Profile, skills, contact links & selected project', cat: 'Section', run: function () { jumpTo('about'); } },
         { title: 'Jump to GCP Concepts', sub: 'Filter & inspect 9 cloud architecture cards', cat: 'Section', run: function () { jumpTo('gcp'); } },
         { title: 'Jump to Gemini CLI Simulator', sub: 'Interactive terminal with MCP & diff presets', cat: 'Section', run: function () { jumpTo('gemini-cli'); } },
         { title: 'Jump to Agentic AI Frameworks', sub: 'Loop stepper, code switcher & trade-off matrix', cat: 'Section', run: function () { jumpTo('agentic-ai'); } },

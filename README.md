@@ -4,6 +4,8 @@ An interactive, single-file static engineering guide and developer showcase buil
 
 - **Live Demo:** [lokesh-reddy100.github.io/lokesh-site](https://lokesh-reddy100.github.io/lokesh-site/)
 
+![Lokesh Reddy KR — Java, GCP, Gemini CLI and Agentic AI](social-preview.svg)
+
 ## What's Inside
 
 - **Hero & Code Preview**: Dual light/dark Apple-inspired design system with anti-flash theme initialization, `AgentService.java` macOS-style code window, and one-click copy.
@@ -12,7 +14,7 @@ An interactive, single-file static engineering guide and developer showcase buil
 - **Gemini CLI Simulator (`@google/gemini-cli`)**: Simulated terminal supporting quick chips, `Tab` autocomplete, command history (`↑`/`↓`), `/diff` highlighting, `/stats`, `/skills`, `/init`, `mvn test`, and an interactive `make deploy` `[y/N]` approval gate.
 - **Agentic AI in Java**:
   - 6-step execution loop stepper
-  - Framework switcher & trade-off matrix (**Spring AI 2.1**, **Google ADK 2.0**, **LangChain4j 1.25**)
+  - Framework switcher & trade-off matrix (**Spring AI 2.1.1**, **Google ADK 2.0**, **LangChain4j 1.25**)
   - Interactive 6-stage SVG reference architecture pipeline with keyboard arrow navigation
 - **Production Readiness Checklist**: 12 launch checks persisted in `localStorage` with one-click Markdown export for pull requests.
 - **Starter Config Generator**: Live-linked to your GCP Service Chooser, Framework Switcher, and Live Deploy Config—generates copy-ready and downloadable `pom.xml`, `application.yml`, `Dockerfile`, `GEMINI.md`, `cloudbuild.yaml`, and Helm `values.yaml`, plus shareable `#stack=` URLs.
@@ -40,3 +42,13 @@ Then visit `http://localhost:8080`.
 
 - **Lokesh Reddy KR** — Java Developer
 - **LinkedIn:** [linkedin.com/in/lokesh-reddy-kr-b3851518b](https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/)
+
+## Validation
+
+Run the repository checks locally before opening a pull request:
+
+```bash
+python3 scripts/validate_site.py
+```
+
+GitHub Actions runs the same validation for pushes and pull requests targeting `main`.
