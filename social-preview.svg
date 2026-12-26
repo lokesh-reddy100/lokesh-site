@@ -24,10 +24,10 @@
   <text x="88" y="326" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="600" fill="#bfe9ff">Java Developer · Backend Software Engineer</text>
   <text x="88" y="410" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="650" fill="#ffffff">Java, cloud-native.</text>
   <text x="88" y="468" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="650" fill="#ffffff">Built for Agentic AI.</text>
-  <g font-family="Inter, Arial, sans-serif" font-size="25" font-weight="650" fill="#ffffff">
-    <rect x="88" y="522" width="118" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="122" y="554">GCP</text>
-    <rect x="224" y="522" width="190" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="258" y="554">Gemini CLI</text>
-    <rect x="432" y="522" width="190" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="468" y="554">Spring AI</text>
-    <rect x="640" y="522" width="190" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="674" y="554">Kubernetes</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="650" fill="#ffffff" text-anchor="middle" dominant-baseline="central">
+    <rect x="88" y="522" width="118" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="147" y="546">GCP</text>
+    <rect x="224" y="522" width="190" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="319" y="546">Gemini CLI</text>
+    <rect x="432" y="522" width="190" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="527" y="546">Spring AI</text>
+    <rect x="640" y="522" width="190" height="48" rx="24" fill="#ffffff" opacity="0.16"/><text x="735" y="546">Kubernetes</text>
   </g>
 </svg>

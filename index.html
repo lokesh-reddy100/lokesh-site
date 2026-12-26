@@ -13,9 +13,12 @@
   <meta property="og:title" content="Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI" />
   <meta property="og:description" content="A clean, interactive guide to Google Cloud Platform concepts, Gemini CLI workflows, and Agentic AI frameworks in modern Java development." />
   <link rel="canonical" href="https://lokesh-reddy100.github.io/lokesh-site/" />
-  <meta property="og:image" content="https://lokesh-reddy100.github.io/lokesh-site/social-preview.svg" />
+  <meta property="og:image" content="https://lokesh-reddy100.github.io/lokesh-site/social-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Lokesh Reddy KR — Java Developer, GCP, Gemini CLI and Agentic AI" />
-  <meta name="twitter:image" content="https://lokesh-reddy100.github.io/lokesh-site/social-preview.svg" />
+  <meta name="twitter:image" content="https://lokesh-reddy100.github.io/lokesh-site/social-preview.png" />
   <meta name="twitter:image:alt" content="Lokesh Reddy KR — Java Developer, GCP, Gemini CLI and Agentic AI" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lokesh Reddy KR — Java Developer | GCP, Gemini CLI &amp; Agentic AI" />
@@ -347,7 +350,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .nav-links a {
@@ -618,6 +621,11 @@
       color: var(--accent-text);
     }
 
+    .btn.copied {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
     /* Flat macOS Window Frame */
     .mac-window {
       width: 100%;
@@ -883,7 +891,7 @@
 
     .inspector-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
       gap: 28px;
       align-items: start;
     }
@@ -930,6 +938,23 @@
       border-radius: var(--radius-sm);
       padding: 16px 18px;
       overflow-x: auto;
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+    }
+
+    .snippet-box::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+
+    .snippet-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .snippet-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
     }
 
     .snippet-title {
@@ -1031,6 +1056,7 @@
       box-shadow: var(--shadow-md);
       overflow: hidden;
       min-height: 440px;
+      color-scheme: dark;
     }
 
     .terminal-bar {
@@ -1109,6 +1135,20 @@
       color: var(--term-text);
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .terminal-output::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    .terminal-output::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .terminal-output::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
     }
 
     .term-line {
@@ -1355,7 +1395,26 @@
       color: var(--text-tertiary);
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .pipe-nav-btn {
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-alt);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pipe-nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--surface);
     }
 
     /* =====================================================
@@ -1514,9 +1573,13 @@
     /* =====================================================
        Responsive Breakpoints
        ===================================================== */
-    @media (max-width: 1180px) {
+    @media (max-width: 1320px) {
       .role-pill { display: none; }
-      .nav-links { gap: 14px; }
+      .nav-links { gap: 12px; }
+    }
+
+    @media (max-width: 1180px) {
+      .nav-links { gap: 10px; }
       .cmdk-btn .cmdk-label { display: none; }
     }
 
@@ -1881,11 +1944,13 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
       overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
     }
 
     .arch-svg {
       width: 100%;
-      min-width: 720px;
+      min-width: 760px;
       height: auto;
       display: block;
     }
@@ -1916,7 +1981,7 @@
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     .arch-node text.node-title {
@@ -1943,7 +2008,14 @@
       stroke-width: 2;
       stroke-dasharray: 6 6;
       fill: none;
+      opacity: 0.45;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
       animation: flowDash 1.4s linear infinite;
+    }
+
+    .arch-edge-flow.reached {
+      opacity: 1;
+      stroke-width: 2.5;
     }
 
     @keyframes flowDash {
@@ -1973,13 +2045,30 @@
     .readiness-progress-label {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 10px;
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 8px;
     }
 
-    .readiness-progress-label span {
+    .readiness-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .readiness-done-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .readiness-progress-label span#readiness-score {
       font-family: var(--font-mono);
       color: var(--accent-text);
       font-variant-numeric: tabular-nums;
@@ -2336,6 +2425,45 @@
       scrollbar-color: var(--scrollbar-thumb) transparent;
     }
 
+    .starter-pre::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    .starter-pre::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .starter-pre::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+
+    .starter-cfg-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .starter-cfg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .starter-cfg-head strong {
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
     .chooser-btns {
       display: flex;
       flex-wrap: wrap;
@@ -2558,6 +2686,23 @@
       border-radius: var(--radius-md);
       padding: 16px 18px;
       overflow-x: auto;
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+    }
+
+    .pod-fix-panel::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+
+    .pod-fix-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .pod-fix-panel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
     }
 
     .pod-fix-head {
@@ -2573,6 +2718,7 @@
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--term-text);
+      flex: 1 1 200px;
     }
 
     .pod-fix-cause {
@@ -2627,16 +2773,20 @@
     @media (max-width: 600px) {
       .cfg-grid { grid-template-columns: 1fr; }
       .cfg-actions { width: 100%; }
-      .cfg-actions .btn { flex: 1; }
+      .cfg-actions .btn { flex: 1 1 auto; white-space: nowrap; }
       .cfg-input, .cfg-select { font-size: 16px; }
       .chooser-controls { grid-template-columns: 1fr; }
       .chooser-btns { width: 100%; flex-direction: column; }
+      .readiness-actions { width: 100%; }
+      .readiness-actions .btn { flex: 1 1 auto; white-space: nowrap; }
       .checklist-grid { grid-template-columns: 1fr; }
       .k8s-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pod-status-grid { grid-template-columns: 1fr; }
       .starter-meta-bar { flex-direction: column; align-items: flex-start; }
       .starter-actions { width: 100%; }
-      .starter-actions .copy-mini-btn { flex: 1; text-align: center; }
+      .starter-actions .copy-mini-btn,
+      .starter-actions .btn { flex: 1 1 auto; text-align: center; white-space: nowrap; }
+      .pod-fix-head { align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3020,7 +3170,7 @@ public class AgentService {
                 <span class="dot-y"></span>
                 <span class="dot-g"></span>
               </div>
-              <div class="terminal-title">gemini — ~/order-service (Java)</div>
+              <div class="terminal-title" id="terminal-title">gemini — ~/order-agent (Java)</div>
               <button type="button" class="term-copy-btn" id="term-copy-btn">Copy log</button>
             </div>
 
@@ -3034,6 +3184,7 @@ public class AgentService {
               <button type="button" class="cmd-chip" data-cmd="/init">/init</button>
               <button type="button" class="cmd-chip" data-cmd="plan refactor">plan refactor</button>
               <button type="button" class="cmd-chip" data-cmd="cat GEMINI.md">cat GEMINI.md</button>
+              <button type="button" class="cmd-chip" data-cmd="kubectl get pods">kubectl get pods</button>
               <button type="button" class="cmd-chip" data-cmd="make deploy">make deploy</button>
               <button type="button" class="cmd-chip" data-cmd="help">help</button>
               <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
@@ -3047,7 +3198,7 @@ public class AgentService {
                 type="text"
                 class="terminal-input"
                 id="terminal-input"
-                placeholder="Type a command (Tab to autocomplete, try /diff or help)..."
+                placeholder="Type command or help..."
                 aria-label="Gemini CLI command input"
                 spellcheck="false"
                 autocapitalize="none"
@@ -3085,7 +3236,7 @@ public class AgentService {
           <h3>Java Agent Framework Comparison</h3>
           <div class="segmented" role="tablist" aria-label="Select Java AI framework">
             <button type="button" class="seg-btn active" data-fw="spring" role="tab" aria-selected="true">Spring AI 2.1</button>
-            <button type="button" class="seg-btn" data-fw="adk" role="tab" aria-selected="false">Google ADK 2.0</button>
+            <button type="button" class="seg-btn" data-fw="adk" role="tab" aria-selected="false">Google ADK 2.0.1</button>
             <button type="button" class="seg-btn" data-fw="lc4j" role="tab" aria-selected="false">LangChain4j 1.25</button>
           </div>
         </div>
@@ -3094,9 +3245,9 @@ public class AgentService {
           <div class="fw-meta">
             <div class="fw-meta-text">
               <strong id="fw-name">Spring AI 2.1.1</strong>
-              <span id="fw-summary">Built on Spring Boot 4.2 · Session API, Decision Models, bounded tool calls &amp; MCP 2026-07-28 support.</span>
+              <span id="fw-summary">Built on Spring Boot 4.2.1 · Session API, Decision Models, bounded tool calls &amp; MCP 2026-07-28 support.</span>
             </div>
-            <span class="fw-badge" id="fw-date">GA · Nov 20, 2026</span>
+            <span class="fw-badge" id="fw-date">Release · Dec 18, 2026</span>
           </div>
 
           <div class="mac-titlebar">
@@ -3111,7 +3262,7 @@ public class AgentService {
 
           <div data-fw-pane="spring">
             <div class="code-scroll" role="region" aria-label="SpringAiOrderAgent.java source code" tabindex="0"><table class="code-table"><tbody>
-<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Spring AI 2.1.1 (Spring Boot 4.2 · Nov 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Spring AI 2.1.1 (Spring Boot 4.2.1 · Dec 18, 2026)</span></td></tr>
 <tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Session memory + tool limits + MCP 2026-07-28 support</span></td></tr>
 <tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-ann">@Service</span></td></tr>
 <tr><td class="ln" aria-hidden="true">4</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">class</span> <span class="tk-type">SpringAiOrderAgent</span> {</td></tr>
@@ -3137,7 +3288,7 @@ public class AgentService {
 <tr><td class="ln" aria-hidden="true">24</td><td class="lc">    }</td></tr>
 <tr><td class="ln" aria-hidden="true">25</td><td class="lc">}</td></tr>
 </tbody></table></div>
-            <pre id="raw-spring" hidden>// Spring AI 2.1.1 (Spring Boot 4.2 · Nov 2026)
+            <pre id="raw-spring" hidden>// Spring AI 2.1.1 (Spring Boot 4.2.1 · Dec 18, 2026)
 // Session memory + tool limits + MCP 2026-07-28 support
 @Service
 public class SpringAiOrderAgent {
@@ -3165,7 +3316,7 @@ public class SpringAiOrderAgent {
           </div>
           <div data-fw-pane="adk" hidden>
             <div class="code-scroll" role="region" aria-label="OrderWorkflowApp.java source code" tabindex="0"><table class="code-table"><tbody>
-<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Google ADK for Java 2.0.0 (Dec 11, 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// Google ADK for Java 2.0.1 (Dec 18, 2026)</span></td></tr>
 <tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Typed RxJava graph workflows + OpenTelemetry spans</span></td></tr>
 <tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-type">Workflow</span> orderFlow = <span class="tk-type">Workflow</span>.<span class="tk-fn">builder</span>()</td></tr>
 <tr><td class="ln" aria-hidden="true">4</td><td class="lc">    .<span class="tk-fn">name</span>(<span class="tk-str">&quot;order-triage-graph&quot;</span>)</td></tr>
@@ -3187,7 +3338,7 @@ public class SpringAiOrderAgent {
 <tr><td class="ln" aria-hidden="true">20</td><td class="lc">);</td></tr>
 <tr><td class="ln" aria-hidden="true">21</td><td class="lc">events.<span class="tk-fn">blockingForEach</span>(evt -&gt; <span class="tk-type">System</span>.out.<span class="tk-fn">println</span>(evt.<span class="tk-fn">stringifyContent</span>()));</td></tr>
 </tbody></table></div>
-            <pre id="raw-adk" hidden>// Google ADK for Java 2.0.0 (Dec 11, 2026)
+            <pre id="raw-adk" hidden>// Google ADK for Java 2.0.1 (Dec 18, 2026)
 // Typed RxJava graph workflows + OpenTelemetry spans
 Workflow orderFlow = Workflow.builder()
     .name(&quot;order-triage-graph&quot;)
@@ -3211,7 +3362,7 @@ events.blockingForEach(evt -&gt; System.out.println(evt.stringifyContent()));</p
           </div>
           <div data-fw-pane="lc4j" hidden>
             <div class="code-scroll" role="region" aria-label="BillingAiService.java source code" tabindex="0"><table class="code-table"><tbody>
-<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// LangChain4j 1.25.0 (Dec 11, 2026)</span></td></tr>
+<tr><td class="ln" aria-hidden="true">1</td><td class="lc"><span class="tk-cm">// LangChain4j 1.25.0 (Dec 10, 2026)</span></td></tr>
 <tr><td class="ln" aria-hidden="true">2</td><td class="lc"><span class="tk-cm">// Declarative AI Services usable across Spring, Quarkus &amp; CDI</span></td></tr>
 <tr><td class="ln" aria-hidden="true">3</td><td class="lc"><span class="tk-kw">public</span> <span class="tk-kw">interface</span> <span class="tk-type">BillingAiService</span> {</td></tr>
 <tr><td class="ln" aria-hidden="true">4</td><td class="lc">&nbsp;</td></tr>
@@ -3234,7 +3385,7 @@ events.blockingForEach(evt -&gt; System.out.println(evt.stringifyContent()));</p
 <tr><td class="ln" aria-hidden="true">21</td><td class="lc">    .<span class="tk-fn">chatMemoryProvider</span>(memoryStore::get)</td></tr>
 <tr><td class="ln" aria-hidden="true">22</td><td class="lc">    .<span class="tk-fn">build</span>();</td></tr>
 </tbody></table></div>
-            <pre id="raw-lc4j" hidden>// LangChain4j 1.25.0 (Dec 11, 2026)
+            <pre id="raw-lc4j" hidden>// LangChain4j 1.25.0 (Dec 10, 2026)
 // Declarative AI Services usable across Spring, Quarkus &amp; CDI
 public interface BillingAiService {
 
@@ -3270,7 +3421,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
               <tr>
                 <th>Dimension</th>
                 <th data-matrix-col="spring" class="col-active">Spring AI 2.1</th>
-                <th data-matrix-col="adk">Google ADK 2.0</th>
+                <th data-matrix-col="adk">Google ADK 2.0.1</th>
                 <th data-matrix-col="lc4j">LangChain4j 1.25</th>
               </tr>
             </thead>
@@ -3318,64 +3469,64 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
           <!-- Interactive SVG Architecture Diagram -->
           <div class="arch-diagram-card reveal">
-            <svg class="arch-svg" viewBox="0 0 900 132" role="img" aria-label="Interactive 6-stage Java Agentic AI reference architecture diagram">
+            <svg class="arch-svg" viewBox="0 0 960 144" role="img" aria-label="Interactive 6-stage Java Agentic AI reference architecture diagram">
               <defs>
                 <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                   <path d="M0,1 L7,4 L0,7 Z" fill="var(--accent)"></path>
                 </marker>
               </defs>
               <!-- Connectors -->
-              <line class="arch-edge" x1="138" y1="66" x2="156" y2="66"></line>
-              <line class="arch-edge-flow" x1="138" y1="66" x2="156" y2="66" marker-end="url(#arrowHead)"></line>
+              <line class="arch-edge" x1="153" y1="72" x2="173" y2="72"></line>
+              <line class="arch-edge-flow" data-arch-edge="1" x1="153" y1="72" x2="173" y2="72" marker-end="url(#arrowHead)"></line>
 
-              <line class="arch-edge" x1="286" y1="66" x2="304" y2="66"></line>
-              <line class="arch-edge-flow" x1="286" y1="66" x2="304" y2="66" marker-end="url(#arrowHead)"></line>
+              <line class="arch-edge" x1="311" y1="72" x2="331" y2="72"></line>
+              <line class="arch-edge-flow" data-arch-edge="2" x1="311" y1="72" x2="331" y2="72" marker-end="url(#arrowHead)"></line>
 
-              <line class="arch-edge" x1="434" y1="66" x2="452" y2="66"></line>
-              <line class="arch-edge-flow" x1="434" y1="66" x2="452" y2="66" marker-end="url(#arrowHead)"></line>
+              <line class="arch-edge" x1="469" y1="72" x2="489" y2="72"></line>
+              <line class="arch-edge-flow" data-arch-edge="3" x1="469" y1="72" x2="489" y2="72" marker-end="url(#arrowHead)"></line>
 
-              <line class="arch-edge" x1="582" y1="66" x2="600" y2="66"></line>
-              <line class="arch-edge-flow" x1="582" y1="66" x2="600" y2="66" marker-end="url(#arrowHead)"></line>
+              <line class="arch-edge" x1="627" y1="72" x2="647" y2="72"></line>
+              <line class="arch-edge-flow" data-arch-edge="4" x1="627" y1="72" x2="647" y2="72" marker-end="url(#arrowHead)"></line>
 
-              <line class="arch-edge" x1="730" y1="66" x2="748" y2="66"></line>
-              <line class="arch-edge-flow" x1="730" y1="66" x2="748" y2="66" marker-end="url(#arrowHead)"></line>
+              <line class="arch-edge" x1="785" y1="72" x2="805" y2="72"></line>
+              <line class="arch-edge-flow" data-arch-edge="5" x1="785" y1="72" x2="805" y2="72" marker-end="url(#arrowHead)"></line>
 
               <!-- Nodes populated / wired by JS -->
               <g class="arch-node active" data-arch-idx="0" tabindex="0" role="button" aria-label="Stage 1: Edge and API">
-                <rect class="node-box" x="10" y="22" width="128" height="88" rx="14"></rect>
-                <text class="node-stage" x="24" y="46">STAGE 1</text>
-                <text class="node-title" x="24" y="69">Edge &amp; API</text>
-                <text class="node-sub" x="24" y="90">Gateway + IAM</text>
+                <rect class="node-box" x="17" y="24" width="136" height="96" rx="14"></rect>
+                <text class="node-stage" x="85" y="49" text-anchor="middle">STAGE 1</text>
+                <text class="node-title" x="85" y="74" text-anchor="middle">Edge &amp; API</text>
+                <text class="node-sub" x="85" y="97" text-anchor="middle">Gateway + IAM</text>
               </g>
               <g class="arch-node" data-arch-idx="1" tabindex="0" role="button" aria-label="Stage 2: Java Orchestrator">
-                <rect class="node-box" x="158" y="22" width="128" height="88" rx="14"></rect>
-                <text class="node-stage" x="172" y="46">STAGE 2</text>
-                <text class="node-title" x="172" y="69">Orchestrator</text>
-                <text class="node-sub" x="172" y="90">Spring AI / ADK</text>
+                <rect class="node-box" x="175" y="24" width="136" height="96" rx="14"></rect>
+                <text class="node-stage" x="243" y="49" text-anchor="middle">STAGE 2</text>
+                <text class="node-title" x="243" y="74" text-anchor="middle">Orchestrator</text>
+                <text class="node-sub" x="243" y="97" text-anchor="middle">Spring AI / ADK</text>
               </g>
               <g class="arch-node" data-arch-idx="2" tabindex="0" role="button" aria-label="Stage 3: Memory and RAG">
-                <rect class="node-box" x="306" y="22" width="128" height="88" rx="14"></rect>
-                <text class="node-stage" x="320" y="46">STAGE 3</text>
-                <text class="node-title" x="320" y="69">Memory &amp; RAG</text>
-                <text class="node-sub" x="320" y="90">AlloyDB pgvector</text>
+                <rect class="node-box" x="333" y="24" width="136" height="96" rx="14"></rect>
+                <text class="node-stage" x="401" y="49" text-anchor="middle">STAGE 3</text>
+                <text class="node-title" x="401" y="74" text-anchor="middle">Memory &amp; RAG</text>
+                <text class="node-sub" x="401" y="97" text-anchor="middle">AlloyDB pgvector</text>
               </g>
               <g class="arch-node" data-arch-idx="3" tabindex="0" role="button" aria-label="Stage 4: Model Gateway">
-                <rect class="node-box" x="454" y="22" width="128" height="88" rx="14"></rect>
-                <text class="node-stage" x="468" y="46">STAGE 4</text>
-                <text class="node-title" x="468" y="69">Model Gateway</text>
-                <text class="node-sub" x="468" y="90">Model Armor</text>
+                <rect class="node-box" x="491" y="24" width="136" height="96" rx="14"></rect>
+                <text class="node-stage" x="559" y="49" text-anchor="middle">STAGE 4</text>
+                <text class="node-title" x="559" y="74" text-anchor="middle">Model Gateway</text>
+                <text class="node-sub" x="559" y="97" text-anchor="middle">Model Armor</text>
               </g>
               <g class="arch-node" data-arch-idx="4" tabindex="0" role="button" aria-label="Stage 5: Tools and MCP">
-                <rect class="node-box" x="602" y="22" width="128" height="88" rx="14"></rect>
-                <text class="node-stage" x="616" y="46">STAGE 5</text>
-                <text class="node-title" x="616" y="69">Tools &amp; MCP</text>
-                <text class="node-sub" x="616" y="90">Agent Registry</text>
+                <rect class="node-box" x="649" y="24" width="136" height="96" rx="14"></rect>
+                <text class="node-stage" x="717" y="49" text-anchor="middle">STAGE 5</text>
+                <text class="node-title" x="717" y="74" text-anchor="middle">Tools &amp; MCP</text>
+                <text class="node-sub" x="717" y="97" text-anchor="middle">Agent Registry</text>
               </g>
               <g class="arch-node" data-arch-idx="5" tabindex="0" role="button" aria-label="Stage 6: Eval and Trace">
-                <rect class="node-box" x="750" y="22" width="128" height="88" rx="14"></rect>
-                <text class="node-stage" x="764" y="46">STAGE 6</text>
-                <text class="node-title" x="764" y="69">Eval &amp; Trace</text>
-                <text class="node-sub" x="764" y="90">OTel + Trace</text>
+                <rect class="node-box" x="807" y="24" width="136" height="96" rx="14"></rect>
+                <text class="node-stage" x="875" y="49" text-anchor="middle">STAGE 6</text>
+                <text class="node-title" x="875" y="74" text-anchor="middle">Eval &amp; Trace</text>
+                <text class="node-sub" x="875" y="97" text-anchor="middle">OTel + Trace</text>
               </g>
             </svg>
           </div>
@@ -3387,6 +3538,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             </div>
             <div class="pipe-nav-hint">
               <code class="inline-code" id="pipe-detail-stack"></code>
+              <button type="button" class="pipe-nav-btn" id="pipe-prev-btn" aria-label="Previous pipeline stage">← Prev</button>
+              <button type="button" class="pipe-nav-btn" id="pipe-next-btn" aria-label="Next pipeline stage">Next →</button>
             </div>
           </div>
         </div>
@@ -3408,7 +3561,10 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         <div class="readiness-bar-card reveal">
           <div class="readiness-progress-wrap">
             <div class="readiness-progress-label">
-              <strong>Launch Readiness</strong>
+              <span class="readiness-label-left">
+                <strong>Launch Readiness</strong>
+                <span class="readiness-done-pill" id="readiness-done-pill" hidden>Ready to Ship</span>
+              </span>
               <span id="readiness-score">0 / 12 (0%)</span>
             </div>
             <div class="progress-track" role="progressbar" id="readiness-progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
@@ -3417,6 +3573,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           </div>
           <div class="readiness-actions">
             <button type="button" class="btn btn-primary" id="copy-checklist-btn">Copy Markdown</button>
+            <button type="button" class="btn btn-secondary" id="check-all-btn">Check all</button>
             <button type="button" class="btn btn-secondary" id="reset-checklist-btn">Reset</button>
           </div>
         </div>
@@ -3441,8 +3598,46 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         <div class="starter-controls reveal">
           <div class="starter-stack-badges" id="starter-badges" aria-live="polite"></div>
           <div class="starter-actions">
-            <a class="btn btn-secondary" href="#k8s">Edit App &amp; Project</a>
+            <button type="button" class="btn btn-secondary" id="starter-cfg-toggle" aria-expanded="false" aria-controls="starter-cfg-panel">Edit App &amp; Project</button>
             <button type="button" class="btn btn-secondary" id="starter-share-btn">Copy Stack Link</button>
+          </div>
+        </div>
+
+        <div class="starter-cfg-panel" id="starter-cfg-panel" hidden>
+          <div class="starter-cfg-head">
+            <span><strong>Quick Workspace Config</strong> · Synced live with Kubernetes &amp; Helm Workbench below</span>
+            <a class="back-top" href="#k8s">Open K8s Workbench ↓</a>
+          </div>
+          <div class="cfg-grid">
+            <div class="cfg-field">
+              <label for="scfg-app">App Name</label>
+              <input id="scfg-app" class="cfg-input" type="text" value="order-agent" placeholder="order-agent" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="cfg-field">
+              <label for="scfg-project">GCP Project ID</label>
+              <input id="scfg-project" class="cfg-input" type="text" value="my-gcp-project" placeholder="my-gcp-project" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="cfg-field">
+              <label for="scfg-region">Region</label>
+              <select id="scfg-region" class="cfg-select">
+                <option value="asia-south1" selected>asia-south1 (Mumbai)</option>
+                <option value="us-central1">us-central1 (Iowa)</option>
+                <option value="europe-west1">europe-west1 (Belgium)</option>
+                <option value="asia-southeast1">asia-southeast1 (Singapore)</option>
+              </select>
+            </div>
+            <div class="cfg-field">
+              <label for="scfg-env">Environment</label>
+              <select id="scfg-env" class="cfg-select">
+                <option value="dev">dev</option>
+                <option value="staging">staging</option>
+                <option value="prod" selected>prod</option>
+              </select>
+            </div>
+            <div class="cfg-field">
+              <label for="scfg-tag">Image Tag</label>
+              <input id="scfg-tag" class="cfg-input" type="text" value="1.0.0" placeholder="1.0.0" spellcheck="false" autocomplete="off" />
+            </div>
           </div>
         </div>
 
@@ -3450,6 +3645,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           <div class="starter-tabs" role="tablist" aria-label="Generated starter files">
             <button type="button" class="starter-tab active" data-starter-tab="pom" role="tab" aria-selected="true">pom.xml</button>
             <button type="button" class="starter-tab" data-starter-tab="yml" role="tab" aria-selected="false">application.yml</button>
+            <button type="button" class="starter-tab" data-starter-tab="java" role="tab" aria-selected="false">Agent.java</button>
             <button type="button" class="starter-tab" data-starter-tab="docker" role="tab" aria-selected="false">Dockerfile</button>
             <button type="button" class="starter-tab" data-starter-tab="gemini" role="tab" aria-selected="false">GEMINI.md</button>
             <button type="button" class="starter-tab" data-starter-tab="cloudbuild" role="tab" aria-selected="false">cloudbuild.yaml</button>
@@ -3462,6 +3658,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             <div class="starter-actions">
               <button type="button" class="copy-mini-btn" id="starter-copy-btn">Copy file</button>
               <button type="button" class="copy-mini-btn" id="starter-download-btn">Download</button>
+              <button type="button" class="copy-mini-btn" id="starter-bundle-btn">Download scaffold.sh</button>
             </div>
           </div>
           <pre class="starter-pre" id="starter-code" tabindex="0" aria-live="polite"></pre>
@@ -3636,8 +3833,9 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       <div class="dialog-actions">
         <a class="btn btn-primary" href="mailto:lokeshjava1818@gmail.com">Send Email</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/",
-        "https://github.com/lokesh-reddy100" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
+        <button type="button" class="btn btn-secondary" id="profile-copy-email">Copy Email</button>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/lokesh-reddy-kr-b3851518b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/lokesh-reddy100" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </div>
@@ -3650,7 +3848,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input type="text" class="cmdk-input" id="cmdk-input" placeholder="Search GCP services, CLI commands, frameworks, actions..." autocomplete="off" spellcheck="false" />
+        <input type="text" class="cmdk-input" id="cmdk-input" placeholder="Search GCP, CLI, K8s..." autocomplete="off" spellcheck="false" />
         <button type="button" class="kbd-hint" id="cmdk-esc" aria-label="Close command palette">ESC</button>
       </div>
       <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
@@ -3794,6 +3992,128 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           if (el) copyText(el.textContent, btn, 'Copy');
         });
       });
+
+      /* -----------------------------------------
+         3b. Shared Workspace State & Accessibility Helpers
+         ----------------------------------------- */
+      var defaultProjectCfg = {
+        app: 'order-agent',
+        project: 'my-gcp-project',
+        region: 'asia-south1',
+        env: 'prod',
+        tag: '1.0.0'
+      };
+      var projectCfg = {
+        app: defaultProjectCfg.app,
+        project: defaultProjectCfg.project,
+        region: defaultProjectCfg.region,
+        env: defaultProjectCfg.env,
+        tag: defaultProjectCfg.tag
+      };
+      var chooserState = { workload: 'api', data: 'sql', ai: 'single' };
+      var activeFw = 'spring';
+      var activeStarterTab = 'pom';
+      var activeK8sIdx = 0;
+      var activePodStatus = 'running';
+
+      function sanitizeDns(val, fallback) {
+        var clean = String(val || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+        return clean || fallback;
+      }
+
+      function sanitizeTag(val, fallback) {
+        var clean = String(val || '').trim().replace(/[^a-zA-Z0-9._-]+/g, '');
+        return clean || fallback;
+      }
+
+      function toPascal(slug) {
+        var parts = String(slug || 'order-agent').split(/[^a-zA-Z0-9]+/).filter(Boolean);
+        var out = parts.map(function (p) {
+          return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+        }).join('');
+        if (!out || /^[0-9]/.test(out)) return 'AgentService';
+        return /Agent$|Service$/.test(out) ? out : out + 'Agent';
+      }
+
+      function getDeployCtx() {
+        var app = sanitizeDns(projectCfg.app, 'order-agent');
+        var project = sanitizeDns(projectCfg.project, 'my-gcp-project');
+        var region = sanitizeDns(projectCfg.region, 'asia-south1');
+        var env = ['dev', 'staging', 'prod'].indexOf(projectCfg.env) !== -1 ? projectCfg.env : 'prod';
+        var tag = sanitizeTag(projectCfg.tag, '1.0.0');
+        var ns = app + '-' + env;
+        var repo = region + '-docker.pkg.dev/' + project + '/app/' + app;
+        var image = repo + ':' + tag;
+        var gsa = app + '@' + project + '.iam.gserviceaccount.com';
+        var className = toPascal(app);
+        return {
+          app: app,
+          project: project,
+          region: region,
+          env: env,
+          tag: tag,
+          ns: ns,
+          repo: repo,
+          image: image,
+          gsa: gsa,
+          className: className
+        };
+      }
+
+      function saveWorkspace() {
+        try {
+          localStorage.setItem('lr-workspace', JSON.stringify({
+            app: projectCfg.app,
+            project: projectCfg.project,
+            region: projectCfg.region,
+            env: projectCfg.env,
+            tag: projectCfg.tag,
+            workload: chooserState.workload,
+            data: chooserState.data,
+            ai: chooserState.ai,
+            fw: activeFw
+          }));
+        } catch (e) {}
+      }
+
+      function loadSavedWorkspace() {
+        try {
+          var saved = JSON.parse(localStorage.getItem('lr-workspace') || 'null');
+          if (!saved || typeof saved !== 'object') return;
+          if (saved.app) projectCfg.app = sanitizeDns(saved.app, defaultProjectCfg.app);
+          if (saved.project) projectCfg.project = sanitizeDns(saved.project, defaultProjectCfg.project);
+          if (saved.region) projectCfg.region = sanitizeDns(saved.region, defaultProjectCfg.region);
+          if (saved.env && ['dev', 'staging', 'prod'].indexOf(saved.env) !== -1) projectCfg.env = saved.env;
+          if (saved.tag) projectCfg.tag = sanitizeTag(saved.tag, defaultProjectCfg.tag);
+          if (saved.workload && ['api', 'event', 'fleet'].indexOf(saved.workload) !== -1) chooserState.workload = saved.workload;
+          if (saved.data && ['sql', 'global', 'async'].indexOf(saved.data) !== -1) chooserState.data = saved.data;
+          if (saved.ai && ['single', 'multi'].indexOf(saved.ai) !== -1) chooserState.ai = saved.ai;
+          if (saved.fw && ['spring', 'adk', 'lc4j'].indexOf(saved.fw) !== -1) activeFw = saved.fw;
+        } catch (e) {}
+      }
+
+      function wireTablistArrows(listOrSelector, onActivate) {
+        var nodes = typeof listOrSelector === 'string'
+          ? Array.prototype.slice.call(document.querySelectorAll(listOrSelector))
+          : Array.prototype.slice.call(listOrSelector || []);
+        nodes.forEach(function (el, idx) {
+          el.addEventListener('keydown', function (e) {
+            if (!nodes.length) return;
+            var nextIdx = -1;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % nodes.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + nodes.length) % nodes.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = nodes.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              onActivate(nodes[nextIdx], nextIdx);
+              nodes[nextIdx].focus();
+            }
+          });
+        });
+      }
+
+      loadSavedWorkspace();
 
       /* -----------------------------------------
          4. GCP Concepts Grid & Inline Inspector
@@ -4006,7 +4326,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
           var foot = document.createElement('span');
           foot.className = 'gcp-card-foot';
-          foot.textContent = 'Inspect details ->';
+          foot.textContent = 'Inspect details →';
 
           btn.appendChild(badge);
           btn.appendChild(h3);
@@ -4033,6 +4353,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       });
 
+      wireTablistArrows('[data-filter]', function (pill) { pill.click(); });
+
       if (inspCopyBtn) {
         inspCopyBtn.addEventListener('click', function () {
           copyText(inspCmd.textContent, inspCopyBtn, 'Copy');
@@ -4045,11 +4367,19 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       /* -----------------------------------------
          4b. GCP Service Chooser
          ----------------------------------------- */
-      var chooserState = { workload: 'api', data: 'sql', ai: 'single' };
       var chooserStack = document.getElementById('chooser-stack');
       var chooserRationale = document.getElementById('chooser-rationale');
       var chooserInspectBtn = document.getElementById('chooser-inspect-btn');
       var chooserPrimaryId = 'cloud-run';
+
+      function syncChooserPillsFromState() {
+        document.querySelectorAll('[data-chooser-group]').forEach(function (group) {
+          var key = group.getAttribute('data-chooser-group');
+          group.querySelectorAll('.opt-pill').forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-val') === chooserState[key]);
+          });
+        });
+      }
 
       function updateChooser() {
         if (!chooserStack || !chooserRationale) return;
@@ -4086,7 +4416,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           chips.push('Gemini Enterprise Agent Platform', 'Agent Gateway');
           rationaleParts.push('Use Agent Identity, Agent Registry, and Memory Bank to govern multi-step agent handoffs.');
         } else {
-          chips.push('Spring AI / Vertex Gemini');
+          chips.push('Spring AI / Google GenAI');
           rationaleParts.push('Keep a single bounded tool-calling loop with typed outputs and OpenTelemetry tracing.');
         }
 
@@ -4107,10 +4437,9 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         group.querySelectorAll('.opt-pill').forEach(function (pill) {
           pill.addEventListener('click', function () {
             chooserState[key] = pill.getAttribute('data-val');
-            group.querySelectorAll('.opt-pill').forEach(function (p) {
-              p.classList.toggle('active', p === pill);
-            });
+            syncChooserPillsFromState();
             updateChooser();
+            saveWorkspace();
           });
         });
       });
@@ -4138,12 +4467,14 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
+      syncChooserPillsFromState();
       updateChooser();
 
       /* -----------------------------------------
          5. Interactive Gemini CLI Simulator
          ----------------------------------------- */
       var termOut = document.getElementById('terminal-output');
+      var termTitle = document.getElementById('terminal-title');
       var termForm = document.getElementById('terminal-form');
       var termInput = document.getElementById('terminal-input');
       var termCopyBtn = document.getElementById('term-copy-btn');
@@ -4153,6 +4484,13 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var histIdx = -1;
       var pendingDeploy = false;
       var streamTimers = [];
+
+      function updateTerminalContext() {
+        var c = getDeployCtx();
+        if (termTitle) {
+          termTitle.textContent = 'gemini — ~/' + c.app + ' (Java)';
+        }
+      }
 
       function bumpTokens(delta) {
         termTokenCount += delta;
@@ -4185,89 +4523,115 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
-      var cliResponses = {
-        'review @pom.xml': [
-          { text: 'Reading pom.xml (Spring Boot 4.2, Java 21)...', cls: 'muted' },
-          { text: '[OK] spring-ai-starter-model-vertex-ai-gemini aligned with Spring AI 2.1.1.', cls: 'ok' },
-          { text: '[WARN] Legacy spring-ai-chat-memory starter detected; migrate to Session API.', cls: 'warn' },
-          { text: '[TIP] Pin maven-enforcer-plugin for Java 21 bytecode consistency in Cloud Build.' }
-        ],
-        '/mcp list': [
-          { text: 'Configured MCP servers (.gemini/settings.json):', cls: 'muted' },
-          { text: '  • cloud-docs      [connected]  trust: true   (12 tools)', cls: 'ok' },
-          { text: '  • postgres-local  [connected]  trust: false  (6 tools — ask on call)', cls: 'warn' },
-          { text: '  • jira-readonly   [connected]  trust: false  (4 tools — ask on call)', cls: 'warn' }
-        ],
-        'plan refactor': [
-          { text: 'Plan: migrate OrderMemoryService to Spring AI 2.1 Session API', cls: 'muted' },
-          { text: '  1. Replace ChatMemory bean with SessionService + turn compaction.' },
-          { text: '  2. Add ToolCallingAdvisor max-iteration guard (limit: 5).' },
-          { text: '  3. Update MockMvc slice tests to assert session_id propagation.' },
-          { text: '  4. Run ./mvnw test -Dtest=OrderAgent* before generating PR diff.', cls: 'ok' }
-        ],
-        'cat gemini.md': [
-          { text: '# order-service — GEMINI.md', cls: 'muted' },
-          { text: '- Java 21, Spring Boot 4.2, Maven wrapper (./mvnw).' },
-          { text: '- Never log PII or raw payment card numbers.' },
-          { text: '- Always use Workload Identity Federation; zero JSON key files.' },
-          { text: '- Run unit tests before proposing deployment changes.' }
-        ],
-        '/diff': [
-          { text: 'diff --git a/OrderMemoryConfig.java b/OrderMemoryConfig.java', cls: 'diff-hdr' },
-          { text: '--- a/src/main/java/dev/lokesh/OrderMemoryConfig.java', cls: 'muted' },
-          { text: '+++ b/src/main/java/dev/lokesh/OrderMemoryConfig.java', cls: 'muted' },
-          { text: '@@ -12,6 +12,7 @@ public class OrderMemoryConfig {', cls: 'diff-hdr' },
-          { text: '-    return new InMemoryChatMemory();', cls: 'diff-del' },
-          { text: '+    return SessionService.builder()', cls: 'diff-add' },
-          { text: '+        .compactionWindow(12)', cls: 'diff-add' },
-          { text: '+        .maxToolIterations(5).build();', cls: 'diff-add' }
-        ],
-        '/stats': [
-          { text: 'Session Telemetry (simulated)', cls: 'muted' },
-          { text: '  Model             : gemini-2.5-pro (context: 18% used)' },
-          { text: '  Daily Quota Left  : 964 / 1,000 requests (Google Login)', cls: 'ok' },
-          { text: '  Avg Response Time : 1.42s  |  Sandbox: docker (Node 22)' },
-          { text: '  Active MCP Tools  : 22 tools across 3 connected servers' }
-        ],
-        '/skills': [
-          { text: 'Installed SKILL.md guides (.gemini/skills/):', cls: 'muted' },
-          { text: '  • spring-ai-migration  Upgrade ChatMemory -> Session API', cls: 'ok' },
-          { text: '  • gcp-wif-audit        Detect bundled JSON key files', cls: 'ok' },
-          { text: '  • otel-span-check      Validate trace propagation & tags', cls: 'ok' }
-        ],
-        '/init': [
-          { text: 'Generated GEMINI.md starter for Spring Boot + GCP:', cls: 'muted' },
-          { text: '  + Runtime   : Java 21 · Spring Boot 4.2 · Maven' },
-          { text: '  + Security  : Workload Identity Federation only' },
-          { text: '  + Verify    : ./mvnw -B test before every commit' },
-          { text: 'Saved preview (no disk changes in browser simulator).', cls: 'ok' }
-        ],
-        'mvn test': [
-          { text: '[INFO] Scanning for projects... order-service:2.4.0', cls: 'muted' },
-          { text: '[INFO] Running dev.lokesh.agent.AgentServiceTest' },
-          { text: '[INFO] Running dev.lokesh.agent.OrderToolsGuardrailTest' },
-          { text: '[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0', cls: 'ok' },
-          { text: '[INFO] BUILD SUCCESS (Total time: 3.18 s)', cls: 'ok' }
-        ],
-        'help': [
-          { text: 'Available simulator commands (press Tab to autocomplete):', cls: 'muted' },
-          { text: '  review @pom.xml   Inspect Maven dependencies & upgrades' },
-          { text: '  /mcp list         List configured MCP servers & trust mode' },
-          { text: '  /diff             Preview Spring AI 2.1 Session API diff' },
-          { text: '  /stats            Show simulated quota & context usage' },
-          { text: '  /skills           List available team SKILL.md guides' },
-          { text: '  /init             Scaffold a GEMINI.md starter template' },
-          { text: '  mvn test          Run simulated Maven Surefire test suite' },
-          { text: '  plan refactor     Draft a multi-step Spring AI migration plan' },
-          { text: '  cat GEMINI.md     Print repository memory rules' },
-          { text: '  make deploy       Preview interactive [y/N] confirmation gate' },
-          { text: '  clear             Clear terminal output' }
-        ]
-      };
+      function getCliResponse(lower) {
+        var c = getDeployCtx();
+        var fwLabel = activeFw === 'adk'
+          ? 'Google ADK for Java 2.0.1'
+          : activeFw === 'lc4j'
+          ? 'LangChain4j 1.25.0'
+          : 'Spring AI 2.1.1';
+        var map = {
+          'review @pom.xml': [
+            { text: 'Reading pom.xml (' + c.app + ' · Spring Boot 4.2.1 · Java 21)...', cls: 'muted' },
+            { text: '[OK] spring-ai-starter-model-google-genai aligned with Spring AI 2.1.1.', cls: 'ok' },
+            { text: '[WARN] Legacy chat-memory starter detected; migrate to Session API.', cls: 'warn' },
+            { text: '[TIP] Pin maven-enforcer-plugin for Java 21 bytecode consistency in Cloud Build.' }
+          ],
+          '/mcp list': [
+            { text: 'Configured MCP servers (.gemini/settings.json):', cls: 'muted' },
+            { text: '  • cloud-docs      [connected]  trust: true   (12 tools)', cls: 'ok' },
+            { text: '  • postgres-local  [connected]  trust: false  (6 tools — ask on call)', cls: 'warn' },
+            { text: '  • jira-readonly   [connected]  trust: false  (4 tools — ask on call)', cls: 'warn' }
+          ],
+          'plan refactor': [
+            { text: 'Plan: migrate ' + c.className + ' memory to Spring AI 2.1 Session API', cls: 'muted' },
+            { text: '  1. Replace ChatMemory bean with SessionService + turn compaction.' },
+            { text: '  2. Add ToolCallingAdvisor max-iteration guard (limit: 5).' },
+            { text: '  3. Update MockMvc slice tests to assert session_id propagation.' },
+            { text: '  4. Run ./mvnw test -Dtest=' + c.className + '* before generating PR diff.', cls: 'ok' }
+          ],
+          'cat gemini.md': [
+            { text: '# ' + c.app + ' — GEMINI.md', cls: 'muted' },
+            { text: '- Java 21, Spring Boot 4.2.1, ' + fwLabel + ', Maven wrapper (./mvnw).' },
+            { text: '- Region: ' + c.region + ' · Namespace: ' + c.ns + '.' },
+            { text: '- Never log PII or raw payment card numbers.' },
+            { text: '- Always use Workload Identity Federation; zero JSON key files.' },
+            { text: '- Run unit tests before proposing deployment changes.' }
+          ],
+          '/diff': [
+            { text: 'diff --git a/OrderMemoryConfig.java b/OrderMemoryConfig.java', cls: 'diff-hdr' },
+            { text: '--- a/src/main/java/dev/lokesh/OrderMemoryConfig.java', cls: 'muted' },
+            { text: '+++ b/src/main/java/dev/lokesh/OrderMemoryConfig.java', cls: 'muted' },
+            { text: '@@ -12,6 +12,7 @@ public class OrderMemoryConfig {', cls: 'diff-hdr' },
+            { text: '-    return new InMemoryChatMemory();', cls: 'diff-del' },
+            { text: '+    return SessionService.builder()', cls: 'diff-add' },
+            { text: '+        .compactionWindow(12)', cls: 'diff-add' },
+            { text: '+        .maxToolIterations(5).build();', cls: 'diff-add' }
+          ],
+          '/stats': [
+            { text: 'Session Telemetry (simulated · ' + c.app + ')', cls: 'muted' },
+            { text: '  Model             : gemini-2.5-pro (context: 18% used)' },
+            { text: '  Workspace Target  : ' + c.ns + ' (' + c.region + ')' },
+            { text: '  Daily Quota Left  : 964 / 1,000 requests (Google Login)', cls: 'ok' },
+            { text: '  Avg Response Time : 1.42s  |  Sandbox: docker (Node 22)' },
+            { text: '  Active MCP Tools  : 22 tools across 3 connected servers' }
+          ],
+          '/skills': [
+            { text: 'Installed SKILL.md guides (.gemini/skills/):', cls: 'muted' },
+            { text: '  • spring-ai-migration  Upgrade ChatMemory -> Session API', cls: 'ok' },
+            { text: '  • gcp-wif-audit        Detect bundled JSON key files', cls: 'ok' },
+            { text: '  • otel-span-check      Validate trace propagation & tags', cls: 'ok' }
+          ],
+          '/init': [
+            { text: 'Generated GEMINI.md starter for ' + c.app + ' (' + fwLabel + '):', cls: 'muted' },
+            { text: '  + Runtime   : Java 21 · Spring Boot 4.2.1 · Maven' },
+            { text: '  + Security  : Workload Identity Federation only' },
+            { text: '  + Verify    : ./mvnw -B test before every commit' },
+            { text: 'Saved preview (no disk changes in browser simulator).', cls: 'ok' }
+          ],
+          'mvn test': [
+            { text: '[INFO] Scanning for projects... ' + c.app + ':' + c.tag, cls: 'muted' },
+            { text: '[INFO] Running dev.lokesh.agent.' + c.className + 'Test' },
+            { text: '[INFO] Running dev.lokesh.agent.OrderToolsGuardrailTest' },
+            { text: '[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0', cls: 'ok' },
+            { text: '[INFO] BUILD SUCCESS (Total time: 3.18 s)', cls: 'ok' }
+          ],
+          'kubectl get pods': [
+            { text: 'NAME                           READY   STATUS    RESTARTS   AGE', cls: 'muted' },
+            { text: c.app + '-7d6f9c8b4-k2m9q   1/1     Running   0          14m', cls: 'ok' },
+            { text: c.app + '-7d6f9c8b4-v8x4p   1/1     Running   0          14m', cls: 'ok' },
+            { text: 'Namespace: ' + c.ns + ' · Ready: 2/2', cls: 'muted' }
+          ],
+          'helm status': [
+            { text: 'NAME: ' + c.app + '   NAMESPACE: ' + c.ns + '   STATUS: deployed', cls: 'ok' },
+            { text: 'REVISION: 4   IMAGE: ' + c.image, cls: 'muted' },
+            { text: 'NOTES: Actuator probes healthy at /actuator/health/readiness' }
+          ],
+          'help': [
+            { text: 'Available simulator commands (press Tab to autocomplete):', cls: 'muted' },
+            { text: '  review @pom.xml    Inspect Maven dependencies & upgrades' },
+            { text: '  /mcp list          List configured MCP servers & trust mode' },
+            { text: '  /diff              Preview Spring AI 2.1 Session API diff' },
+            { text: '  /stats             Show simulated quota & context usage' },
+            { text: '  /skills            List available team SKILL.md guides' },
+            { text: '  /init              Scaffold a GEMINI.md starter template' },
+            { text: '  /theme             Toggle Light / Dark theme' },
+            { text: '  mvn test           Run simulated Maven Surefire test suite' },
+            { text: '  kubectl get pods   Inspect simulated pods for ' + c.ns },
+            { text: '  helm status        Check simulated Helm release status' },
+            { text: '  plan refactor      Draft a multi-step Spring AI migration plan' },
+            { text: '  cat GEMINI.md      Print repository memory rules' },
+            { text: '  make deploy        Preview interactive [y/N] confirmation gate' },
+            { text: '  clear              Clear terminal output' }
+          ]
+        };
+        return map[lower] || null;
+      }
 
       var autocompleteCommands = [
-        'review @pom.xml', '/mcp list', '/diff', '/stats', '/skills', '/init',
-        'mvn test', 'plan refactor', 'cat GEMINI.md', 'make deploy', 'help', 'clear'
+        'review @pom.xml', '/mcp list', '/diff', '/stats', '/skills', '/init', '/theme',
+        'mvn test', 'kubectl get pods', 'helm status', 'plan refactor', 'cat GEMINI.md',
+        'make deploy', 'help', 'clear'
       ];
 
       function runCommand(raw) {
@@ -4277,15 +4641,19 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         histIdx = -1;
 
         var lower = cmd.toLowerCase();
+        var c = getDeployCtx();
 
         if (pendingDeploy) {
           appendLine('> ' + cmd, 'prompt');
           if (lower === 'y' || lower === 'yes') {
             pendingDeploy = false;
+            var rolloutLine = chooserState.workload === 'fleet'
+              ? 'Step 2/2: Simulated Helm rollout complete (' + c.app + ' in ' + c.ns + ').'
+              : 'Step 2/2: Simulated Cloud Run rollout complete (' + c.app + ' · ' + c.region + ').';
             streamLines([
               { text: 'Approved. Running Cloud Build verification...', cls: 'muted' },
               { text: 'Step 1/2: ./mvnw -B test -> 48 passed, 0 failed', cls: 'ok' },
-              { text: 'Step 2/2: Simulated Cloud Run rollout complete (revision order-agent-00014).', cls: 'ok' }
+              { text: rolloutLine, cls: 'ok' }
             ]);
           } else if (lower === 'n' || lower === 'no') {
             pendingDeploy = false;
@@ -4303,31 +4671,43 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       }
 
       function handleStandardCmd(cmd, lower) {
+        var c = getDeployCtx();
         if (lower === 'clear') {
           cancelStream();
           termOut.innerHTML = '';
           appendLine('Gemini CLI v0.74.1 simulator ready. Type "help" or press Tab to autocomplete.', 'muted');
           return;
         }
+        if (lower === '/theme') {
+          var nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(nextTheme, true);
+          appendLine('Switched UI appearance to ' + nextTheme + ' mode.', 'ok');
+          return;
+        }
         if (lower === 'make deploy') {
           pendingDeploy = true;
           bumpTokens(180);
+          var deployCmd = chooserState.workload === 'fleet'
+            ? '  helm upgrade --install ' + c.app + ' ./charts/' + c.app + ' -n ' + c.ns + ' --atomic'
+            : '  gcloud run deploy ' + c.app + ' --source . --region ' + c.region;
           streamLines([
             { text: 'Proposed shell action (sandbox check passed):', cls: 'muted' },
-            { text: '  gcloud run deploy order-agent --source . --region asia-south1', cls: 'warn' },
+            { text: deployCmd, cls: 'warn' },
             { text: 'Proceed with deployment? [y/N]:', cls: 'warn' }
           ]);
           return;
         }
-        if (cliResponses[lower]) {
+        var res = getCliResponse(lower);
+        if (res) {
           bumpTokens(lower === '/diff' ? 620 : lower === 'mvn test' ? 90 : 340);
-          streamLines(cliResponses[lower]);
+          streamLines(res);
           return;
         }
         appendLine('Simulated mode: "' + cmd + '" is not a preset. Try "help" or press Tab.', 'muted');
       }
 
-      appendLine('Gemini CLI v0.74.1 · ~/order-service (simulated)', 'muted');
+      updateTerminalContext();
+      appendLine('Gemini CLI v0.74.1 · ~/' + getDeployCtx().app + ' (simulated)', 'muted');
       appendLine('Loaded GEMINI.md · Folder trust: trusted · Click a chip, press Tab, or type "help".', 'muted');
 
       if (termForm) {
@@ -4418,6 +4798,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           btn.addEventListener('click', function () { selectLoop(idx); });
           loopContainer.appendChild(btn);
         });
+        wireTablistArrows(loopContainer.querySelectorAll('.step-btn'), function (_, i) { selectLoop(i); });
         selectLoop(0);
       }
 
@@ -4427,56 +4808,64 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var fwMeta = {
         spring: {
           name: 'Spring AI 2.1.1',
-          summary: 'Built on Spring Boot 4.2 · Session API, Decision Models, bounded tool calls & MCP 2026-07-28 support.',
-          date: 'GA · Nov 20, 2026',
+          summary: 'Built on Spring Boot 4.2.1 · Session API, Decision Models, bounded tool calls & MCP 2026-07-28 support.',
+          date: 'Release · Dec 18, 2026',
           file: 'SpringAiOrderAgent.java',
           rawId: 'raw-spring'
         },
         adk: {
-          name: 'Google ADK for Java 2.0.0',
+          name: 'Google ADK for Java 2.0.1',
           summary: 'RxJava Flowable graph workflows with ClassifierNode, JoinNode, RetryConfig & OpenTelemetry spans.',
-          date: 'Release · Dec 11, 2026',
+          date: 'Release · Dec 18, 2026',
           file: 'OrderWorkflowApp.java',
           rawId: 'raw-adk'
         },
         lc4j: {
           name: 'LangChain4j 1.25.0',
           summary: 'Declarative @SystemMessage and @Tool AI Services designed for Spring, Quarkus, Helidon, and CDI.',
-          date: 'Release · Dec 11, 2026',
+          date: 'Release · Dec 10, 2026',
           file: 'BillingAiService.java',
           rawId: 'raw-lc4j'
         }
       };
 
-      var activeFw = 'spring';
       var fwName = document.getElementById('fw-name');
       var fwSummary = document.getElementById('fw-summary');
       var fwDate = document.getElementById('fw-date');
       var fwFilename = document.getElementById('fw-filename');
       var fwCopyBtn = document.getElementById('fw-copy-btn');
 
+      function applyFramework(fwKey, persist) {
+        activeFw = fwMeta[fwKey] ? fwKey : 'spring';
+        var info = fwMeta[activeFw];
+        if (fwName) fwName.textContent = info.name;
+        if (fwSummary) fwSummary.textContent = info.summary;
+        if (fwDate) fwDate.textContent = info.date;
+        if (fwFilename) fwFilename.textContent = info.file;
+
+        document.querySelectorAll('[data-fw]').forEach(function (b) {
+          var on = b.getAttribute('data-fw') === activeFw;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-fw-pane]').forEach(function (pane) {
+          pane.hidden = pane.getAttribute('data-fw-pane') !== activeFw;
+        });
+        document.querySelectorAll('[data-matrix-col]').forEach(function (cell) {
+          cell.classList.toggle('col-active', cell.getAttribute('data-matrix-col') === activeFw);
+        });
+        if (persist) saveWorkspace();
+      }
+
       document.querySelectorAll('[data-fw]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activeFw = btn.getAttribute('data-fw');
-          var info = fwMeta[activeFw];
-          fwName.textContent = info.name;
-          fwSummary.textContent = info.summary;
-          fwDate.textContent = info.date;
-          fwFilename.textContent = info.file;
-
-          document.querySelectorAll('[data-fw]').forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          document.querySelectorAll('[data-fw-pane]').forEach(function (pane) {
-            pane.hidden = pane.getAttribute('data-fw-pane') !== activeFw;
-          });
-          document.querySelectorAll('[data-matrix-col]').forEach(function (cell) {
-            cell.classList.toggle('col-active', cell.getAttribute('data-matrix-col') === activeFw);
-          });
+          applyFramework(btn.getAttribute('data-fw'), true);
         });
       });
+      wireTablistArrows('[data-fw]', function (b) {
+        applyFramework(b.getAttribute('data-fw'), true);
+      });
+      applyFramework(activeFw, false);
 
       if (fwCopyBtn) {
         fwCopyBtn.addEventListener('click', function () {
@@ -4500,19 +4889,27 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var pipeTitle = document.getElementById('pipe-detail-title');
       var pipeDesc = document.getElementById('pipe-detail-desc');
       var pipeStack = document.getElementById('pipe-detail-stack');
+      var pipePrevBtn = document.getElementById('pipe-prev-btn');
+      var pipeNextBtn = document.getElementById('pipe-next-btn');
+      var activePipeIdx = 0;
 
       function selectPipe(idx, focusNode) {
-        var p = pipeData[idx];
+        activePipeIdx = ((idx % pipeData.length) + pipeData.length) % pipeData.length;
+        var p = pipeData[activePipeIdx];
         pipeTitle.textContent = p.stage + ' — ' + p.title;
         pipeDesc.textContent = p.desc;
         pipeStack.textContent = p.tech;
         var nodes = document.querySelectorAll('.arch-node');
         nodes.forEach(function (node) {
-          var active = Number(node.getAttribute('data-arch-idx')) === idx;
+          var active = Number(node.getAttribute('data-arch-idx')) === activePipeIdx;
           node.classList.toggle('active', active);
           node.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        if (focusNode && nodes[idx]) nodes[idx].focus();
+        document.querySelectorAll('[data-arch-edge]').forEach(function (edge) {
+          var edgeIdx = Number(edge.getAttribute('data-arch-edge'));
+          edge.classList.toggle('reached', edgeIdx <= activePipeIdx);
+        });
+        if (focusNode && nodes[activePipeIdx]) nodes[activePipeIdx].focus();
       }
 
       document.querySelectorAll('.arch-node').forEach(function (node) {
@@ -4524,13 +4921,22 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             selectPipe(idx, false);
           } else if (e.key === 'ArrowRight') {
             e.preventDefault();
-            selectPipe((idx + 1) % pipeData.length, true);
+            selectPipe(idx + 1, true);
           } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
-            selectPipe((idx - 1 + pipeData.length) % pipeData.length, true);
+            selectPipe(idx - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            selectPipe(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            selectPipe(pipeData.length - 1, true);
           }
         });
       });
+
+      if (pipePrevBtn) pipePrevBtn.addEventListener('click', function () { selectPipe(activePipeIdx - 1, false); });
+      if (pipeNextBtn) pipeNextBtn.addEventListener('click', function () { selectPipe(activePipeIdx + 1, false); });
 
       selectPipe(0, false);
 
@@ -4539,11 +4945,12 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
          ----------------------------------------- */
       var dialog = document.getElementById('profile-dialog');
       var closeBtn = document.getElementById('profile-close');
+      var profileCopyEmailBtn = document.getElementById('profile-copy-email');
       var lastTrigger = null;
 
       function getFocusable(root) {
         return Array.prototype.slice.call(
-          root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')
         ).filter(function (el) {
           return !el.hidden && el.offsetParent !== null;
         });
@@ -4575,6 +4982,12 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       if (closeBtn) {
         closeBtn.addEventListener('click', closeProfile);
+      }
+
+      if (profileCopyEmailBtn) {
+        profileCopyEmailBtn.addEventListener('click', function () {
+          copyText('lokeshjava1818@gmail.com', profileCopyEmailBtn, 'Copy Email');
+        });
       }
 
       if (dialog) {
@@ -4650,7 +5063,9 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       var readinessScore = document.getElementById('readiness-score');
       var readinessFill = document.getElementById('readiness-fill');
       var readinessBar = document.getElementById('readiness-progressbar');
+      var readinessDonePill = document.getElementById('readiness-done-pill');
       var copyChecklistBtn = document.getElementById('copy-checklist-btn');
+      var checkAllBtn = document.getElementById('check-all-btn');
       var resetChecklistBtn = document.getElementById('reset-checklist-btn');
 
       function saveChecklist() {
@@ -4673,6 +5088,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         if (readinessScore) readinessScore.textContent = done + ' / ' + total + ' (' + pct + '%)';
         if (readinessFill) readinessFill.style.width = pct + '%';
         if (readinessBar) readinessBar.setAttribute('aria-valuenow', String(done));
+        if (readinessDonePill) readinessDonePill.hidden = !(total > 0 && done === total);
       }
 
       function renderChecklist() {
@@ -4723,7 +5139,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       if (copyChecklistBtn) {
         copyChecklistBtn.addEventListener('click', function () {
-          var lines = ['## Production Readiness Checklist (Java + GCP Agentic AI)', ''];
+          var c = getDeployCtx();
+          var lines = ['## Production Readiness Checklist — `' + c.app + '` (`' + c.env + '`)', ''];
           checklistGroups.forEach(function (g) {
             lines.push('### ' + g.title);
             g.items.forEach(function (it) {
@@ -4732,6 +5149,17 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             lines.push('');
           });
           copyText(lines.join('\n'), copyChecklistBtn, 'Copy Markdown');
+        });
+      }
+
+      if (checkAllBtn) {
+        checkAllBtn.addEventListener('click', function () {
+          checklistGroups.forEach(function (g) {
+            g.items.forEach(function (it) { checkedMap[it.id] = true; });
+          });
+          saveChecklist();
+          renderChecklist();
+          showToast('All 12 checks marked ready');
         });
       }
 
@@ -4749,56 +5177,141 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
       /* -----------------------------------------
          10b. Starter Kit Generator (Live-Linked)
          ----------------------------------------- */
-      var activeStarterTab = 'pom';
       var starterCodeEl = document.getElementById('starter-code');
       var starterFileInfo = document.getElementById('starter-file-info');
       var starterBadges = document.getElementById('starter-badges');
       var starterCopyBtn = document.getElementById('starter-copy-btn');
       var starterDownloadBtn = document.getElementById('starter-download-btn');
+      var starterBundleBtn = document.getElementById('starter-bundle-btn');
       var starterShareBtn = document.getElementById('starter-share-btn');
+      var starterCfgToggle = document.getElementById('starter-cfg-toggle');
+      var starterCfgPanel = document.getElementById('starter-cfg-panel');
 
-      /* Live Deploy Config (shared across Starter Kit, K8s Runbook & Pod Debugger) */
-      var projectCfg = {
-        app: 'order-agent',
-        project: 'my-gcp-project',
-        region: 'asia-south1',
-        env: 'prod',
-        tag: '1.0.0'
-      };
-      var activeK8sIdx = 0;
-      var activePodStatus = 'running';
-
-      function sanitizeDns(val, fallback) {
-        var clean = String(val || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
-        return clean || fallback;
-      }
-
-      function sanitizeTag(val, fallback) {
-        var clean = String(val || '').trim().replace(/[^a-zA-Z0-9._-]+/g, '');
-        return clean || fallback;
-      }
-
-      function getDeployCtx() {
-        var app = sanitizeDns(projectCfg.app, 'order-agent');
-        var project = sanitizeDns(projectCfg.project, 'my-gcp-project');
-        var region = sanitizeDns(projectCfg.region, 'asia-south1');
-        var env = ['dev', 'staging', 'prod'].indexOf(projectCfg.env) !== -1 ? projectCfg.env : 'prod';
-        var tag = sanitizeTag(projectCfg.tag, '1.0.0');
-        var ns = app + '-' + env;
-        var repo = region + '-docker.pkg.dev/' + project + '/app/' + app;
-        var image = repo + ':' + tag;
-        var gsa = app + '@' + project + '.iam.gserviceaccount.com';
-        return { app: app, project: project, region: region, env: env, tag: tag, ns: ns, repo: repo, image: image, gsa: gsa };
-      }
+      var scfgAppEl = document.getElementById('scfg-app');
+      var scfgProjectEl = document.getElementById('scfg-project');
+      var scfgRegionEl = document.getElementById('scfg-region');
+      var scfgEnvEl = document.getElementById('scfg-env');
+      var scfgTagEl = document.getElementById('scfg-tag');
 
       var starterFileMeta = {
-        pom: { name: 'pom.xml', mime: 'application/xml', note: 'Maven dependencies synced to your stack' },
-        yml: { name: 'application.yml', mime: 'text/yaml', note: 'Runtime config with WIF & OTel tracing' },
-        docker: { name: 'Dockerfile', mime: 'text/plain', note: 'Multi-stage Java 21 non-root container' },
+        pom: { name: 'pom.xml', mime: 'application/xml', note: 'Valid Maven POM with Spring Boot 4.2.1 & cloud BOMs' },
+        yml: { name: 'application.yml', mime: 'text/yaml', note: 'Runtime config with WIF, Actuator probes & OTel tracing' },
+        java: { name: 'Agent.java', mime: 'text/x-java-source', note: 'Typed Java entrypoint tailored to your chosen framework' },
+        docker: { name: 'Dockerfile', mime: 'text/plain', note: 'Multi-stage Java 21 non-root container with exec PID 1' },
         gemini: { name: 'GEMINI.md', mime: 'text/markdown', note: 'Project memory rules for Gemini CLI' },
-        cloudbuild: { name: 'cloudbuild.yaml', mime: 'text/yaml', note: 'CI/CD verify, build & deploy pipeline' },
+        cloudbuild: { name: 'cloudbuild.yaml', mime: 'text/yaml', note: 'CI/CD verify, Artifact Registry build & deploy pipeline' },
         values: { name: 'values.yaml', mime: 'text/yaml', note: 'Helm chart values for Kubernetes / GKE' }
       };
+
+      function buildJavaStarter() {
+        var c = getDeployCtx();
+        var isMulti = chooserState.ai === 'multi';
+        if (activeFw === 'adk') {
+          return [
+            'package dev.lokesh.agent;',
+            '',
+            'import com.google.adk.events.Event;',
+            'import com.google.adk.runner.InMemoryRunner;',
+            'import com.google.adk.workflows.Workflow;',
+            'import com.google.genai.types.Content;',
+            'import com.google.genai.types.Part;',
+            'import io.reactivex.rxjava3.core.Flowable;',
+            'import org.springframework.web.bind.annotation.*;',
+            '',
+            '@RestController',
+            '@RequestMapping("/api/v1/agent")',
+            'public class ' + c.className + ' {',
+            '',
+            '    private final InMemoryRunner runner;',
+            '',
+            '    public ' + c.className + '(Workflow triageFlow) {',
+            '        this.runner = new InMemoryRunner(triageFlow);',
+            '    }',
+            '',
+            '    @PostMapping("/run")',
+            '    public String run(@RequestParam String userId,',
+            '                      @RequestParam String sessionId,',
+            '                      @RequestBody String prompt) {',
+            '        Flowable<Event> events = runner.runAsync(',
+            '            userId,',
+            '            sessionId,',
+            '            Content.fromParts(Part.fromText(prompt))',
+            '        );',
+            '        return events.lastElement().map(Event::stringifyContent).blockingGet();',
+            '    }',
+            '}'
+          ].join('\n');
+        }
+        if (activeFw === 'lc4j') {
+          return [
+            'package dev.lokesh.agent;',
+            '',
+            'import dev.langchain4j.service.AiServices;',
+            'import dev.langchain4j.service.MemoryId;',
+            'import dev.langchain4j.service.SystemMessage;',
+            'import dev.langchain4j.service.UserMessage;',
+            'import dev.langchain4j.model.chat.ChatModel;',
+            'import org.springframework.web.bind.annotation.*;',
+            '',
+            '@RestController',
+            '@RequestMapping("/api/v1/agent")',
+            'public class ' + c.className + ' {',
+            '',
+            '    interface Assistant {',
+            '        @SystemMessage("Resolve requests using verified tools only. Require approval for writes.")',
+            '        String reply(@MemoryId String sessionId, @UserMessage String prompt);',
+            '    }',
+            '',
+            '    private final Assistant assistant;',
+            '',
+            '    public ' + c.className + '(ChatModel geminiModel, DomainTools tools) {',
+            '        this.assistant = AiServices.builder(Assistant.class)',
+            '            .chatModel(geminiModel)',
+            '            .tools(tools)',
+            '            .build();',
+            '    }',
+            '',
+            '    @PostMapping("/run")',
+            '    public String run(@RequestParam String sessionId, @RequestBody String prompt) {',
+            '        return assistant.reply(sessionId, prompt);',
+            '    }',
+            '}'
+          ].join('\n');
+        }
+        return [
+          'package dev.lokesh.agent;',
+          '',
+          'import org.springframework.ai.chat.client.ChatClient;',
+          'import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;',
+          'import org.springframework.web.bind.annotation.*;',
+          '',
+          '@RestController',
+          '@RequestMapping("/api/v1/agent")',
+          'public class ' + c.className + ' {',
+          '',
+          '    private final ChatClient agent;',
+          '',
+          '    public ' + c.className + '(ChatClient.Builder builder,',
+          '                             ToolCallingAdvisor toolAdvisor,',
+          '                             DomainTools tools) {',
+          '        this.agent = builder',
+          '            .defaultSystem("Mode: ' + (isMulti ? 'multi-agent-graph' : 'single-tool-loop') + '. Answer from verified tool results only.")',
+          '            .defaultAdvisors(toolAdvisor)',
+          '            .defaultTools(tools)',
+          '            .build();',
+          '    }',
+          '',
+          '    @PostMapping("/run")',
+          '    public String run(@RequestParam String sessionId, @RequestBody String prompt) {',
+          '        return agent.prompt()',
+          '            .user(prompt)',
+          '            .advisors(a -> a.param("sessionId", sessionId))',
+          '            .call()',
+          '            .content();',
+          '    }',
+          '}'
+        ].join('\n');
+      }
 
       function buildValuesYaml() {
         var c = getDeployCtx();
@@ -4849,7 +5362,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           '',
           'env:',
           '  - name: JAVA_OPTS',
-          '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
+          '    value: "-XX:MaxRAMPercentage=75.0 -XX:+UseZGC -XX:+ZGenerational"',
           '  - name: AGENT_MODE',
           '    value: "' + (isMulti ? 'multi-agent-graph' : 'single-tool-loop') + '"',
           envLines.join('\n'),
@@ -4897,32 +5410,58 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         var isMulti = chooserState.ai === 'multi';
         var fw = activeFw;
 
+        if (tab === 'java') {
+          return buildJavaStarter();
+        }
+
+        var fwBom = '';
         var fwDep = '';
         if (fw === 'spring') {
+          fwBom = [
+            '      <dependency>',
+            '        <groupId>org.springframework.ai</groupId>',
+            '        <artifactId>spring-ai-bom</artifactId>',
+            '        <version>2.1.1</version>',
+            '        <type>pom</type>',
+            '        <scope>import</scope>',
+            '      </dependency>'
+          ].join('\n');
           fwDep = [
-            '    <!-- Spring AI 2.1.1 (Vertex AI Gemini) -->',
+            '    <!-- Spring AI 2.1.1 (Google GenAI / Vertex AI Gemini) -->',
             '    <dependency>',
             '      <groupId>org.springframework.ai</groupId>',
-            '      <artifactId>spring-ai-starter-model-vertex-ai-gemini</artifactId>',
-            '      <version>2.1.1</version>',
+            '      <artifactId>spring-ai-starter-model-google-genai</artifactId>',
             '    </dependency>'
           ].join('\n');
         } else if (fw === 'adk') {
           fwDep = [
-            '    <!-- Google ADK for Java 2.0.0 -->',
+            '    <!-- Google ADK for Java 2.0.1 -->',
             '    <dependency>',
             '      <groupId>com.google.adk</groupId>',
             '      <artifactId>google-adk</artifactId>',
-            '      <version>2.0.0</version>',
+            '      <version>2.0.1</version>',
             '    </dependency>'
           ].join('\n');
         } else {
+          fwBom = [
+            '      <dependency>',
+            '        <groupId>dev.langchain4j</groupId>',
+            '        <artifactId>langchain4j-bom</artifactId>',
+            '        <version>1.25.0</version>',
+            '        <type>pom</type>',
+            '        <scope>import</scope>',
+            '      </dependency>'
+          ].join('\n');
           fwDep = [
-            '    <!-- LangChain4j 1.25.0 -->',
+            '    <!-- LangChain4j 1.25.0 + Google GenAI -->',
             '    <dependency>',
             '      <groupId>dev.langchain4j</groupId>',
-            '      <artifactId>langchain4j-vertex-ai-gemini</artifactId>',
-            '      <version>1.25.0</version>',
+            '      <artifactId>langchain4j</artifactId>',
+            '    </dependency>',
+            '    <dependency>',
+            '      <groupId>dev.langchain4j</groupId>',
+            '      <artifactId>langchain4j-google-genai</artifactId>',
+            '      <version>1.25.0-beta35</version>',
             '    </dependency>'
           ].join('\n');
         }
@@ -4949,27 +5488,58 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             '      <artifactId>postgresql</artifactId>',
             '    </dependency>',
             '    <dependency>',
-            '      <groupId>com.google.cloud.sql</groupId>',
-            '      <artifactId>postgres-socket-factory</artifactId>',
+            '      <groupId>com.google.cloud</groupId>',
+            '      <artifactId>spring-cloud-gcp-starter-sql-postgresql</artifactId>',
             '    </dependency>'
           ].join('\n');
         }
 
         if (tab === 'pom') {
           var ctxPom = getDeployCtx();
+          var bomEntries = [
+            '      <dependency>',
+            '        <groupId>com.google.cloud</groupId>',
+            '        <artifactId>spring-cloud-gcp-dependencies</artifactId>',
+            '        <version>9.0.0</version>',
+            '        <type>pom</type>',
+            '        <scope>import</scope>',
+            '      </dependency>'
+          ];
+          if (fwBom) bomEntries.push(fwBom);
           return [
-            '<project xmlns="http://maven.apache.org/POM/4.0.0">',
+            '<project xmlns="http://maven.apache.org/POM/4.0.0"',
+            '         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
+            '         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">',
             '  <modelVersion>4.0.0</modelVersion>',
+            '  <parent>',
+            '    <groupId>org.springframework.boot</groupId>',
+            '    <artifactId>spring-boot-starter-parent</artifactId>',
+            '    <version>4.2.1</version>',
+            '  </parent>',
+            '',
             '  <groupId>dev.lokesh</groupId>',
             '  <artifactId>' + ctxPom.app + '</artifactId>',
             '  <version>' + ctxPom.tag + '</version>',
             '',
             '  <properties>',
             '    <java.version>21</java.version>',
-            '    <spring-boot.version>4.2.0</spring-boot.version>',
             '  </properties>',
             '',
+            '  <dependencyManagement>',
+            '    <dependencies>',
+            bomEntries.join('\n'),
+            '    </dependencies>',
+            '  </dependencyManagement>',
+            '',
             '  <dependencies>',
+            '    <dependency>',
+            '      <groupId>org.springframework.boot</groupId>',
+            '      <artifactId>spring-boot-starter-web</artifactId>',
+            '    </dependency>',
+            '    <dependency>',
+            '      <groupId>org.springframework.boot</groupId>',
+            '      <artifactId>spring-boot-starter-actuator</artifactId>',
+            '    </dependency>',
             fwDep,
             dataDep,
             '    <dependency>',
@@ -5001,17 +5571,31 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
                 '          parallel-pull-count: 2'
               ].join('\n')
             : [
-                '  datasource:',
-                '    url: jdbc:postgresql:///' + ctxYml.app + '?socketFactory=com.google.cloud.sql.postgres.SocketFactory',
-                '    hikari:',
-                '      maximum-pool-size: 12'
+                '  cloud:',
+                '    gcp:',
+                '      sql:',
+                '        database-name: ' + ctxYml.app,
+                '        instance-connection-name: ${DB_INSTANCE_CONNECTION_NAME:' + ctxYml.project + ':' + ctxYml.region + ':' + ctxYml.app + '-pg}'
               ].join('\n');
+
+          var aiBlock = fw === 'spring'
+            ? [
+                '  ai:',
+                '    google:',
+                '      genai:',
+                '        project-id: ${GOOGLE_CLOUD_PROJECT:' + ctxYml.project + '}',
+                '        location: ' + ctxYml.region,
+                '        chat:',
+                '          options:',
+                '            model: gemini-2.5-flash'
+              ].join('\n') + '\n'
+            : '';
 
           return [
             'spring:',
             '  application:',
             '    name: ' + ctxYml.app,
-            dbBlock,
+            aiBlock + dbBlock,
             '  threads:',
             '    virtual:',
             '      enabled: true',
@@ -5023,6 +5607,14 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             '  require-approval-for-writes: true',
             '',
             'management:',
+            '  endpoints:',
+            '    web:',
+            '      exposure:',
+            '        include: health,info,prometheus',
+            '  endpoint:',
+            '    health:',
+            '      probes:',
+            '        enabled: true',
             '  tracing:',
             '    sampling:',
             '      probability: 1.0',
@@ -5038,19 +5630,19 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             'FROM maven:3.9-eclipse-temurin-21 AS build',
             'WORKDIR /workspace',
             'COPY pom.xml .',
-            'RUN mvn -B dependency:go-offline',
+            'RUN mvn -B -ntp dependency:go-offline',
             'COPY src ./src',
-            'RUN mvn -B package -DskipTests',
+            'RUN mvn -B -ntp package -DskipTests',
             '',
-            '# Stage 2: Minimal non-root runtime',
+            '# Stage 2: Minimal non-root runtime (PID 1 exec for clean SIGTERM)',
             'FROM eclipse-temurin:21-jre-alpine',
             'RUN addgroup -S app && adduser -S app -G app',
             'USER app',
             'WORKDIR /app',
             'COPY --from=build /workspace/target/*.jar app.jar',
-            'ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -XX:+UseZGC"',
+            'ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -XX:+UseZGC -XX:+ZGenerational"',
             'EXPOSE 8080',
-            'ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]'
+            'ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]'
           ].join('\n');
         }
 
@@ -5063,7 +5655,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             '',
             '## Stack',
             '- Language: Java 21 (virtual threads enabled)',
-            '- AI Framework: ' + fwMeta[fw].name,
+            '- AI Framework: ' + fwMeta[fw].name + ' (Spring Boot 4.2.1)',
             '- Compute: ' + runtime + ' (' + ctxGem.region + ')',
             '- Namespace: ' + ctxGem.ns,
             '- Data: ' + storage,
@@ -5086,13 +5678,14 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         var deployStep = isFleet
           ? [
               '  - name: gcr.io/cloud-builders/gke-deploy',
+              '    entrypoint: bash',
               '    args:',
-              '      - run',
-              '      - --filename=k8s/',
-              '      - --image=$_REGION-docker.pkg.dev/$PROJECT_ID/app/' + ctxCb.app + ':$SHORT_SHA',
-              '      - --location=$_REGION',
-              '      - --namespace=' + ctxCb.ns,
-              '      - --cluster=java-' + ctxCb.env
+              '      - -c',
+              '      - |',
+              '        gcloud container clusters get-credentials java-' + ctxCb.env + ' --region $_REGION',
+              '        helm upgrade --install ' + ctxCb.app + ' ./charts/' + ctxCb.app + ' \\',
+              '          --namespace ' + ctxCb.ns + ' --create-namespace \\',
+              '          -f values.yaml --set image.tag=$SHORT_SHA --atomic --timeout 5m'
             ].join('\n')
           : [
               '  - name: gcr.io/google.com/cloudsdktool/cloud-sdk',
@@ -5111,6 +5704,9 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           'substitutions:',
           '  _REGION: ' + ctxCb.region,
           '',
+          'options:',
+          '  logging: CLOUD_LOGGING_ONLY',
+          '',
           'steps:',
           '  - name: maven:3.9-eclipse-temurin-21',
           '    args: ["mvn", "-B", "verify"]',
@@ -5128,12 +5724,51 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         ].join('\n');
       }
 
+      function getStarterDownloadName(tab) {
+        if (tab === 'java') return getDeployCtx().className + '.java';
+        return (starterFileMeta[tab] || starterFileMeta.pom).name;
+      }
+
+      function buildScaffoldScript() {
+        var c = getDeployCtx();
+        var files = [
+          { path: 'pom.xml', content: buildStarterContent('pom') },
+          { path: 'src/main/resources/application.yml', content: buildStarterContent('yml') },
+          { path: 'src/main/java/dev/lokesh/agent/' + c.className + '.java', content: buildStarterContent('java') },
+          { path: 'Dockerfile', content: buildStarterContent('docker') },
+          { path: 'GEMINI.md', content: buildStarterContent('gemini') },
+          { path: 'cloudbuild.yaml', content: buildStarterContent('cloudbuild') },
+          { path: 'values.yaml', content: buildStarterContent('values') },
+          { path: 'deploy.sh', content: buildDeployScript(), exec: true }
+        ];
+        var out = [
+          '#!/usr/bin/env bash',
+          'set -euo pipefail',
+          '',
+          'ROOT="' + c.app + '"',
+          'mkdir -p "$ROOT/src/main/java/dev/lokesh/agent" "$ROOT/src/main/resources" "$ROOT/charts/' + c.app + '"',
+          'cd "$ROOT"',
+          ''
+        ];
+        files.forEach(function (f, idx) {
+          var marker = 'EOF_LR_FILE_' + idx;
+          out.push("cat <<'" + marker + "' > " + f.path);
+          out.push(f.content);
+          out.push(marker);
+          if (f.exec) out.push('chmod +x ' + f.path);
+          out.push('');
+        });
+        out.push('echo "Scaffolded ./' + c.app + ' (' + fwMeta[activeFw].name + ', ' + c.ns + ')"');
+        return out.join('\n');
+      }
+
       function renderStarter() {
         if (!starterCodeEl) return;
         var meta = starterFileMeta[activeStarterTab] || starterFileMeta.pom;
+        var displayName = getStarterDownloadName(activeStarterTab);
         starterCodeEl.textContent = buildStarterContent(activeStarterTab);
         if (starterFileInfo) {
-          starterFileInfo.innerHTML = '<strong>' + meta.name + '</strong> · ' + meta.note;
+          starterFileInfo.innerHTML = '<strong>' + displayName + '</strong> · ' + meta.note;
         }
         if (starterBadges) {
           starterBadges.innerHTML = '';
@@ -5153,6 +5788,16 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         }
       }
 
+      function selectStarterTab(tabKey) {
+        activeStarterTab = starterFileMeta[tabKey] ? tabKey : 'pom';
+        document.querySelectorAll('[data-starter-tab]').forEach(function (t) {
+          var on = t.getAttribute('data-starter-tab') === activeStarterTab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderStarter();
+      }
+
       // Hook starter & K8s step re-render into chooser & framework changes
       document.querySelectorAll('[data-chooser-group] .opt-pill, [data-fw]').forEach(function (el) {
         el.addEventListener('click', function () {
@@ -5165,15 +5810,20 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       document.querySelectorAll('[data-starter-tab]').forEach(function (tab) {
         tab.addEventListener('click', function () {
-          activeStarterTab = tab.getAttribute('data-starter-tab');
-          document.querySelectorAll('[data-starter-tab]').forEach(function (t) {
-            var on = t === tab;
-            t.classList.toggle('active', on);
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          renderStarter();
+          selectStarterTab(tab.getAttribute('data-starter-tab'));
         });
       });
+      wireTablistArrows('[data-starter-tab]', function (tab) {
+        selectStarterTab(tab.getAttribute('data-starter-tab'));
+      });
+
+      if (starterCfgToggle && starterCfgPanel) {
+        starterCfgToggle.addEventListener('click', function () {
+          var open = starterCfgPanel.hidden;
+          starterCfgPanel.hidden = !open;
+          starterCfgToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
 
       if (starterCopyBtn) {
         starterCopyBtn.addEventListener('click', function () {
@@ -5181,24 +5831,45 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
+      function downloadTextFile(filename, content, mime, btn, label) {
+        try {
+          var blob = new Blob([content], { type: mime });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Downloaded ' + filename);
+        } catch (e) {
+          copyText(content, btn, label);
+        }
+      }
+
       if (starterDownloadBtn) {
         starterDownloadBtn.addEventListener('click', function () {
           var meta = starterFileMeta[activeStarterTab] || starterFileMeta.pom;
-          var content = buildStarterContent(activeStarterTab);
-          try {
-            var blob = new Blob([content], { type: meta.mime });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = meta.name;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Downloaded ' + meta.name);
-          } catch (e) {
-            copyText(content, starterDownloadBtn, 'Download');
-          }
+          downloadTextFile(
+            getStarterDownloadName(activeStarterTab),
+            buildStarterContent(activeStarterTab),
+            meta.mime,
+            starterDownloadBtn,
+            'Download'
+          );
+        });
+      }
+
+      if (starterBundleBtn) {
+        starterBundleBtn.addEventListener('click', function () {
+          downloadTextFile(
+            getDeployCtx().app + '-scaffold.sh',
+            buildScaffoldScript(),
+            'text/x-shellscript',
+            starterBundleBtn,
+            'Download scaffold.sh'
+          );
         });
       }
 
@@ -5223,7 +5894,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
-      // Restore stack config from URL hash if present
+      // Restore stack config from URL hash if present (takes precedence over localStorage)
       (function restoreStackFromHash() {
         var hash = window.location.hash || '';
         if (hash.indexOf('#stack=') !== 0) return;
@@ -5239,37 +5910,13 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           if (p.get('reg')) projectCfg.region = sanitizeDns(p.get('reg'), 'asia-south1');
           if (p.get('env') && ['dev', 'staging', 'prod'].indexOf(p.get('env')) !== -1) projectCfg.env = p.get('env');
           if (p.get('tag')) projectCfg.tag = sanitizeTag(p.get('tag'), '1.0.0');
-          if (w && ['api', 'event', 'fleet'].indexOf(w) !== -1) {
-            chooserState.workload = w;
-            document.querySelectorAll('[data-chooser-group="workload"] .opt-pill').forEach(function (el) {
-              el.classList.toggle('active', el.getAttribute('data-val') === w);
-            });
-          }
-          if (d && ['sql', 'global', 'async'].indexOf(d) !== -1) {
-            chooserState.data = d;
-            document.querySelectorAll('[data-chooser-group="data"] .opt-pill').forEach(function (el) {
-              el.classList.toggle('active', el.getAttribute('data-val') === d);
-            });
-          }
-          if (a && ['single', 'multi'].indexOf(a) !== -1) {
-            chooserState.ai = a;
-            document.querySelectorAll('[data-chooser-group="ai"] .opt-pill').forEach(function (el) {
-              el.classList.toggle('active', el.getAttribute('data-val') === a);
-            });
-          }
+          if (w && ['api', 'event', 'fleet'].indexOf(w) !== -1) chooserState.workload = w;
+          if (d && ['sql', 'global', 'async'].indexOf(d) !== -1) chooserState.data = d;
+          if (a && ['single', 'multi'].indexOf(a) !== -1) chooserState.ai = a;
+          syncChooserPillsFromState();
           updateChooser();
-          if (fw && fwMeta[fw]) {
-            var fwBtn = document.querySelector('[data-fw="' + fw + '"]');
-            if (fwBtn) fwBtn.click();
-          }
-          if (file && starterFileMeta[file]) {
-            activeStarterTab = file;
-            document.querySelectorAll('[data-starter-tab]').forEach(function (t) {
-              var on = t.getAttribute('data-starter-tab') === file;
-              t.classList.toggle('active', on);
-              t.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-          }
+          if (fw && fwMeta[fw]) applyFramework(fw, false);
+          if (file && starterFileMeta[file]) selectStarterTab(file);
         } catch (e) {}
       })();
 
@@ -5300,7 +5947,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
               '  env=' + c.env + ' app=' + c.app + ' --overwrite',
               '',
               '# 3. Switch default context & verify',
-              'kubectl config set-context --current --namespace=' + c.ns,
+              'kubectl config set-context --current \\',
+              '  --namespace=' + c.ns,
               'kubectl get namespaces'
             ].join('\n')
           },
@@ -5351,7 +5999,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
             cmd: [
               '# 1. Lint & dry-run render before touching the cluster',
               'helm lint ./charts/' + c.app + ' -f values.yaml',
-              'helm template ' + c.app + ' ./charts/' + c.app + ' -n ' + c.ns + ' -f values.yaml',
+              'helm template ' + c.app + ' ./charts/' + c.app + ' \\',
+              '  -n ' + c.ns + ' -f values.yaml',
               '',
               '# 2. Deploy (creates namespace if missing, rolls back on failure)',
               'helm upgrade --install ' + c.app + ' ./charts/' + c.app + ' \\',
@@ -5382,7 +6031,8 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
               'kubectl get svc,ing,hpa -n ' + c.ns,
               '',
               '# 3. Tail logs & inspect events',
-              'kubectl logs -f -l app.kubernetes.io/name=' + c.app + ' -n ' + c.ns + ' --tail=100',
+              'kubectl logs -f -l app.kubernetes.io/name=' + c.app + ' \\',
+              '  -n ' + c.ns + ' --tail=100',
               'kubectl get events -n ' + c.ns + ' --sort-by=.lastTimestamp'
             ].join('\n')
           }
@@ -5498,21 +6148,33 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
+      function syncCfgInputsFromState(skipEl) {
+        var pairs = [
+          [cfgAppEl, projectCfg.app],
+          [scfgAppEl, projectCfg.app],
+          [cfgProjectEl, projectCfg.project],
+          [scfgProjectEl, projectCfg.project],
+          [cfgRegionEl, projectCfg.region],
+          [scfgRegionEl, projectCfg.region],
+          [cfgEnvEl, projectCfg.env],
+          [scfgEnvEl, projectCfg.env],
+          [cfgTagEl, projectCfg.tag],
+          [scfgTagEl, projectCfg.tag]
+        ];
+        pairs.forEach(function (pair) {
+          if (pair[0] && pair[0] !== skipEl) pair[0].value = pair[1];
+        });
+      }
+
       function syncCfgPreviewsAndViews() {
         var c = getDeployCtx();
         if (cfgNsPreview) cfgNsPreview.textContent = c.ns;
         if (cfgImgPreview) cfgImgPreview.textContent = c.image;
+        updateTerminalContext();
         renderStarter();
         selectK8sStep(activeK8sIdx, false);
         renderPodDebugger();
-      }
-
-      function syncCfgInputsFromState() {
-        if (cfgAppEl) cfgAppEl.value = projectCfg.app;
-        if (cfgProjectEl) cfgProjectEl.value = projectCfg.project;
-        if (cfgRegionEl) cfgRegionEl.value = projectCfg.region;
-        if (cfgEnvEl) cfgEnvEl.value = projectCfg.env;
-        if (cfgTagEl) cfgTagEl.value = projectCfg.tag;
+        saveWorkspace();
       }
 
       if (k8sStepsContainer) {
@@ -5523,48 +6185,52 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           btn.setAttribute('role', 'tab');
           btn.innerHTML = '<span class="step-num">' + step.num + '</span><span class="step-name">' + step.name + '</span>';
           btn.addEventListener('click', function () { selectK8sStep(idx, false); });
-          btn.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              selectK8sStep((idx + 1) % 5, true);
-            } else if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              selectK8sStep((idx + 4) % 5, true);
-            }
-          });
           k8sStepsContainer.appendChild(btn);
         });
+        wireTablistArrows(k8sStepsContainer.querySelectorAll('.step-btn'), function (_, i) { selectK8sStep(i, true); });
       }
 
       var podCards = Array.prototype.slice.call(document.querySelectorAll('[data-pod-status]'));
-      podCards.forEach(function (card, idx) {
+      podCards.forEach(function (card) {
         card.addEventListener('click', function () {
           activePodStatus = card.getAttribute('data-pod-status');
           renderPodDebugger();
         });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            var nextIdx = e.key === 'ArrowRight'
-              ? (idx + 1) % podCards.length
-              : (idx - 1 + podCards.length) % podCards.length;
-            activePodStatus = podCards[nextIdx].getAttribute('data-pod-status');
-            renderPodDebugger();
-            podCards[nextIdx].focus();
-          }
-        });
+      });
+      wireTablistArrows(podCards, function (card) {
+        activePodStatus = card.getAttribute('data-pod-status');
+        renderPodDebugger();
       });
 
-      if (cfgAppEl) cfgAppEl.addEventListener('input', function () { projectCfg.app = cfgAppEl.value; syncCfgPreviewsAndViews(); });
-      if (cfgProjectEl) cfgProjectEl.addEventListener('input', function () { projectCfg.project = cfgProjectEl.value; syncCfgPreviewsAndViews(); });
-      if (cfgRegionEl) cfgRegionEl.addEventListener('change', function () { projectCfg.region = cfgRegionEl.value; syncCfgPreviewsAndViews(); });
-      if (cfgEnvEl) cfgEnvEl.addEventListener('change', function () { projectCfg.env = cfgEnvEl.value; syncCfgPreviewsAndViews(); });
-      if (cfgTagEl) cfgTagEl.addEventListener('input', function () { projectCfg.tag = cfgTagEl.value; syncCfgPreviewsAndViews(); });
+      function bindCfgField(el, key, evt) {
+        if (!el) return;
+        el.addEventListener(evt, function () {
+          projectCfg[key] = el.value;
+          syncCfgInputsFromState(el);
+          syncCfgPreviewsAndViews();
+        });
+      }
+      bindCfgField(cfgAppEl, 'app', 'input');
+      bindCfgField(scfgAppEl, 'app', 'input');
+      bindCfgField(cfgProjectEl, 'project', 'input');
+      bindCfgField(scfgProjectEl, 'project', 'input');
+      bindCfgField(cfgRegionEl, 'region', 'change');
+      bindCfgField(scfgRegionEl, 'region', 'change');
+      bindCfgField(cfgEnvEl, 'env', 'change');
+      bindCfgField(scfgEnvEl, 'env', 'change');
+      bindCfgField(cfgTagEl, 'tag', 'input');
+      bindCfgField(scfgTagEl, 'tag', 'input');
 
       if (cfgResetBtn) {
         cfgResetBtn.addEventListener('click', function () {
-          projectCfg = { app: 'order-agent', project: 'my-gcp-project', region: 'asia-south1', env: 'prod', tag: '1.0.0' };
-          syncCfgInputsFromState();
+          projectCfg = {
+            app: defaultProjectCfg.app,
+            project: defaultProjectCfg.project,
+            region: defaultProjectCfg.region,
+            env: defaultProjectCfg.env,
+            tag: defaultProjectCfg.tag
+          };
+          syncCfgInputsFromState(null);
           syncCfgPreviewsAndViews();
           showToast('Deploy config reset to defaults');
         });
@@ -5575,6 +6241,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         return [
           '#!/usr/bin/env bash',
           'set -euo pipefail',
+          '# Requires Dockerfile and values.yaml (downloadable from Starter Kit above)',
           '',
           'APP="' + c.app + '"',
           'NS="' + c.ns + '"',
@@ -5609,21 +6276,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
       if (k8sDownloadScriptBtn) {
         k8sDownloadScriptBtn.addEventListener('click', function () {
-          var script = buildDeployScript();
-          try {
-            var blob = new Blob([script], { type: 'text/x-shellscript' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'deploy.sh';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Downloaded deploy.sh');
-          } catch (e) {
-            copyText(script, k8sDownloadScriptBtn, 'Download');
-          }
+          downloadTextFile('deploy.sh', buildDeployScript(), 'text/x-shellscript', k8sDownloadScriptBtn, 'Download');
         });
       }
 
@@ -5639,7 +6292,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         });
       }
 
-      syncCfgInputsFromState();
+      syncCfgInputsFromState(null);
       syncCfgPreviewsAndViews();
 
       /* -----------------------------------------
@@ -5659,9 +6312,13 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
 
         var marker = window.scrollY + 140;
         var active = null;
-        trackedSections.forEach(function (item) {
-          if (item.el.offsetTop <= marker) active = item;
-        });
+        if (docH > 0 && window.scrollY >= docH - 40 && trackedSections.length) {
+          active = trackedSections[trackedSections.length - 1];
+        } else {
+          trackedSections.forEach(function (item) {
+            if (item.el.offsetTop <= marker) active = item;
+          });
+        }
         navLinks.forEach(function (a) {
           a.classList.toggle('active', !!(active && active.link === a));
         });
@@ -5710,14 +6367,16 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         { title: 'Jump to Agentic AI Frameworks', sub: 'Loop stepper, code switcher & trade-off matrix', cat: 'Section', run: function () { jumpTo('agentic-ai'); } },
         { title: 'Jump to Architecture Pipeline', sub: 'Interactive 6-stage SVG flow diagram', cat: 'Section', run: function () { jumpTo('pipeline'); } },
         { title: 'Jump to Readiness Checklist', sub: 'Track launch checks & export Markdown', cat: 'Section', run: function () { jumpTo('readiness'); } },
-        { title: 'Jump to Starter Kit Generator', sub: 'Generate pom.xml, YAML, Dockerfile, GEMINI.md, Cloud Build & values.yaml', cat: 'Section', run: function () { jumpTo('starter'); } },
+        { title: 'Jump to Starter Kit Generator', sub: 'Generate pom.xml, YAML, Agent.java, Dockerfile, GEMINI.md, Cloud Build & values.yaml', cat: 'Section', run: function () { jumpTo('starter'); } },
         { title: 'Jump to Kubernetes & Helm Deploy', sub: 'Namespace, image build, values.yaml, deploy & pod checks', cat: 'Section', run: function () { jumpTo('k8s'); } },
-        { title: 'Generate pom.xml', sub: 'Tailored Maven dependencies for your active stack', cat: 'Starter', run: function () { var t = document.querySelector('[data-starter-tab="pom"]'); if (t) t.click(); jumpTo('starter'); } },
-        { title: 'Generate application.yml', sub: 'WIF, virtual threads & OTel config', cat: 'Starter', run: function () { var t = document.querySelector('[data-starter-tab="yml"]'); if (t) t.click(); jumpTo('starter'); } },
-        { title: 'Generate Dockerfile', sub: 'Multi-stage Java 21 non-root container', cat: 'Starter', run: function () { var t = document.querySelector('[data-starter-tab="docker"]'); if (t) t.click(); jumpTo('starter'); } },
-        { title: 'Generate GEMINI.md', sub: 'Repo memory template for your chosen stack', cat: 'Starter', run: function () { var t = document.querySelector('[data-starter-tab="gemini"]'); if (t) t.click(); jumpTo('starter'); } },
-        { title: 'Generate cloudbuild.yaml', sub: 'Maven verify + Artifact Registry + deploy', cat: 'Starter', run: function () { var t = document.querySelector('[data-starter-tab="cloudbuild"]'); if (t) t.click(); jumpTo('starter'); } },
-        { title: 'Generate values.yaml', sub: 'Helm chart values with WIF, probes & HPA', cat: 'Starter', run: function () { var t = document.querySelector('[data-starter-tab="values"]'); if (t) t.click(); jumpTo('starter'); } },
+        { title: 'Generate pom.xml', sub: 'Maven POM with Spring Boot 4.2.1 & Cloud BOMs', cat: 'Starter', run: function () { selectStarterTab('pom'); jumpTo('starter'); } },
+        { title: 'Generate application.yml', sub: 'WIF, virtual threads, Actuator probes & OTel config', cat: 'Starter', run: function () { selectStarterTab('yml'); jumpTo('starter'); } },
+        { title: 'Generate Agent.java', sub: 'Typed Java entrypoint tailored to active AI framework', cat: 'Starter', run: function () { selectStarterTab('java'); jumpTo('starter'); } },
+        { title: 'Generate Dockerfile', sub: 'Multi-stage Java 21 non-root container', cat: 'Starter', run: function () { selectStarterTab('docker'); jumpTo('starter'); } },
+        { title: 'Generate GEMINI.md', sub: 'Repo memory template for your chosen stack', cat: 'Starter', run: function () { selectStarterTab('gemini'); jumpTo('starter'); } },
+        { title: 'Generate cloudbuild.yaml', sub: 'Maven verify + Artifact Registry + deploy', cat: 'Starter', run: function () { selectStarterTab('cloudbuild'); jumpTo('starter'); } },
+        { title: 'Generate values.yaml', sub: 'Helm chart values with WIF, probes & HPA', cat: 'Starter', run: function () { selectStarterTab('values'); jumpTo('starter'); } },
+        { title: 'Download Project Scaffold (scaffold.sh)', sub: 'Export all 7 starter files + deploy.sh as one script', cat: 'Starter', run: function () { if (starterBundleBtn) starterBundleBtn.click(); } },
         { title: 'K8s Step 1: Create Namespace', sub: 'Idempotent namespace creation & context switch', cat: 'K8s', run: function () { selectK8sStep(0, false); jumpTo('k8s'); } },
         { title: 'K8s Step 2: Build & Push Image', sub: 'Docker build & Artifact Registry push', cat: 'K8s', run: function () { selectK8sStep(1, false); jumpTo('k8s'); } },
         { title: 'K8s Step 3: values.yaml', sub: 'Helm config for replicas, WIF & probes', cat: 'K8s', run: function () { selectK8sStep(2, false); jumpTo('k8s'); } },
@@ -5725,7 +6384,7 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         { title: 'K8s Step 5: Check Pods', sub: 'Rollout status, logs, describe & events', cat: 'K8s', run: function () { selectK8sStep(4, false); jumpTo('k8s'); } },
         { title: 'Open Interactive Pod Debugger', sub: 'Diagnose Running, Pending, ImagePullBackOff & CrashLoopBackOff', cat: 'K8s', run: function () { jumpTo('pod-debugger'); } },
         { title: 'Toggle Light / Dark Theme', sub: 'Switch appearance preference', cat: 'Action', run: function () { if (themeBtn) themeBtn.click(); } },
-        { title: 'Open Contact & Profile', sub: 'Lokesh Reddy KR · Email & LinkedIn', cat: 'Action', run: function () { openProfile(cmdkOpenBtn); } }
+        { title: 'Open Contact & Profile', sub: 'Lokesh Reddy KR · Email, LinkedIn & GitHub', cat: 'Action', run: function () { openProfile(cmdkOpenBtn); } }
       ];
 
       gcpItems.forEach(function (g) {
@@ -5765,8 +6424,10 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
           sub: fwMeta[k].summary,
           cat: 'Java AI',
           run: function () {
+            applyFramework(k, true);
+            renderStarter();
             var b = document.querySelector('[data-fw="' + k + '"]');
-            if (b) { b.click(); b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         });
       });
@@ -5882,9 +6543,23 @@ BillingAiService billing = AiServices.builder(BillingAiService.class)
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           if (cmdkDialog && !cmdkDialog.hidden) { closeCmdk(true); } else { openCmdk(); }
-        } else if (e.key === 'Escape' && cmdkDialog && !cmdkDialog.hidden) {
-          e.preventDefault();
-          closeCmdk(true);
+        } else if (cmdkDialog && !cmdkDialog.hidden) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeCmdk(true);
+          } else if (e.key === 'Tab') {
+            var list = getFocusable(cmdkDialog);
+            if (!list.length) return;
+            var first = list[0];
+            var last = list[list.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
         }
       });
     });
